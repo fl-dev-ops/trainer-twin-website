@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { NovemberHome } from "@/components/home-nov/NovemberHome";
-import { fontNovBody, fontNovDisplay } from "./fonts-nov";
+import { Site26 } from "@/components/site26/Site26";
+import { font26Body, font26Display } from "./fonts-26";
 
 export const metadata: Metadata = {
   title: "TrainerTwin: meet your AI twin in 7 days",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <NovemberHome className={`${fontNovDisplay.variable} ${fontNovBody.variable}`} />;
+  return <Site26 className={`${font26Display.variable} ${font26Body.variable}`} />;
 }
