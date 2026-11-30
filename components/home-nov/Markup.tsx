@@ -44,7 +44,6 @@ export function Markup() {
     <div className="stage">
       <figure className="solo">
         <div className="screen-slot" id="screen-slot"><div className="screen has-video" id="screen"><button type="button" className="pin-x" id="pin-x" aria-label="Put the video back" hidden><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
-          <video id="tt-video" src="/home-nov/trainertwin-video.mp4" poster="/home-nov/trainertwin-video-poster.jpg" controls playsInline preload="metadata" width="1280" height="720"></video>
           <button type="button" className="cover warm" id="tt-cover" aria-label="Play: see how TrainerTwin works, 2 minutes">
             <span className="cover-brand"><img src="/home-nov/tt-mark.png" alt="" width="240" height="238" />TrainerTwin</span>
             <span className="cover-big-play" aria-hidden="true"><svg className="play-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 3.34a10 10 0 1 1 -15 8.66l.005 -.324a10 10 0 0 1 14.995 -8.336m-5.293 4.953a1 1 0 0 0 -1.707 .707v6c0 .217 .07 .433 .21 .613l.083 .094a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 0 -1.414z" /></svg><svg className="play-tri" viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
@@ -116,63 +115,54 @@ export function Markup() {
   </div>
 </section>
 
-<section className="build" id="build">
+<section className="build build-split" id="build">
   <div className="wrap">
     <div className="build-row">
       <div className="build-lead">
-        <h2>What would you want your twin to handle?</h2>
-        <p>We&apos;ll build it and get it to you by <ReadyDate />.</p>
+        <div className="join">
+          <div className="join-brand"><span className="join-logo"><img src="/home-nov/tt-mark.png" alt="" width="21" height="21" />TrainerTwin</span><span className="join-tag">Early access</span></div>
+          <h2>Join <br />the <span>community today.</span></h2>
+          <p className="join-sub">Tell us about your coaching. It takes 1&nbsp;minute.</p>
+          <div className="join-faces" aria-hidden="true"><span><img src="/home-nov/coaches/olga-sinenko.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/jameel.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/prathosh-a-p.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/antoni-lacinai.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/vasanth-bhat.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/darren-mitchell.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/tony-latimer.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/marcus-cauchi.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/bevan-broadbent.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/flo-akinbiyi.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/gopal-rajguru.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/sean-weafer.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/clive-miller.jpg" alt="" width="44" height="44" /></span><span><img src="/home-nov/coaches/natalie-serebrennik.jpg" alt="" width="44" height="44" /></span></div>
+          <ul className="join-tags"><li>Sales</li><li>Communication</li><li>Career &amp; leadership</li><li>Technical education</li></ul>
+          <img className="join-map" src="/home-nov/coach-map.svg" alt="" width="470" height="289" loading="lazy" />
+          <p className="join-places">Ireland · UK · Sweden · Switzerland · Italy · UAE · South Africa · India · Singapore · Australia</p>
+        </div>
       </div>
       <div className="panel">
         <form id="form" noValidate>
           <div className="hp" aria-hidden="true"><label htmlFor="tt-company">Leave this empty</label><input id="tt-company" name="company_website" type="text" tabIndex={-1} autoComplete="off" /></div>
           <div className="q">
-            <span className="lab-row"><span className="label">Who is your twin for?</span><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-1" aria-label="Why we ask">i</button><p className="ib-tip" id="info-1" hidden>We shape your twin’s tone and examples around the people it will talk to.</p></span></span>
-            <div className="jobs" id="who"></div>
+            <span className="lab-row"><span className="label" id="f-use-label">Which use case(s) are you building for? <span className="req" aria-hidden="true">*</span><span className="sr">(required)</span></span><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-1" aria-label="Why we ask">i</button><p className="ib-tip" id="info-1" hidden>This tells us what to set up in your demo: an AI twin that answers, role-play practice, or something else.</p></span></span>
+            <div className="jobs" id="f-use" role="group" aria-labelledby="f-use-label"></div>
+            <div className="hint">Pick all that apply.</div>
           </div>
           <div className="q">
-            <span className="lab-row"><span className="label">What should they be able to do with it?</span><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-2" aria-label="Why we ask">i</button><p className="ib-tip" id="info-2" hidden>This tells us what to set up in your demo: answering questions, role-play, feedback or support between sessions.</p></span></span>
-            <div className="jobs" id="jobs"></div>
+            <span className="lab-row"><span className="label" id="f-clients-label">How many clients do you serve? <span className="req" aria-hidden="true">*</span><span className="sr">(required)</span></span><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-2" aria-label="Why we ask">i</button><p className="ib-tip" id="info-2" hidden>This helps us size your demo for the number of people who would use it.</p></span></span>
+            <div className="jobs" id="f-clients" role="group" aria-labelledby="f-clients-label"></div>
           </div>
           <div className="q">
-            <span className="lab-row"><label htmlFor="tt-link">To build your twin, where can we find your work?</label><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-4" aria-label="Why we ask">i</button><p className="ib-tip" id="info-4" hidden>Your twin learns from what you’ve already shared in public, such as your website, LinkedIn, YouTube, podcast or course. For the demo we only use public material, and your IP stays yours.</p></span></span>
+            <span className="lab-row"><label htmlFor="tt-link">To build your twin, where can we find your work?</label></span>
             <input id="tt-link" type="url" placeholder="Website, LinkedIn, YouTube, podcast or course" />
             <div className="hint">One link is enough to begin.</div>
           </div>
           <div className="q">
-            <span className="lab-row"><label htmlFor="tt-contact">Where should we send your demo?</label><span className="ib-wrap"><button type="button" className="ib" aria-expanded="false" aria-controls="info-5" aria-label="Why we ask">i</button><p className="ib-tip" id="info-5" hidden>We only use these to send you your demo and book your walkthrough. No newsletters, no sharing.</p></span></span>
+            <span className="lab-row"><label htmlFor="tt-contact">Where should we send your demo?</label></span>
             <input id="tt-contact" type="text" autoComplete="email" placeholder="Email or WhatsApp" aria-label="Email or WhatsApp" />
           </div>
           <div className="send">
-            <button className="cta" type="submit">Build my free demo</button>
-            <p>We&apos;ll build it and get it to you by <ReadyDate />.</p>
+            <button className="cta" type="submit">Build my Demo</button>
           </div>
           <p className="form-error" id="form-error" role="alert" hidden></p>
           <p className="consent">By sending this, you agree to our <a href="/privacy">privacy policy</a>.</p>
         </form>
-        <div className="done" id="done" hidden>
+        <div className="done" id="done" role="status" tabIndex={-1} hidden>
           <button type="button" className="back" id="back-form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>Back to my answers</button>
           <div className="done-head">
             <h3>Your twin is on its way.</h3>
-            <p>It will be ready on <ReadyDate />. Pick a time that day or a few days after, and we&apos;ll show it to you.</p>
+            <p><span id="done-how">We&apos;ll send it to</span> <b id="done-to"></b> by <ReadyDate />.</p>
           </div>
           <ol className="strip" id="strip" aria-label="The next 7 days"></ol>
-          <div className="calendly-embed" id="calendly-embed" hidden></div>
-          <div className="slots-wrap" id="slots-wrap">
-            <div className="daypick" id="daypick" role="group" aria-label="Pick a day"></div>
-            <div className="slots-head">
-              <p className="slots-label">Times on <b id="slots-day"><ReadyDate /></b></p>
-              <label className="tz-pick"><span>Time zone</span><select id="tz-select"></select></label>
-            </div>
-            <div className="slots" id="slots"></div>
-            <button type="button" className="cta book" id="book" disabled>Book this time</button>
-            <p className="form-error" id="book-error" role="alert" hidden></p>
-          </div>
-          <div className="booked" id="booked" hidden>
-            <p className="booked-line">Booked: <b id="booked-when"></b>. We&apos;ll show you your twin then.</p>
-            <button type="button" className="back" id="back-time"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>Change the time</button>
-            <a className="cal-add" id="cal-add" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>Add it to Google Calendar</a>
-          </div>
         </div>
       </div>
     </div>

@@ -694,7 +694,7 @@
 .tt26 .pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(8,9,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:tt26-popFade .25s ease-out both}
 .tt26 .pop[hidden]{display:none}
 .tt26 .pop-box{position:relative;width:min(1100px,100%,calc((100svh - 64px) * 16 / 9));animation:tt26-popIn .4s cubic-bezier(.2,1.2,.3,1) both}
-.tt26 .pop-slot video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.tt26 .pop-slot iframe{border:0;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
 .tt26 .pop-x{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 @media (max-width:640px){.tt26 .pop-x{top:-50px;right:0}}
 @keyframes tt26-popFade{from{opacity:0}to{opacity:1}}
@@ -855,10 +855,8 @@
 .tt26 #tt-contact.need{border-color:var(--accent)}
 .tt26 .cta:disabled{opacity:.6;cursor:progress}
 
-/* Eighteen-plus demo times, so the buttons are a little tighter and the Calendly embed fits the panel */
+/* Eighteen-plus demo times, so the buttons are a little tighter */
 .tt26 .slot{min-height:42px;padding:0 14px;font-size:15px}
-.tt26 .calendly-embed{min-height:640px;border-radius:16px;overflow:hidden}
-.tt26 .calendly-embed[hidden]{display:none}
 
 /* ===== Polish after review (27 Nov 2026): the live site's type scale and spacing =====
    Figtree for everything (fonts-nov.ts); headings at the live site's sizes, weight 700, line height ~1.15 and a
@@ -1007,8 +1005,6 @@
 @media (max-width:640px){
   .tt26 .top{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
   .tt26 .top-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-  /* Calendly's booking page needs more height on a phone */
-  .tt26 .calendly-embed{min-height:760px}
 }
 
 /* V2 hero: smaller pitch, grey assurances, white button label, 14px nav */
@@ -1129,3 +1125,46 @@
 
 /* Footer links: WhatsApp and privacy policy side by side */
 .tt26 .foot-links{display:inline-flex;gap:20px;flex-wrap:wrap}
+
+/* "Join the community" form: dark panel on the left, the form on the right */
+.tt26 .build-split{background:#101115;overflow:visible}
+.tt26 .build-split .wrap{max-width:none;width:100%;margin:0;padding:0;gap:0}
+.tt26 .build-split .build-row{display:grid;grid-template-columns:47.2% minmax(0,1fr);gap:0;align-items:stretch}
+.tt26 .build-split .build-lead{min-width:0;display:flex;padding:50px 50px 44px;background:radial-gradient(70% 34% at 8% 100%,rgba(200,82,58,.6),rgba(200,82,58,.2) 45%,transparent 100%),#1C1D22}
+.tt26 .join{width:100%;max-width:505px}
+.tt26 .join-brand{display:flex;align-items:center;gap:16px}
+.tt26 .join-logo{display:inline-flex;align-items:center;gap:6px;color:#F0883E;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.tt26 .join-tag{padding:6px 14px;border-radius:99px;background:#4A2A23;color:#F7A98C;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tt26 .build-split .build-lead h2{margin:42px 0 0;font-size:clamp(46px,5.2vw,66px);font-weight:800;line-height:1;letter-spacing:-.035em;text-align:left}
+.tt26 .build-split .build-lead h2 span{color:#F58A5C}
+.tt26 .build-split .join-sub{margin:20px 0 0;padding:0;max-width:370px;font-size:21px;line-height:1.42;text-align:left;color:#D5D9E0}
+.tt26 .join-faces{display:flex;margin-top:32px}
+.tt26 .join-faces span{flex:0 1 44px;min-width:0;aspect-ratio:1;margin-right:-9px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #1C1D22}
+.tt26 .join-faces span:last-child{margin-right:0}
+.tt26 .join-faces img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(2.5px);transform:scale(1.12)}
+.tt26 .build-split .strip .building .day-s{font-size:0}
+.tt26 .build-split .strip .building .day-s::after{content:"···";font-size:11px}
+.tt26 .join-tags{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:11px}
+.tt26 .join-tags li{padding:9px 19px;border-radius:99px;background:#2E2F35;color:#fff;font-size:16px;font-weight:600;line-height:22px}
+.tt26 .join-map{display:block;width:100%;max-width:475px;height:auto;margin-top:30px}
+.tt26 .build-split .join-places{margin:18px 0 0;padding:0;font-size:15.5px;line-height:1.55;text-align:left;color:#B4B8C0}
+.tt26 .build-split .build-row>.panel{align-self:center;width:100%;max-width:none;padding:50px 77px}
+.tt26 .build-split #form,.tt26 .build-split .done{max-width:560px}
+.tt26 .build-split .build-row form{gap:36px}
+.tt26 .build-split .job{background:#2E2F35;font-size:16px;font-weight:600}
+.tt26 .build-split .job[aria-pressed="true"]{background:#E96A48;color:#101115}
+.tt26 .build-split #form input{min-height:56px;padding-inline:22px;border-radius:99px;background:#15171C}
+.tt26 .build-split #form .send .cta{background:#E96A48;font-weight:700}
+.tt26 .build-split .req{color:#F58A5C;margin-left:4px}
+.tt26 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tt26 .build-split .done b{overflow-wrap:anywhere}
+.tt26 .build-split .doubts{width:calc(100% - 48px);max-width:1082px;margin-inline:auto}
+@media (max-width:900px){
+  .tt26 .build-split .build-row{grid-template-columns:minmax(0,1fr)}
+  .tt26 .build-split .build-lead{padding:40px 24px 36px}
+  .tt26 .build-split .build-lead h2{margin-top:30px;font-size:clamp(42px,12vw,58px)}
+  .tt26 .build-split .join-sub{font-size:18px}
+  .tt26 .join-tags li{font-size:14px;padding:7px 15px}
+  .tt26 .build-split .build-row>.panel{padding:40px 24px}
+  .tt26 .build-split #form input,.tt26 .build-split #form input::placeholder{font-size:16px}
+}

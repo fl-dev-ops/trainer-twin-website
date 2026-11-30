@@ -2,13 +2,12 @@
 // @ts-nocheck
 /**
  * Behaviour for the November homepage, ported from the mock's own script so the page works the way the mock did:
- * use-case demos, form chips, the video pop-out and corner pin, the demo-time picker, the team cover flow,
+ * use-case demos, form chips, the video pop-out and corner pin, the team cover flow,
  * and the smooth-scroll buttons. The coach spotlight and the "ready by" date are React components instead
  * (Spotlight.tsx, ReadyDate.tsx). Everything is scoped to `root`, and the returned function undoes it all,
  * so React can mount, unmount and (in dev) double-run this safely.
  */
 export function initNovemberHome(root: HTMLElement): () => void {
-  var CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || '';
   var _timers = [];
   var _restore = null;
   var _setTimeout = function (fn, ms) { var id = window.setTimeout(fn, ms); _timers.push(['t', id]); return id; };
@@ -50,8 +49,8 @@ export function initNovemberHome(root: HTMLElement): () => void {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(halfHeroBottom);
 
   try {
-  var who = ['Learners', 'Prospects', 'Clients', 'Cohort members', 'Internal teams'];
-  var jobs = ['Ask questions', 'Practise a conversation', 'Role-play', 'Get feedback', 'Get support between sessions'];
+  var useCases = ['AI Twin', 'Roleplay Practice', 'Other'];
+  var clientCounts = ['1–10', '10–50', '50–100', '100+ (Enterprise)'];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -153,34 +152,42 @@ export function initNovemberHome(root: HTMLElement): () => void {
   _setInterval(function () { if (Date.now() < ucPause) return; ucShow((ucCur + 1) % cases.length); }, 7500);
 
   /* Form */
-  function chips(id, labels) {
+  function chips(id, labels, single) {
     $(id).textContent = '';
     labels.forEach(function (label) {
       var j = el('button', 'job', label);
       j.type = 'button';
       j.setAttribute('aria-pressed', 'false');
       j.addEventListener('click', function () {
-        j.setAttribute('aria-pressed', j.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        var on = j.getAttribute('aria-pressed') !== 'true';
+        if (single) Array.prototype.forEach.call($(id).children, function (o) { o.setAttribute('aria-pressed', 'false'); });
+        j.setAttribute('aria-pressed', on ? 'true' : 'false');
+        hideError('form-error');
       });
       $(id).appendChild(j);
     });
   }
-  chips('who', who);
-  chips('jobs', jobs);
-  var cover = $('tt-cover'), vid = $('tt-video');
-  if (cover && vid) {
-    /* Clicking the video pops it out, big, over the page */
-    var pop = $('pop'), popSlot = $('pop-slot'), vHome = vid.parentNode, vNext = vid.nextSibling;
+  chips('f-use', useCases);
+  chips('f-clients', clientCounts, true);
+  var cover = $('tt-cover');
+  if (cover) {
+    /* Clicking the video opens it big, over the page. The YouTube player only loads on that click. */
+    var pop = $('pop'), popSlot = $('pop-slot');
     function openPop() {
-      popSlot.appendChild(vid);
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/b8cVHnndFcc?autoplay=1&rel=0&playsinline=1';
+      f.title = 'TrainerTwin overview';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      popSlot.textContent = '';
+      popSlot.appendChild(f);
       pop.hidden = false; root.classList.add('popping'); document.body.style.overflow = 'hidden';
-      try { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
       $('pop-x').focus();
     }
     function closePop() {
       if (pop.hidden) return;
-      try { vid.pause(); } catch (e) {}
-      vHome.insertBefore(vid, vNext);
+      popSlot.textContent = ''; // removing the player stops the sound
       pop.hidden = true; root.classList.remove('popping'); document.body.style.overflow = '';
       cover.focus();
     }
@@ -192,21 +199,12 @@ export function initNovemberHome(root: HTMLElement): () => void {
   }
   /* Ready day: 7 days from the day the visitor is on right now, in their own time zone.
      Worked out again each time the confirmation opens, so a page left open overnight stays right. */
-  var BOOK_DAYS = 5; // the ready day plus the four working days after it
-  var today, ready, bookDays = [], dayIdx = 0;
+  var today, ready;
   function setDays() {
     today = new Date(); today.setHours(0, 0, 0, 0);
     ready = new Date(today); ready.setDate(ready.getDate() + 7);
     /* The team works Monday to Friday: a weekend ready day moves to Monday */
     while (ready.getDay() === 0 || ready.getDay() === 6) ready.setDate(ready.getDate() + 1);
-    /* Coaches can book the ready day or any of the next working days after it (Shyam, 27 Nov 2026) */
-    bookDays = [new Date(ready)];
-    var d = new Date(ready);
-    while (bookDays.length < BOOK_DAYS) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) bookDays.push(new Date(d));
-    }
-    dayIdx = 0;
   }
   setDays();
   function fmt(d, o) { try { return d.toLocaleDateString('en-GB', o); } catch (e) { return d.toDateString(); } }
@@ -227,76 +225,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
     }
   }
 
-  /* Times are set in India time (the team's hours) and shown in any time zone the visitor picks */
-  var zones = [
-    ['Asia/Kolkata', 'India'], ['Asia/Dubai', 'UAE'], ['Asia/Singapore', 'Singapore'],
-    ['Europe/London', 'UK'], ['Europe/Dublin', 'Ireland'], ['Europe/Stockholm', 'Sweden'], ['Europe/Rome', 'Italy'], ['Europe/Zurich', 'Switzerland'],
-    ['America/New_York', 'US Eastern'], ['America/Chicago', 'US Central'], ['America/Los_Angeles', 'US Pacific'],
-    ['America/Toronto', 'Canada Eastern'], ['America/Vancouver', 'Canada Pacific'], ['Australia/Sydney', 'Australia Eastern'], ['Australia/Perth', 'Australia Western']
-  ];
-  var mine = ''; try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
-  var alias = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Europe/Kiev': 'Europe/Kyiv' };
-  if (alias[mine]) mine = alias[mine];
-  if (mine && !zones.some(function (z) { return z[0] === mine; })) zones.unshift([mine, mine.split('/').pop().replace(/_/g, ' ')]);
-  var sel = $('tz-select');
-  sel.textContent = '';
-  zones.forEach(function (z) {
-    var o = el('option', '', z[1] + ' (' + z[0].split('/').pop().replace(/_/g, ' ') + ')');
-    o.value = z[0]; if (z[0] === mine) o.selected = true; sel.appendChild(o);
-  });
-  if (!mine) sel.value = 'Asia/Kolkata';
-  function inZone(d, o) { o = Object.assign({}, o); try { o.timeZone = sel.value; return d.toLocaleString('en-GB', o); } catch (e) { delete o.timeZone; return d.toLocaleString('en-GB', o); } }
-  /* Demo times: 11:00 am to 8:30 pm India time, one every 30 minutes. A 30-minute demo, so the last one starts at 8:00 pm. */
-  var istSlots = [];
-  for (var h = 11; h <= 20; h++) { istSlots.push([h, 0]); if (h < 20) istSlots.push([h, 30]); }
-  var slotTimes = [];
-  var picked = null;
-  /* Day chips: the ready day first, then the next working days */
-  function drawDays() {
-    var box = $('daypick'); if (!box) return;
-    box.textContent = '';
-    bookDays.forEach(function (d, i) {
-      var b = el('button', 'daychip');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', i === dayIdx ? 'true' : 'false');
-      b.appendChild(el('span', 'daychip-w', fmt(d, { weekday: 'short' })));
-      b.appendChild(el('span', 'daychip-d', fmt(d, { day: 'numeric' })));
-      b.appendChild(el('span', 'daychip-m', fmt(d, { month: 'short' })));
-      if (i === 0) b.appendChild(el('span', 'daychip-s', 'Ready'));
-      b.addEventListener('click', function () {
-        dayIdx = i; picked = null; $('book').disabled = true;
-        drawDays(); drawSlots();
-      });
-      box.appendChild(b);
-    });
-    var lab = $('slots-day'); if (lab) lab.textContent = fmt(bookDays[dayIdx], { weekday: 'long', day: 'numeric', month: 'long' });
-  }
-  function drawSlots() {
-    var day = bookDays[dayIdx] || ready;
-    slotTimes = istSlots.map(function (hm) { return new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), hm[0], hm[1]) - 330 * 60000); });
-    $('slots').textContent = '';
-    var readyDay = inZone(slotTimes[0], { weekday: 'short' });
-    slotTimes.forEach(function (at) {
-      var label = inZone(at, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
-      var day = inZone(at, { weekday: 'short' });
-      if (day !== readyDay) label += ' (' + day + ')';
-      var btn = el('button', 'slot', label);
-      btn.type = 'button';
-      btn.setAttribute('aria-pressed', picked && picked.getTime() === at.getTime() ? 'true' : 'false');
-      btn.addEventListener('click', function () {
-        Array.prototype.forEach.call(root.querySelectorAll('.slot'), function (x) { x.setAttribute('aria-pressed', 'false'); });
-        btn.setAttribute('aria-pressed', 'true');
-        picked = at; $('book').disabled = false;
-      });
-      $('slots').appendChild(btn);
-    });
-  }
-  sel.addEventListener('change', drawSlots);
-  drawDays(); drawSlots();
-  function stamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
-
   /* Sends one submission to our own /api/invite route, which forwards it to the team's sheet */
-  var lead = { contact: '', link: '' };
   function send(payload) {
     return fetch('/api/invite', {
       method: 'POST',
@@ -307,70 +236,9 @@ export function initNovemberHome(root: HTMLElement): () => void {
   function showError(id, msg) { var n = $(id); n.textContent = msg; n.hidden = false; }
   function hideError(id) { var n = $(id); n.hidden = true; n.textContent = ''; }
 
-  /* When a Calendly link is set (NEXT_PUBLIC_CALENDLY_URL), Calendly replaces our own time picker. */
-  var calendlyReady = null;
-  function loadCalendly() {
-    if (window.Calendly) return Promise.resolve();
-    if (calendlyReady) return calendlyReady;
-    calendlyReady = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'https://assets.calendly.com/assets/external/widget.js';
-      s.async = true; s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
-    return calendlyReady;
-  }
-  function openCalendly(contact) {
-    var box = $('calendly-embed');
-    $('slots-wrap').hidden = true;
-    box.textContent = ''; box.hidden = false;
-    var url = CALENDLY_URL + (CALENDLY_URL.indexOf('?') > -1 ? '&' : '?') + 'hide_gdpr_banner=1&background_color=15181e&text_color=ffffff&primary_color=ff5a3c';
-    var prefill = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? { email: contact } : {};
-    loadCalendly().then(function () {
-      window.Calendly.initInlineWidget({ url: url, parentElement: box, prefill: prefill });
-    }).catch(function () {
-      box.hidden = true; $('slots-wrap').hidden = false;
-    });
-  }
-  /* Calendly tells the page when a time is booked: record it with the lead */
-  window.addEventListener('message', function (e) {
-    if (!/^https:\/\/([\w-]+\.)?calendly\.com$/.test(e.origin)) return; // only Calendly's own widget, never a fake event from another page or frame
-    if (!e.data || e.data.event !== 'calendly.event_scheduled' || !CALENDLY_URL) return;
-    var ev = e.data.payload && e.data.payload.event;
-    send({ contact: lead.contact, link: lead.link, goals: 'Demo booked on Calendly', slot_text: (ev && ev.uri) || '', source: 'home-nov-calendly' }).catch(function () {});
-  });
-
-  $('book').addEventListener('click', function () {
-    if (!picked) return;
-    var btn = $('book'), at = picked;
-    var end = new Date(at.getTime() + 30 * 60000);
-    var when = inZone(at, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + inZone(at, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase() + ', ' + sel.options[sel.selectedIndex].text;
-    hideError('book-error');
-    btn.disabled = true;
-    send({ contact: lead.contact, link: lead.link, goals: 'Demo time chosen', slot: at.toISOString(), slot_text: when, timezone: sel.value, source: 'home-nov-booking' }).then(function () {
-      $('booked-when').textContent = when;
-      $('cal-add').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-        + '&text=' + encodeURIComponent('Meet my TrainerTwin')
-        + '&dates=' + stamp(at) + '/' + stamp(end)
-        + '&details=' + encodeURIComponent('The TrainerTwin team shows me the demo twin they built from my public content.');
-      $('slots-wrap').hidden = true;
-      $('booked').hidden = false;
-      btn.disabled = false;
-    }).catch(function () {
-      btn.disabled = false;
-      showError('book-error', 'We could not save that time. Please try again, or use the box below the form and we will pick a time with you.');
-    });
-  });
-
-  /* Back buttons: return to the form, or back to the times */
-  $('back-time').addEventListener('click', function () {
-    $('booked').hidden = true;
-    $('slots-wrap').hidden = false;
-  });
+  /* Back button: return to the form */
   $('back-form').addEventListener('click', function () {
     $('done').hidden = true;
-    $('booked').hidden = true;
-    $('slots-wrap').hidden = false;
     $('form').hidden = false;
     $('form').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   });
@@ -396,6 +264,10 @@ export function initNovemberHome(root: HTMLElement): () => void {
     var contact = $('tt-contact').value.trim();
     hideError('form-error');
     $('tt-contact').classList.remove('need');
+    var chosen = function (id) { return Array.prototype.map.call(root.querySelectorAll('#' + id + ' .job[aria-pressed="true"]'), function (b) { return b.textContent; }); };
+    var uses = chosen('f-use'), clients = chosen('f-clients');
+    if (!uses.length) { $('f-use').firstChild.focus(); showError('form-error', 'Pick at least one use case.'); return; }
+    if (!clients.length) { $('f-clients').firstChild.focus(); showError('form-error', 'Pick how many clients you serve.'); return; }
     if (!contact) {
       $('tt-contact').classList.add('need');
       $('tt-contact').focus();
@@ -403,16 +275,16 @@ export function initNovemberHome(root: HTMLElement): () => void {
       return;
     }
     var link = $('tt-link').value.trim();
-    var chosen = function (id) { return Array.prototype.map.call(root.querySelectorAll('#' + id + ' .job[aria-pressed="true"]'), function (b) { return b.textContent; }); };
     var submit = $('form').querySelector('button[type="submit"]');
     submit.disabled = true;
-    send({ contact: contact, link: link, audience: chosen('who').join(', '), goals: chosen('jobs').join(', '), source: 'home-nov' }).then(function () {
-      lead.contact = contact; lead.link = link;
-      setDays(); drawStrip(); drawDays(); drawSlots();
-      if (CALENDLY_URL) openCalendly(contact);
+    send({ contact: contact, link: link, audience: clients[0] + ' clients', goals: uses.join(', '), source: 'home-nov' }).then(function () {
+      setDays(); drawStrip();
+      $('done-how').textContent = contact.indexOf('@') > 0 ? "We'll email it to" : "We'll send it on WhatsApp to";
+      $('done-to').textContent = contact;
       $('form').hidden = true;
       $('done').hidden = false;
       submit.disabled = false;
+      $('done').focus({ preventScroll: true });
       $('done').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
     }).catch(function () {
       submit.disabled = false;
@@ -579,10 +451,12 @@ export function initNovemberHome(root: HTMLElement): () => void {
       var id = a.getAttribute('data-go');
       var target = $(id);
       if (!target) return;
-      target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      /* On phones the form sits below the community panel, so go straight to the form */
+      var at = id === 'build' && window.matchMedia('(max-width:900px)').matches ? target.querySelector('.panel') : target;
+      at.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
       /* Landing on the form: put keyboard focus on its first choice, without jumping the page again */
       if (id === 'build') {
-        var first = target.querySelector('#who .job, #tt-contact');
+        var first = target.querySelector('#f-use .job, #tt-contact');
         if (first) _setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (err) {} }, still ? 0 : 700);
       }
     });
