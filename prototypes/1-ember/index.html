@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ember · TrainerTwin prototype 1</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--bg:#0b0605;--ink:#f7e9df;--dim:#b79c8d;--ember:#ff6a2b;--line:#3a241b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:var(--bg)}body{color:var(--ink);font:400 17px/1.5 Onest,sans-serif;overflow-x:clip}a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.film{height:560vh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(60% 70% at 52% 44%,#a33a12 0,#5e1f0b 28%,#260d07 58%,#0b0605 88%)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0605b0,#0000 22%,#0000 62%,#0b0605 98%);pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,3.2vw,52px) 40px;background:linear-gradient(#0b0605f0,#0b060500)}nav b{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:#1a0b06;border:0;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s}.pill:hover{background:#fff}
+.title{position:absolute;inset:0 3.2vw;display:flex;justify-content:space-between;align-items:center;padding-bottom:12vh;font:400 23vw/.8 Italiana,serif;color:#ffe3cf}.title i{width:15vw}
+.cap{position:absolute;z-index:3;left:clamp(20px,3.2vw,52px);bottom:clamp(28px,5vh,56px);max-width:min(430px,30vw);opacity:0;visibility:hidden}.cap.on{opacity:1;visibility:visible}.cap h1,.cap h2{font:400 clamp(38px,4.4vw,68px)/1 Italiana,serif;letter-spacing:-.03em;margin-bottom:16px}.cap p{color:#dcc3b4;max-width:36ch}.cap .pill{margin-top:24px}
+.cap.r{left:auto;right:clamp(20px,3.2vw,52px)}
+main section{padding:clamp(100px,14vw,220px) clamp(20px,3.2vw,52px)}.big{font:400 clamp(42px,6.6vw,112px)/1 Italiana,serif;letter-spacing:-.035em;max-width:15ch;text-wrap:balance}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}.uses ul{list-style:none;padding:0}.uses button{width:100%;text-align:left;background:none;border:0;padding:17px 0;border-bottom:1px solid var(--line);font-size:clamp(21px,2.1vw,30px);letter-spacing:-.02em;color:var(--dim);cursor:pointer;transition:color .2s}.uses button:hover,.uses button[aria-selected=true]{color:var(--ink)}
+.talk{min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;margin-top:70px}.talk p{max-width:40ch;font-size:clamp(20px,1.8vw,26px);line-height:1.35}.talk p:first-child{color:var(--dim)}.talk p:last-child{padding-left:24px;border-left:2px solid var(--ember)}
+.keep{display:grid;grid-template-columns:repeat(2,1fr);gap:8vw;background:linear-gradient(#0b0605,#1c0d08)}.keep p{font-size:clamp(20px,2vw,30px);line-height:1.35;color:var(--dim)}.keep b{display:block;color:var(--ink);font-weight:500}
+.start{background:radial-gradient(70% 90% at 50% 110%,#c24a17,#5a1d0a 40%,#1c0d08 80%);text-align:center}.start .big{margin:0 auto}form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:52px}input{flex:0 1 420px;min-width:0;min-height:60px;padding:0 26px;border-radius:99px;border:1px solid #d98a68;background:#1c0d08b0}input::placeholder{color:#d3b3a2}input[aria-invalid]{border-color:#fff}form .pill{min-height:60px}output{flex:1 0 100%;min-height:26px}footer{display:flex;justify-content:space-between;padding:30px clamp(20px,3.2vw,52px);color:var(--dim);font-size:15px}
+@media(max-width:760px){.uses,.keep{grid-template-columns:1fr}.talk{margin-top:20px}.stage{background:radial-gradient(100% 50% at 55% 40%,#a33a12 0,#5e1f0b 30%,#260d07 62%,#0b0605 92%)}.title{inset:0 14px;align-items:flex-start;padding:19svh 0 0;font-size:31vw}.title i{width:8vw}.cap,.cap.r{left:20px;right:20px;max-width:none}.cap h1{max-width:9ch}form .pill{width:100%;justify-content:center}input{flex:1 0 100%}}
+</style></head><body>
+<nav><b>TrainerTwin</b><a class="pill" href="#start">Build my free demo</a></nav>
+<div class="film" id="film"><div class="stage"><div class="title" id="title" aria-hidden="true"><span>T</span><span>W</span><i></i><span>I</span><span>N</span></div><canvas id="c" role="img" aria-label="A stone bust of a coach, which divides into the coach and a glowing twin facing them."></canvas>
+<div class="cap on"><h1>Meet your AI twin in 7 days.</h1><p>We build your demo from your public courses, videos, books or posts.</p><a class="pill" href="#start">Build my free demo</a></div>
+<div class="cap"><h2>Build</h2><p>We read what you have already published, layer by layer, until we can see how you think.</p></div>
+<div class="cap r"><h2>Calibrate</h2><p>You talk to it and correct it. Every correction brings the likeness closer.</p></div>
+<div class="cap"><h2>Deploy</h2><p>Now there are two of you. One sleeps. The other is with your learners.</p></div></div></div>
+<main><section class="uses"><div><h2 class="big">Ask it what they’d ask you.</h2><div class="talk" id="talk" aria-live="polite"></div></div><ul role="tablist" id="tabs"></ul></section>
+<section class="keep"><p><b>No private content needed.</b> Your public work is enough for us to begin.</p><p><b>Your IP stays yours.</b> The twin is made from you. It belongs to you.</p></section>
+<section class="start" id="start"><h2 class="big">Where should we send your twin?</h2><form novalidate><input name="contact" aria-label="Email or WhatsApp" placeholder="Email or WhatsApp" autocomplete="email"><button class="pill">Build my free demo</button><output aria-live="polite"></output></form></section></main>
+<footer><span>TrainerTwin</span><span>Prototype 1 of 4</span></footer>
+<script src="../shared/gl.js"></script><script src="../shared/head.js"></script><script>
+const S=runShader(c,HEAD_GLSL+`
+float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.3);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.1+7.;a*=.5;}return s;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+vec2 cen;float yaw,sc;
+float one(vec3 p){p.xy-=cen;p/=sc;p.xz=rot(yaw)*p.xz;p.yz=rot(M.y*.05)*p.yz;return head(p)*sc;}
+vec4 bust(vec2 uv,float twin){
+ vec3 ro=vec3(0,0,7),rd=normalize(vec3(uv,-7.));float t=4.6;bool hit=false;vec3 p;float near=9.;
+ for(int i=0;i<84;i++){p=ro+rd*t;float d=one(p);near=min(near,d);if(d<.0016){hit=true;break;}t+=d*.78;if(t>9.4)break;}
+ float halo=exp(-near*13.);
+ if(!hit)return twin>.5?vec4(vec3(1.,.38,.10)*halo*.55,halo*.35):vec4(0);
+ vec2 e=vec2(.0035,0);vec3 n=normalize(vec3(one(p+e.xyy)-one(p-e.xyy),one(p+e.yxy)-one(p-e.yxy),one(p+e.yyx)-one(p-e.yyx)));
+ vec3 q=p;q.xy-=cen;q/=sc;q.xz=rot(yaw)*q.xz;
+ float g=fb(q.xy*9.+q.z*5.),v=abs(fb(q.yz*2.6+q.x*2.+3.)-.47);
+ n=normalize(n+(vec3(fb(q.yz*26.),fb(q.zx*26.),fb(q.xy*26.))-.47)*.22*(1.-twin));
+ float fr=pow(1.-max(dot(n,-rd),0.),2.6);
+ float sd=twin>.5?-1.:1.;
+ vec3 key=normalize(vec3(.85*sd,.35,-.15)),fill=normalize(vec3(-.6*sd,.55,.75));
+ float k=max(dot(n,key),0.),f=max(dot(n,fill),0.),ao=clamp(one(p+n*.16)/.16,0.,1.);
+ vec3 col;
+ if(twin<.5){
+  vec3 base=mix(vec3(.15,.10,.085),vec3(.30,.22,.18),g);
+  col=base*(k*vec3(3.6,1.35,.5)+f*vec3(.95,.70,.60)*ao+.09)+fr*vec3(1.,.34,.10)*1.1*smoothstep(-.3,.8,n.x);
+  col+=pow(max(dot(reflect(rd,n),key),0.),22.)*vec3(1.,.6,.3)*.7;
+  float vein=smoothstep(.014,.0,v);col+=vein*vec3(1.,.36,.06)*(U.y*2.4+.12);
+  float scan=U.y*(1.-U.z);float y=mix(-2.2,1.3,fract(T*.16));col+=vec3(1.,.45,.12)*exp(-abs(q.y-y)*18.)*scan*1.4;
+ }else{
+  float l=abs(fract(q.y*24.+fb(q.xz*3.)*.35)-.5)*2.;float w=smoothstep(.62,.95,l);
+  col=vec3(.10,.025,.008)+w*mix(vec3(1.,.30,.05),vec3(1.,.82,.5),k+f*.35)*(.45+f*1.0)+fr*vec3(1.,.5,.16)*1.3;
+ }
+ col=col/(1.+col*.42);float al=smoothstep(-2.75,-1.7,q.y);
+ return vec4(pow(col,vec3(.82)),1.)*al;
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy*2.-R)/R.y*2.15;float asp=R.x/R.y,split=U.w,wide=smoothstep(.7,1.3,asp);
+ sc=mix(.80*min(1.,asp*1.35),1.02,wide);float ty=mix(.55,-.05,wide);
+ sc=mix(sc,sc*mix(.62,.92,wide),split);
+ float gap=min(1.5,asp*1.02);
+ cen=vec2(mix(0.,-gap,split),ty);yaw=mix(-.62-M.x*.22+U.x*1.1-U.z*.9,-1.36,split);
+ vec4 a=bust(uv,0.);O=a;
+ if(split>.015){cen=vec2(mix(0.,gap,split),ty);yaw=mix(-.62,1.36,split);vec4 b=bust(uv,1.)*smoothstep(.0,.55,split);O=a+b*(1.-a.a);}
+ float gr=h21(gl_FragCoord.xy+fract(T)*91.);O.rgb+=(gr-.5)*.035*O.a;
+}`,{scale:.85});
+const caps=[...document.querySelectorAll(".cap")];const ss=(a,b,x)=>{x=clamp01((x-a)/(b-a));return x*x*(3-2*x)};
+function scroll(){const p=stickyProgress(film);S&&(S.set(0,ss(.06,.32,p)),S.set(1,ss(.12,.34,p)),S.set(2,ss(.42,.62,p)),S.set(3,ss(.70,.88,p)));
+ const on=p<.11?0:p>.2&&p<.42?1:p>.48&&p<.68?2:p>.80?3:-1;caps.forEach((e,i)=>e.classList.toggle("on",i===on));title.style.opacity=1-ss(.04,.18,p)}
+addEventListener("scroll",scroll,{passive:true});scroll();
+const D=[["Course Q&A","Why do you open with a question instead of the pitch?","Because people listen better once they’ve said their problem out loud."],["After a live class","What do I do if there’s silence after the price?","Let the silence sit, then ask one open question."],["Role-play practice","I understand. Can I ask what’s included in theirs?","Good question. Next time, acknowledge the concern first, then ask."],["Deal support","They went quiet after my proposal. What should I send?","Check in on their timeline, not the decision."],["A new income stream","Can we practise my pricing conversation?","Let’s start. I’ll play your buyer."]];
+D.forEach((d,i)=>{const li=document.createElement("li"),b=document.createElement("button");li.setAttribute("role","presentation");b.setAttribute("role","tab");b.textContent=d[0];b.onclick=()=>pick(i);li.append(b);tabs.append(li)});
+function pick(i){[...tabs.querySelectorAll("button")].forEach((b,j)=>b.setAttribute("aria-selected",i===j));talk.replaceChildren(...[1,2].map(k=>Object.assign(document.createElement("p"),{textContent:D[i][k]})))}pick(0);demoForm(document.querySelector("form"));
+</script></body></html>

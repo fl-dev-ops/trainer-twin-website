@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seventh Dawn · TrainerTwin prototype 2</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--night:#101a33;--ink:#1c2440;--air:#f6e8dc;--rose:#d9796b;--amber:#ffb868}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#f6e8dc}body{font:400 18px/1.5 "Host Grotesk",sans-serif;color:var(--ink);overflow-x:clip}a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.serif,h1,h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.025em;line-height:.98;text-wrap:balance}
+.film{height:420vh}.stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;background:linear-gradient(#20305c,#e2886f 46%,#1a2444)}canvas{position:absolute;inset:0;width:100%;height:100%}
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,3.6vw,60px)}nav b{font:400 28px "Instrument Serif",serif}nav a{text-underline-offset:6px;text-decoration-thickness:1px;min-height:44px;display:flex;align-items:center}
+.head{position:absolute;z-index:3;inset:10svh 20px auto;text-align:center}.head h1{font-size:clamp(48px,min(6.6vw,11.4svh),124px)}.head{text-shadow:0 1px 30px #10183866}.head p{margin-top:12px;text-shadow:0 0 14px #101838b0;font-size:clamp(17px,1.35vw,21px)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500;cursor:pointer;transition:background .2s}.btn:hover{background:var(--amber)}
+.dock{position:absolute;z-index:4;left:50%;bottom:1.5svh;transform:translateX(-50%);width:min(760px,calc(100% - 40px))}.line{min-height:32px;text-align:left;font:400 clamp(24px,2vw,32px)/1.15 "Instrument Serif",serif;margin-bottom:14px;text-shadow:0 0 20px #0a1230}.days{display:grid;grid-template-columns:repeat(7,1fr)}.days button{background:none;border:0;border-top:1px solid #ffffff70;min-height:50px;cursor:pointer;color:#fff;transition:.25s}.days button[aria-current=true]{border-top:4px solid var(--amber);font-weight:600}
+main section{padding:clamp(110px,14vw,230px) clamp(20px,3.6vw,60px)}.letter{display:grid;grid-template-columns:7fr 5fr;gap:7vw;align-items:end}.letter h2{font-size:clamp(50px,8vw,148px)}.letter p{font-size:clamp(19px,1.5vw,23px);max-width:36ch}
+.index{background:#1a2444;color:#fff}.index h2{font-size:clamp(44px,5.6vw,96px);max-width:14ch;margin-bottom:60px}details{border-top:1px solid #ffffff38}details:last-child{border-bottom:1px solid #ffffff38}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;font:400 clamp(30px,3.7vw,62px)/1.05 "Instrument Serif",serif;transition:color .2s}summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{color:var(--amber)}summary::after{content:"+";font:300 32px "Host Grotesk"}details[open] summary::after{content:"–"}.qa{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:8px 0 46px;font-size:clamp(19px,1.6vw,24px);line-height:1.4}.qa p:first-child{color:#c3cae4}
+.own{background:linear-gradient(#e2886f,#f4bd94 55%,#f6e8dc);text-align:center}.own h2{font-size:clamp(54px,9.6vw,180px);max-width:11ch;margin:auto}.own p{margin:30px auto 0;max-width:40ch;font-size:21px}
+.start{text-align:center;padding-top:40px!important}.start h2{font-size:clamp(40px,4.6vw,76px)}form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}input{flex:0 1 420px;min-width:0;min-height:58px;padding:0 20px;border:1px solid #7b6f78;border-radius:4px;background:#fffaf5}input::placeholder{color:#6a6270}input[aria-invalid]{border-color:#a52a1c}form .btn{background:var(--ink);color:#fff;min-height:58px}form .btn:hover{background:#33406b}output{flex:1 0 100%;min-height:28px}footer{display:flex;justify-content:space-between;padding:30px clamp(20px,3.6vw,60px)}
+@media(max-width:760px){.letter,.qa{grid-template-columns:1fr}.head{top:13svh}}
+</style></head><body><div class="film" id="film"><div class="stage"><canvas id="c" role="img" aria-label="A figure stands at the edge of a mountain lake. Over seven days the sun rises and the reflection becomes a glowing twin."></canvas>
+<nav><b>TrainerTwin</b><a href="#start">Build my free demo</a></nav><div class="head"><h1>Meet your AI twin<br><em>in 7 days.</em></h1><p>We build your demo from your public courses, videos, books or posts.</p></div>
+<div class="dock"><p class="line" id="line" aria-live="polite"></p><div class="days" id="days" role="group" aria-label="Choose a day"></div></div></div></div>
+<main><section class="letter"><h2>You can only be in <em>one room</em> at a time.</h2><div><p>Your learners have questions on Sunday night. They rehearse the hard conversation alone. Your twin is there for that part, with your words and your way of working.</p><a class="btn" href="#start" style="margin-top:30px;background:var(--ink);color:#fff">Build my free demo</a></div></section>
+<section class="index"><h2>Where it stands in for you</h2><div id="uses"></div></section><section class="own"><h2>Your IP <em>stays yours.</em></h2><p>No private content needed. We start from what you have already shared with the world.</p></section>
+<section class="start" id="start"><h2>Where should we send your demo?</h2><form novalidate><input name="contact" aria-label="Email or WhatsApp" placeholder="Email or WhatsApp" autocomplete="email"><button class="btn">Build my free demo</button><output aria-live="polite"></output></form></section></main><footer><span>TrainerTwin</span><span>Prototype 2 of 4</span></footer>
+<script src="../shared/gl.js"></script><script>
+const S=runShader(c,`
+float h1(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;i++){s+=a*ns(p);p=m*p+3.1;a*=.5;}return s;}
+float rg(float x,float sd){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*(1.-abs(ns(vec2(x,sd))*2.-1.));x=x*2.03+1.7;a*=.48;}return s;}
+float d7;
+vec2 sunP(){return vec2(.46,mix(-.16,.27,smoothstep(.05,1.,d7)));}
+vec3 sky(vec2 p){float h=clamp(p.y/.62,0.,1.);
+ vec3 n=mix(vec3(.13,.17,.36),vec3(.025,.045,.13),pow(h,.6));
+ vec3 dw=mix(vec3(.98,.46,.33),vec3(.20,.22,.50),pow(h,.58));
+ vec3 dy=mix(vec3(1.,.80,.60),vec3(.36,.50,.80),pow(h,.62));
+ vec3 c=mix(n,dw,smoothstep(0.,.48,d7));c=mix(c,dy,smoothstep(.5,1.,d7));
+ vec2 s=sunP();float r=length((p-s)*vec2(1.,1.12));
+ c+=vec3(1.,.50,.24)*exp(-r*3.4)*(.22+.5*d7);c+=vec3(1.,.82,.58)*exp(-r*13.)*.75*smoothstep(.0,.3,d7);
+ c+=vec3(1.,.92,.74)*smoothstep(.052,.044,r)*smoothstep(.05,.2,d7);
+ vec2 q=vec2(p.x*1.1+T*.006,p.y*4.6);float cl=fb(q*1.4+fb(q*2.2)*.7);cl=smoothstep(.46,.86,cl)*smoothstep(.02,.2,p.y)*smoothstep(.85,.35,p.y);
+ float lit=exp(-length((p-s)*vec2(.8,1.3))*2.1);vec3 cc=mix(mix(vec3(.10,.12,.25),vec3(.50,.28,.40),d7),vec3(1.,.66,.45),clamp(lit*1.5*d7+.12*d7,0.,1.));c=mix(c,cc,cl*.78);
+ vec2 g=p*190.;float st=step(.9965,h1(floor(g)))*smoothstep(.45,.0,length(fract(g)-.5));c+=st*(1.-smoothstep(.1,.5,d7))*smoothstep(.1,.4,p.y)*(.5+.5*sin(T*1.6+h1(floor(g))*40.));
+ return c;}
+vec3 land(vec2 p){vec3 c=sky(p);vec2 s=sunP();
+ for(int i=0;i<5;i++){float f=float(i),k=f/4.;float par=M.x*.007*(f+1.);float x=p.x*(1.05+k*.75)+f*7.3+par;
+  float h=mix(.285,.035,pow(k,.8))*(.28+1.0*rg(x*1.25,f*3.7+1.));h*=mix(1.,.55+.45*smoothstep(.0,.75,abs(p.x)),k);
+  float e=smoothstep(h+.0016,h-.0016,p.y);
+  vec3 hz=mix(vec3(.10,.14,.30),mix(vec3(.86,.45,.38),vec3(.98,.72,.56),smoothstep(.5,1.,d7)),smoothstep(0.,.5,d7));
+  vec3 rk=mix(vec3(.025,.04,.10),vec3(.11,.12,.25),d7);
+  float tex=fb(vec2(p.x*26.+p.y*18.+f*9.,p.y*52.));float sl=rg(x*1.25+.012,f*3.7+1.)-rg(x*1.25-.012,f*3.7+1.);
+  vec3 m=mix(hz*.92,rk,.14+k*.72)*(.80+.40*tex);m+=vec3(1.,.45,.24)*clamp(sl*sign(s.x-p.x)*-1.,0.,.3)*1.7*d7*(1.-k*.5);
+  m=mix(m,hz,exp(-p.y*mix(13.,30.,k))*.72*(.55+.5*fb(vec2(p.x*3.-T*.018,f+p.y*9.))));
+  c=mix(c,m,e);}
+ return c;}
+float cp(vec2 p,vec2 a,vec2 b,float r,float q){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(r,q,h);}
+float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float man(vec2 p){float d=length((p-vec2(.004,.905))*vec2(1.12,.92))-.062;d=sm(d,cp(p,vec2(0,.86),vec2(0,.76),.026,.04),.03);
+ d=sm(d,cp(p,vec2(-.085,.745),vec2(.085,.745),.04,.04),.05);d=sm(d,cp(p,vec2(0,.70),vec2(0,.43),.108,.092),.07);
+ d=min(d,cp(p,vec2(-.115,.735),vec2(-.135,.55),.037,.030));d=min(d,cp(p,vec2(-.135,.55),vec2(-.108,.405),.030,.026));
+ d=min(d,cp(p,vec2(.115,.735),vec2(.142,.56),.037,.030));d=min(d,cp(p,vec2(.142,.56),vec2(.118,.41),.030,.026));
+ d=sm(d,cp(p,vec2(-.05,.43),vec2(-.066,.03),.056,.030),.02);d=min(d,cp(p,vec2(.05,.43),vec2(.074,.03),.056,.030));
+ d=sm(d,cp(p,vec2(0,.46),vec2(0,.36),.105,.120),.05);return d;}
+void main(){
+ d7=U.x;float asp=R.x/R.y;vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;uv.x*=mix(1.5,1.,smoothstep(.5,1.4,asp));uv+=M*vec2(.006,.003);
+ float hz=-.045;vec2 p=vec2(uv.x,uv.y-hz);vec3 c;
+ float fs=.168;vec2 base=vec2(0.,-.045);
+ if(p.y>0.)c=land(p);else{
+  float dep=-p.y;float w=fb(vec2(p.x*5./(dep+.07),1./(dep+.035)*.9+T*.20));float w2=ns(vec2(p.x*36./(dep+.2),dep*250.-T*1.6));
+  vec2 rp=vec2(p.x+(w-.48)*.075*smoothstep(0.,.3,dep),dep*.86+(w2-.5)*.012+(w-.48)*.03);rp.y=max(rp.y+.010*fb(p*vec2(22.,60.)+T*.2),.001);
+  c=land(rp)*mix(.92,.56,smoothstep(0.,.42,dep));c=mix(c,mix(vec3(.02,.035,.09),vec3(.14,.13,.26),d7),smoothstep(.06,.58,dep)*.62);
+  vec2 s=sunP();c+=vec3(1.,.66,.36)*smoothstep(.10,.0,abs(p.x-s.x+(w-.5)*.16))*smoothstep(.42,.75,w2)*.55*d7*exp(-dep*2.);
+ }
+ // the rock and the figure
+ float rock=.050*(1.-smoothstep(.0,.17,abs(p.x+.0)))+.012*(fb(vec2(p.x*30.,2.))-.5)-.070;
+ float inR=smoothstep(.0015,-.0015,p.y-rock)*smoothstep(.19,.15,abs(p.x))*smoothstep(-.094,-.089,p.y+.0012*sin(p.x*120.+T*2.));
+ vec2 fp=(p-vec2(0.,-.026))/fs;float d=man(fp);
+ vec2 wp=vec2(p.x+(fb(vec2(p.x*9.,p.y*46.+T*.7))-.48)*mix(.055,.011,d7),-(p.y+.090));vec2 rf=(wp-vec2(0.,.006))/(fs*1.42);float rd=man(rf);
+ float under=step(p.y,-.082);float gl=smoothstep(.22,1.,d7);
+ float body=smoothstep(.016,-.016,rd)*under;float lines=.62+.38*sin(rf.y*105.+sin(rf.x*22.+T)*1.4);
+ vec3 tw=mix(vec3(1.,.48,.16),vec3(1.,.90,.66),smoothstep(0.,.95,rf.y));
+ c=mix(c,vec3(.03,.035,.09),body*(1.-gl)*.75);
+ c=mix(c,tw*mix(.75,1.12,lines),body*gl*.95);c+=vec3(1.,.48,.16)*exp(-max(rd,0.)*8.)*under*gl*.62*(1.-body);
+ vec3 rc=mix(vec3(.015,.02,.05),vec3(.075,.065,.12),d7)*(.6+.8*fb(p*vec2(40,70)));rc+=vec3(1.,.42,.18)*smoothstep(.007,.0,abs(p.y-rock))*.5*d7*smoothstep(-.1,.12,p.x);
+ float fm=smoothstep(.013,-.013,d);c=mix(c,vec3(.022,.024,.058),fm);
+ c+=vec3(1.,.50,.26)*smoothstep(.030,.0,abs(d+.012))*fm*smoothstep(-.02,.12,fp.x)*(.15+1.2*d7);
+ c=mix(c,rc,inR);
+ c*=1.-.28*dot(uv,uv);c=pow(max(c,0.),vec3(.94));c+=(h1(gl_FragCoord.xy+fract(T)*70.)-.5)*.026;O=vec4(c,1);
+}`,{scale:.9,ease:.05});
+const L=["Sunday night. You send us one link.","We read, watch and listen.","How you think starts to take shape.","It learns how you open, hint and push back.","You talk to it. You correct it.","It starts to sound like you.","Your demo is ready. Meet your twin."];
+L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=innerWidth>600?"Day "+(i+1):i+1;b.setAttribute("aria-label","Day "+(i+1)+": "+l);b.onclick=()=>scrollTo({top:film.offsetTop+(film.offsetHeight-innerHeight)*i/6,behavior:reduced?"auto":"smooth"});days.append(b)});
+let was=-1;function scroll(){const p=stickyProgress(film),i=Math.round(p*6);S&&S.set(0,.10+p*.90);if(i!==was){was=i;line.textContent=L[i];[...days.children].forEach((b,j)=>b.setAttribute("aria-current",i===j))}}addEventListener("scroll",scroll,{passive:true});scroll();
+[["Course Q&A","Why do you open with a question instead of the pitch?","Because people listen better once they’ve said their problem out loud."],["After a live class","What do I do if there’s silence after the price?","Let the silence sit, then ask one open question."],["Role-play practice","I understand. Can I ask what’s included in theirs?","Good question. Next time, acknowledge the concern first, then ask."],["Deal support","They went quiet after my proposal. What should I send?","Check in on their timeline, not the decision."],["A new income stream","Can we practise my pricing conversation?","Let’s start. I’ll play your buyer."]].forEach((u,i)=>{const d=document.createElement("details");d.name="u";d.open=!i;const s=document.createElement("summary");s.textContent=u[0];const q=document.createElement("div");q.className="qa";[1,2].forEach(k=>q.append(Object.assign(document.createElement("p"),{textContent:u[k]})));d.append(s,q);uses.append(d)});
+demoForm(document.querySelector("form"));
+</script></body></html>
