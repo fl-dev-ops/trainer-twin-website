@@ -1,5 +1,20 @@
 const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
 
+/**
+ * Apps Script answers 200 even when saving fails: our script reports { success: false }, and a crash
+ * or a permission problem comes back as an HTML page. Only a JSON reply that reports no failure counts.
+ */
+function wasSaved(ok: boolean, body: string): boolean {
+  if (!ok) return false;
+  try {
+    const result: unknown = JSON.parse(body);
+    if (!result || typeof result !== "object" || Array.isArray(result)) return false;
+    return !("success" in result && result.success !== true) && !("error" in result && result.error);
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   try {
     let name = "";
@@ -62,6 +77,10 @@ export async function POST(request: Request) {
 
     if (!webhookUrl) {
       console.warn("GOOGLE_SHEETS_WEBHOOK_URL is not configured.");
+      // Never tell a real visitor their details were saved when there is nowhere to save them.
+      if (process.env.NODE_ENV === "production") {
+        throw new Error("GOOGLE_SHEETS_WEBHOOK_URL is not configured");
+      }
       return Response.json({ success: true });
     }
 
@@ -88,14 +107,10 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
 
-    let result: any = {};
-    try {
-      result = await response.json();
-    } catch {
-      result = { success: response.ok };
-    }
-
-    if (!response.ok && !result.success) {
+    const body = await response.text();
+    if (!wasSaved(response.ok, body)) {
+      // Log the script's reply so the cause shows in Vercel.
+      console.error("Sheet webhook reply:", response.status, body.slice(0, 300));
       throw new Error("Webhook rejected submission");
     }
 
