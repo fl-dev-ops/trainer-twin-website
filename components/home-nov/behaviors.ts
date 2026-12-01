@@ -176,9 +176,11 @@ export function initNovemberHome(root: HTMLElement): () => void {
   var cover = $('tt-cover');
   if (cover) {
     var pop = $('pop'), popSlot = $('pop-slot'), heroScreen = $('screen');
-    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen);
-    function openPop() {
-      popSlot.replaceChildren(createOverviewFrame({ autoplay: '1' }));
+    var videoTrigger = cover;
+    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen, openPop);
+    function openPop(trigger, start) {
+      videoTrigger = trigger;
+      popSlot.replaceChildren(createOverviewFrame(start ? { autoplay: '1', start: String(start) } : { autoplay: '1' }));
       pop.hidden = false; root.classList.add('popping'); document.body.style.overflow = 'hidden';
       $('pop-x').focus();
     }
@@ -186,10 +188,10 @@ export function initNovemberHome(root: HTMLElement): () => void {
       if (pop.hidden) return;
       popSlot.textContent = ''; // removing the player stops the sound
       pop.hidden = true; root.classList.remove('popping'); document.body.style.overflow = '';
-      (cover.getClientRects().length ? cover : heroScreen.querySelector('.hero-video'))?.focus();
+      (videoTrigger.getClientRects().length ? videoTrigger : heroScreen.querySelector('.hero-video'))?.focus();
     }
     _restore = closePop;
-    cover.addEventListener('click', openPop);
+    cover.addEventListener('click', function () { openPop(cover, 0); });
     $('pop-x').addEventListener('click', closePop);
     pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });

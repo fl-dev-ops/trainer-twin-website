@@ -12,6 +12,9 @@ export function createOverviewFrame(params: Record<string, string>) {
 
 type YouTubePlayer = {
   mute(): void;
+  unMute(): void;
+  isMuted(): boolean;
+  getCurrentTime(): number;
   playVideo(): void;
   pauseVideo(): void;
   destroy(): void;
@@ -20,7 +23,8 @@ type YouTubePlayer = {
 type YouTubeAPI = {
   Player: new (frame: HTMLIFrameElement, options: {
     events: {
-      onReady: (event: { target: YouTubePlayer }) => void;
+      onReady: () => void;
+      onStateChange: (event: { target: YouTubePlayer; data: number }) => void;
       onError: () => void;
     };
   }) => YouTubePlayer;
@@ -58,14 +62,46 @@ function loadYouTubeAPI() {
   return youtubeAPI;
 }
 
-export function mountHeroAutoplay(root: HTMLElement, slot: HTMLElement, screen: HTMLElement) {
+const YOUTUBE_PLAYING = 1;
+const YOUTUBE_BUFFERING = 3;
+
+export function mountHeroAutoplay(
+  root: HTMLElement,
+  slot: HTMLElement,
+  screen: HTMLElement,
+  openFullPlayer: (trigger: HTMLElement, start: number) => void,
+) {
+  const play = root.querySelector<HTMLButtonElement>("#hero-video-play");
+  const sound = root.querySelector<HTMLButtonElement>("#hero-video-sound");
+  const full = root.querySelector<HTMLButtonElement>("#hero-video-full");
+  if (!play || !sound || !full) return;
+
   let player: YouTubePlayer | undefined;
   let frame: HTMLIFrameElement | undefined;
   let ready = false;
   let started = false;
+  let playing = false;
+  let muted = true;
   let visible = false;
   let requested = false;
   let disposed = false;
+
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  play.addEventListener("click", () => {
+    if (playing) player?.pauseVideo();
+    else player?.playVideo();
+  }, options);
+  sound.addEventListener("click", () => {
+    if (!player) return;
+    muted = !muted;
+    if (muted) player.mute();
+    else player.unMute();
+    sound.textContent = muted ? "Unmute" : "Mute";
+  }, options);
+  full.addEventListener("click", () => {
+    openFullPlayer(full, Math.floor(player?.getCurrentTime() ?? 0));
+  }, options);
 
   function update() {
     const canPlay = visible && !document.hidden && !root.inert &&
@@ -97,7 +133,7 @@ export function mountHeroAutoplay(root: HTMLElement, slot: HTMLElement, screen: 
       requested = true;
       void loadYouTubeAPI().then((api) => {
         if (!api || disposed) return;
-        frame = createOverviewFrame({ enablejsapi: "1", origin: window.location.origin });
+        frame = createOverviewFrame({ controls: "0", disablekb: "1", enablejsapi: "1", origin: window.location.origin });
         frame.className = "hero-video";
         frame.hidden = true;
         screen.prepend(frame);
@@ -109,6 +145,14 @@ export function mountHeroAutoplay(root: HTMLElement, slot: HTMLElement, screen: 
               screen.classList.add("has-inline-player");
               frame.hidden = false;
               update();
+            },
+            onStateChange: ({ target, data }) => {
+              if (disposed) return;
+              playing = data === YOUTUBE_PLAYING || data === YOUTUBE_BUFFERING;
+              play.textContent = playing ? "Pause" : "Play";
+              muted = target.isMuted();
+              sound.textContent = muted ? "Unmute" : "Mute";
+              if (playing) update();
             },
             onError: removePlayer,
           },
@@ -126,6 +170,7 @@ export function mountHeroAutoplay(root: HTMLElement, slot: HTMLElement, screen: 
 
   return () => {
     disposed = true;
+    listeners.abort();
     observer.disconnect();
     overlays.disconnect();
     document.removeEventListener("visibilitychange", update);

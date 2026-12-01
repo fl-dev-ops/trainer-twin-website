@@ -70,6 +70,11 @@ export function Markup({ onOpenDigest }: { onOpenDigest?: () => void }) {
             <span className="cover-mini"><b>How TrainerTwin works</b><small><span className="live-dot" aria-hidden="true"></span>2 min · Tap to watch</small></span>
           </button>
         </div></div>
+        <div className="hero-video-controls" role="group" aria-label="Overview video controls">
+          <button type="button" id="hero-video-play">Play</button>
+          <button type="button" id="hero-video-sound">Unmute</button>
+          <button type="button" id="hero-video-full" aria-label="Open full video player for captions and seeking">Full player</button>
+        </div>
       </figure>
     </div>
     </div>
