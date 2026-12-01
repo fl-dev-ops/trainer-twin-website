@@ -984,7 +984,10 @@ body:has(.tt26){zoom:1}
 .tt26 .lead .assure{color:#8E94A0}
 .tt26 .lead .pitch .cta{color:#fff;font-size:16px}
 .tt26 .top nav a{font-size:14px}
-.tt26 .hero-main > .stage{flex:none;width:64%;max-width:clamp(536px,37vw,672px)}
+.tt26 .hero-main > .stage{flex:none;width:64%;max-width:536px}
+@media (min-width:1024px){
+  .tt26 .hero-main > .stage{width:70%;max-width:clamp(584px,41vw,736px)}
+}
 @media (min-width:641px){
   .tt26 .lead .pitch > p{max-width:none;white-space:nowrap}
 }
