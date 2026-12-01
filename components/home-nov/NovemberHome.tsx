@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Markup } from "./Markup";
+import { MonthlyDigestStories } from "./MonthlyDigestStories";
 import { initNovemberHome } from "./behaviors";
 
 /**
@@ -10,6 +11,7 @@ import { initNovemberHome } from "./behaviors";
  */
 export function NovemberHome({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [digestOpen, setDigestOpen] = useState(false);
 
   useEffect(() => {
     const root = ref.current;
@@ -18,8 +20,16 @@ export function NovemberHome({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={ref} className={`tt26 ${className}`.trim()}>
-      <Markup />
-    </div>
+    <>
+      <div ref={ref} className={`tt26 ${className}`.trim()}>
+        <Markup onOpenDigest={() => setDigestOpen(true)} />
+      </div>
+      {digestOpen && (
+        <MonthlyDigestStories
+          className={className}
+          onClose={() => setDigestOpen(false)}
+        />
+      )}
+    </>
   );
 }

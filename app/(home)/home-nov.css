@@ -1168,3 +1168,53 @@
   .tt26 .build-split .build-row>.panel{padding:40px 24px}
   .tt26 .build-split #form input,.tt26 .build-split #form input::placeholder{font-size:16px}
 }
+
+/* Monthly digest nav trigger & Instagram Stories-style viewer */
+.tt26 .top nav .nav-digest{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0 14px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--text-soft);
+  font:inherit;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.tt26 .top nav .nav-digest:hover,
+.tt26 .top nav .nav-digest:focus-visible{
+  background:var(--panel-2);
+  color:var(--paper);
+}
+.tt26 .nav-digest-ring{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#FFD84A 0%,#FF5A3C 55%,#E1306C 100%);
+  box-shadow:0 0 0 2px rgba(255,90,60,.28);
+  flex:none;
+}
+.tt26 .top-digest{display:none}
+@media (max-width:640px){
+  .tt26 .top-digest{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:38px;
+    padding:0 14px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    color:var(--paper);
+    font:inherit;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+}

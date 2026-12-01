@@ -4,7 +4,7 @@
 import { ReadyDate } from "./ReadyDate";
 import { Spotlight } from "./Spotlight";
 
-export function Markup() {
+export function Markup({ onOpenDigest }: { onOpenDigest?: () => void }) {
   return (
     <>
 <section className="hero" id="twin">
@@ -16,7 +16,25 @@ export function Markup() {
         <a href="#uses" data-go="uses">Use cases</a>
         <a href="#build" data-go="build">Build your twin</a>
         <a href="#team" data-go="team">Team</a>
+        <button
+          type="button"
+          className="nav-digest"
+          onClick={onOpenDigest}
+          aria-haspopup="dialog"
+        >
+          <span className="nav-digest-ring" aria-hidden="true" />
+          Monthly digest
+        </button>
       </nav>
+      <button
+        type="button"
+        className="top-digest"
+        onClick={onOpenDigest}
+        aria-haspopup="dialog"
+      >
+        <span className="nav-digest-ring" aria-hidden="true" />
+        Monthly digest
+      </button>
       <a className="top-cta" href="#build" data-go="build">Build my demo</a>
     </header>
 
