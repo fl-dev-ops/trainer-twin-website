@@ -626,31 +626,9 @@ body:has(.tt26){zoom:1}
 .tt26 .assure{grid-template-columns:repeat(2,max-content)}
 @media (max-width:520px){.tt26 .assure{grid-template-columns:1fr 1fr}}
 
-/* Video card: the rounded edge tilts with the card; pinned to the corner after the hero */
-.tt26 .screen-slot{position:relative;aspect-ratio:16/9;max-width:100%}
-.tt26 .screen.has-video{position:absolute;inset:0;border-radius:22px;border:0;overflow:hidden;transition:transform .25s ease-out;transform-origin:center;will-change:transform}
-.tt26 .screen.has-video:not(.pinned,.has-inline-player)::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.36),rgba(255,255,255,.08) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.19));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
-.tt26 .hero-video{display:block;width:100%;height:100%;border:0}
-.tt26 .screen.has-inline-player:not(.pinned){border-radius:0;box-shadow:none;will-change:auto}
-.tt26 .screen.has-inline-player:not(.pinned) .cover,.tt26 .screen.pinned .hero-video{display:none}
-.tt26 .hero-video-controls{display:none}
-.tt26 .solo:has(.screen.has-inline-player:not(.pinned)){gap:0}
-.tt26 .solo:has(.screen.has-inline-player:not(.pinned)) .hero-video-controls{display:flex;align-items:center;gap:4px;background:var(--panel);padding-inline:4px}
-.tt26 .hero-video-controls button{min-height:44px;padding-inline:10px;border:0;background:none;color:var(--text-soft);font:600 13px var(--body);cursor:pointer}
-.tt26 .hero-video-controls button:hover{color:var(--paper)}
-.tt26 .hero-video-controls button:focus-visible{outline:2px solid var(--paper);outline-offset:-3px}
-.tt26 .screen.pinned{position:fixed;inset:auto;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:170px;height:auto;aspect-ratio:16/9;border-radius:14px;overflow:visible;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14);transition:none}
-.tt26 .screen.pinned video,.tt26 .screen.pinned .cover{border-radius:14px}
-.tt26 .screen.pinned .cover-title,.tt26 .screen.pinned .cover-chapters,.tt26 .screen.pinned .cover-len,.tt26 .screen.pinned .cover-brand{display:none}
-.tt26 .screen.pinned .cover-big-play{width:38px;height:38px;animation:none}
-.tt26 .screen.pinned .cover-big-play svg{width:100%;height:100%}
-.tt26 .screen.pinned video::-webkit-media-controls-panel{display:none}
-@keyframes tt26-pinIn{from{opacity:0;transform:translateY(24px) scale(.85)}to{opacity:1;transform:none}}
-@keyframes tt26-pinOut{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:none}}
-.tt26 .screen.pin-in{animation:tt26-pinIn .45s cubic-bezier(.2,1.2,.3,1) both}
-.tt26 .screen.pin-out{animation:tt26-pinOut .4s ease-out both}
-.tt26 .pin-x{position:absolute;top:-10px;right:-10px;z-index:3;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.tt26 .pin-x[hidden]{display:none}
+.tt26 .hero-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
+.tt26 .hero-video [data-video-player-container]{border-radius:16px;overflow:hidden}
+.tt26 .hero-video [data-video-player-container]>button{width:44px;height:44px;right:12px;bottom:12px}
 
 /* Coaches: a light panel with a light detail card */
 .tt26 .spot{background:var(--chip)}
@@ -696,21 +674,9 @@ body:has(.tt26){zoom:1}
 .tt26 .g-hint{margin:0 0 96px;text-align:center;font-size:14px;color:var(--muted)}
 @media (max-width:640px){.tt26 .g-card{width:200px}.tt26 .g-row{padding-inline:calc(50% - 100px)}.tt26 .g-nav{display:none}}
 .tt26 .stage{border:0;background:none;padding:0;box-shadow:none}
-.tt26 .stage,.tt26 .solo,.tt26 .screen-slot{animation-fill-mode:backwards}
+.tt26 .stage{animation-fill-mode:backwards}
 @media (max-width:640px){.tt26 .use-tag{white-space:normal}.tt26 .spot-card{align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){.tt26 .screen.pin-in,.tt26 .screen.pin-out{animation:none}}
 
-/* Pop-out player */
-.tt26 .pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(8,9,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:tt26-popFade .25s ease-out both}
-.tt26 .pop[hidden]{display:none}
-.tt26 .pop-box{position:relative;width:min(1100px,100%,calc((100svh - 64px) * 16 / 9));animation:tt26-popIn .4s cubic-bezier(.2,1.2,.3,1) both}
-.tt26 .pop-slot iframe{border:0;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
-.tt26 .pop-x{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-@media (max-width:640px){.tt26 .pop-x{top:-50px;right:0}}
-@keyframes tt26-popFade{from{opacity:0}to{opacity:1}}
-@keyframes tt26-popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.tt26.popping .screen.pinned{visibility:hidden}
-.tt26.popping{overflow:hidden}
 
 /* "Have a different idea?" callout */
 .tt26 .idea{margin-top:20px;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;padding:24px 28px;border-radius:26px;background:var(--ink);color:var(--paper);box-shadow:0 24px 50px -28px rgba(14,16,20,.7);position:relative;overflow:hidden}
@@ -1037,16 +1003,6 @@ body:has(.tt26){zoom:1}
   .tt26 .lead .pitch > p{max-width:34ch;font-size:15px;line-height:1.45}
   .tt26 .lead .pitch .cta{color:var(--ink)}
   .tt26 .hero-main > .stage{width:100%}
-  .tt26 .hero-main .screen-slot{aspect-ratio:auto;height:clamp(88px,26vw,132px)}
-  .tt26 .screen.has-video:not(.pinned){aspect-ratio:auto}
-  .tt26 .screen:not(.pinned,.has-inline-player) .cover.warm{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:4px 12px;padding:12px 16px;text-align:left}
-  .tt26 .screen:not(.pinned) .cover-brand{display:none}
-  .tt26 .screen:not(.pinned) .cover-big-play{grid-row:span 2;width:44px;height:44px}
-  .tt26 .screen:not(.pinned) .cover-title{justify-self:start;text-wrap:wrap}
-  .tt26 .screen:not(.pinned) .cover-len{position:static;justify-self:start;padding:0;background:none;color:var(--text-soft);font-size:12px}
-}
-@media (max-width:640px) and (prefers-reduced-motion:no-preference){
-  .tt26 .hero-main .screen-slot{height:auto;min-height:200px;aspect-ratio:16/9}
 }
 
 /* What they've told us: four cards in the content width, straight, quote at body size */
@@ -1082,29 +1038,6 @@ body:has(.tt26){zoom:1}
   .tt26 .notes{display:flex;align-items:stretch;gap:12px;width:100%;min-width:0;max-width:none;margin:0;padding:0 0 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tt26 .notes::-webkit-scrollbar{display:none}
   .tt26 .notes .note{flex:0 0 86%;scroll-snap-align:center;min-width:0}
-}
-
-/* Pinned player: stacked cover like the reference card, close inside the top-right */
-.tt26 .cover-big-play .play-tri{display:none}
-.tt26 .pin-x{top:12px;right:12px;width:28px;height:28px;border-radius:0;background:transparent;color:#C5CAD3;box-shadow:none;opacity:.5}
-.tt26 .pin-x svg{width:14px;height:14px}
-.tt26 .screen.pinned{width:168px;overflow:hidden;border-radius:16px;background:transparent;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
-.tt26 .screen.pinned .cover{flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:40px 14px 18px;text-align:center;min-height:210px;border-radius:16px}
-.tt26 .screen.pinned .cover-brand{display:flex;top:10px;left:12px;font-size:11px;gap:5px}
-.tt26 .screen.pinned .cover-brand img{width:14px}
-.tt26 .screen.pinned .cover-title{display:block;font-size:15px;line-height:1.15;max-width:8.5em}
-.tt26 .screen.pinned .cover-chapters,.tt26 .screen.pinned .cover-len,.tt26 .screen.pinned .cover-mini{display:none}
-.tt26 .screen.pinned .cover-big-play{width:43px;height:43px;background:#fff;color:var(--accent);animation:tt26-pinRing 1.8s ease-out infinite}
-.tt26 .screen.pinned .cover-big-play .play-caret{display:none}
-.tt26 .screen.pinned .cover-big-play .play-tri{display:block;width:16px;height:16px;margin-left:2px}
-@keyframes tt26-pinRing{0%{box-shadow:0 0 0 0 rgba(255,90,60,.6)}100%{box-shadow:0 0 0 11px rgba(255,90,60,0)}}
-@media (max-width:640px){
-  .tt26 .screen.pinned{left:18px;right:18px;width:auto;border-radius:16px}
-  .tt26 .screen.pinned .cover{flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:12px 44px 12px 14px;min-height:0;text-align:left}
-  .tt26 .screen.pinned .cover-brand{display:none}
-  .tt26 .screen.pinned .cover-title{flex:1;max-width:none;margin:0;font-size:16px;line-height:1.2;text-align:left}
-  .tt26 .screen.pinned .cover-big-play{width:44px;height:44px}
-  .tt26 .pin-x{top:50%;right:14px;translate:0 -50%}
 }
 
 /* Doubts: dark card, question mark above the title */

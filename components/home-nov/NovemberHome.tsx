@@ -39,7 +39,7 @@ export function NovemberHome({
   return (
     <>
       <div ref={ref} className={`tt26 ${className}`.trim()} inert={digestOpen}>
-        <Markup onOpenDigest={() => setDigestOpen(true)} />
+        <Markup digestOpen={digestOpen} onOpenDigest={() => setDigestOpen(true)} />
       </div>
       {digestOpen && (
         <MonthlyDigestStories

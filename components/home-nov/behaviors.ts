@@ -1,18 +1,14 @@
 /* eslint-disable */
 // @ts-nocheck
-import { createOverviewFrame, mountHeroAutoplay } from "./heroVideo";
-
 /**
  * Behaviour for the November homepage, ported from the mock's own script so the page works the way the mock did:
- * use-case demos, form chips, the video pop-out and corner pin, the team cover flow,
+ * use-case demos, form chips, the team cover flow,
  * and the smooth-scroll buttons. The coach spotlight and the "ready by" date are React components instead
  * (Spotlight.tsx, ReadyDate.tsx). Everything is scoped to `root`, and the returned function undoes it all,
  * so React can mount, unmount and (in dev) double-run this safely.
  */
 export function initNovemberHome(root: HTMLElement): () => void {
   var _timers = [];
-  var _restore = null;
-  var _stopHeroAutoplay = null;
   var _setTimeout = function (fn, ms) { var id = window.setTimeout(fn, ms); _timers.push(['t', id]); return id; };
   var _setInterval = function (fn, ms) { var id = window.setInterval(fn, ms); _timers.push(['i', id]); return id; };
 
@@ -164,27 +160,6 @@ export function initNovemberHome(root: HTMLElement): () => void {
   }
   chips('f-use', useCases);
   chips('f-clients', clientCounts, true);
-  var cover = $('tt-cover');
-  if (cover) {
-    var pop = $('pop'), popSlot = $('pop-slot'), heroScreen = $('screen');
-    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen);
-    function openPop() {
-      popSlot.replaceChildren(createOverviewFrame({ autoplay: '1' }));
-      pop.hidden = false; root.classList.add('popping'); document.body.style.overflow = 'hidden';
-      $('pop-x').focus();
-    }
-    function closePop() {
-      if (pop.hidden) return;
-      popSlot.textContent = ''; // removing the player stops the sound
-      pop.hidden = true; root.classList.remove('popping'); document.body.style.overflow = '';
-      (cover.getClientRects().length ? cover : $('hero-video-play')).focus();
-    }
-    _restore = closePop;
-    cover.addEventListener('click', openPop);
-    $('pop-x').addEventListener('click', closePop);
-    pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
-  }
   /* Ready day: 7 days from the day the visitor is on right now, in their own time zone.
      Worked out again each time the confirmation opens, so a page left open overnight stays right. */
   var today, ready;
@@ -321,41 +296,6 @@ export function initNovemberHome(root: HTMLElement): () => void {
     });
   });
 
-  /* Video card: tilts towards the pointer, then pins to the corner once the hero is half gone */
-  var slot = $('screen-slot'), scr = $('screen'), pinX = $('pin-x'), heroEl = $('twin');
-  var tiltOn = false, pinned = false, dismissed = false;
-  _setTimeout(function () { tiltOn = true; }, still ? 0 : 1200);
-  var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (fine && !still) {
-    slot.addEventListener('pointermove', function (e) {
-      if (!tiltOn || pinned || scr.classList.contains('has-inline-player')) return;
-      var r = slot.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      scr.style.transform = 'perspective(1100px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg)';
-    });
-    slot.addEventListener('pointerleave', function () { scr.style.transform = ''; });
-  }
-  function setPin(on) {
-    if (on === pinned) return;
-    pinned = on;
-    scr.style.transform = '';
-    scr.classList.toggle('pinned', on);
-    scr.classList.remove('pin-in', 'pin-out'); void scr.offsetWidth;
-    scr.classList.add(on ? 'pin-in' : 'pin-out');
-    pinX.hidden = !on;
-  }
-  pinX.addEventListener('click', function (e) { e.stopPropagation(); dismissed = true; setPin(false); });
-  function checkPin() {
-    var r = heroEl.getBoundingClientRect();
-    var gone = r.bottom < (window.innerHeight || 800) * 0.5 + r.height * 0.0 && r.bottom < r.height * 0.5;
-    if (!gone) dismissed = false;
-    setPin(gone && !dismissed);
-  }
-  window.addEventListener('scroll', checkPin, { passive: true });
-  window.addEventListener('resize', checkPin);
-  checkPin();
-
-
   /* Team: cover flow. The centre person is large; neighbours shrink and fade. */
   var TEAM = [{"n": "Shanmuga Anandaraman", "tag": "Co-founder & CEO", "role": "Co-founder & CEO", "cred": "Ex-Director of Product, Freshworks", "li": "https://www.linkedin.com/in/shyamanandaraman/"}, {"n": "Harini Shekar", "tag": "Co-founder & CTO", "role": "Co-founder & CTO", "cred": "Ex-AI Director, PayPal", "li": "https://www.linkedin.com/in/harini-shekar/"}, {"n": "Dharshini Jenefer", "tag": "Partnerships", "role": "Partnerships", "cred": "MA Education, Azim Premji University", "li": "https://www.linkedin.com/in/dharshini-jenefer-b8445398/"}, {"n": "Catherine Nivedha", "tag": "Growth and Product", "role": "Growth and Product", "cred": "British Council coach, 9 years", "li": "https://www.linkedin.com/in/catherine-nivedha-7a27811b0/"}, {"n": "Lalith Kumar", "tag": "GTM Engineer", "role": "GTM Engineer", "cred": "Ex-co-founder, Cliency", "li": "https://www.linkedin.com/in/lalithlogs/"}, {"n": "Surya Umapathy", "tag": "AI Engineer", "role": "Founding AI Engineer", "cred": "Ex-Freshworks", "li": "https://www.linkedin.com/in/suryaumapathy2812/"}, {"n": "Bhuvan T", "tag": "Designer", "role": "Founding Designer", "cred": "Ex-Freshworks", "li": "https://www.linkedin.com/in/bhuvanui/"}, {"n": "Sandhya Shanmuga Sundaram", "tag": "Admin & HR", "role": "Admin & HR", "cred": "Ex-Siemens (US) · Ex-Amazon (India)", "li": "https://www.linkedin.com/company/trainertwin-by-forever-learning/"}];
   var cfCards = Array.prototype.slice.call(root.querySelectorAll('.cf-card')), cfCur = 4, cfHold = false, cfPause = 0;
@@ -455,12 +395,8 @@ export function initNovemberHome(root: HTMLElement): () => void {
   }
 
   return function cleanup() {
-    _stopHeroAutoplay?.();
-    if (_restore) { try { _restore(); } catch (e) {} }
     _added.forEach(function (a) { try { a[0].removeEventListener(a[1], a[2], a[3]); } catch (e) {} });
     _timers.forEach(function (t) { if (t[0] === 't') window.clearTimeout(t[1]); else window.clearInterval(t[1]); });
-    document.body.style.overflow = '';
-    root.classList.remove('popping');
     var wrap = root.querySelector('#twin .wrap');
     var heroStage = root.querySelector('.hero-main > .stage');
     if (wrap) wrap.style.minHeight = '';

@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@primer/react-brand": "0.82.0",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
     "lucide-react": "^1.28.0",

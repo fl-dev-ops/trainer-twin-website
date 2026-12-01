@@ -1,10 +1,11 @@
 /* Generated from the November homepage mock (TrainerTwin November Homepage artifact).
    The Spotlight and ReadyDate pieces are React components; the rest is static markup
    that behaviors.ts wires up. */
+import { HeroVideo } from "./HeroVideo";
 import { ReadyDate } from "./ReadyDate";
 import { Spotlight } from "./Spotlight";
 
-export function Markup({ onOpenDigest }: { onOpenDigest?: () => void }) {
+export function Markup({ digestOpen, onOpenDigest }: { digestOpen: boolean; onOpenDigest?: () => void }) {
   return (
     <>
 <section className="hero" id="twin">
@@ -59,32 +60,11 @@ export function Markup({ onOpenDigest }: { onOpenDigest?: () => void }) {
     </div>
 
     <div className="stage">
-      <figure className="solo">
-        <div className="screen-slot" id="screen-slot"><div className="screen has-video" id="screen"><button type="button" className="pin-x" id="pin-x" aria-label="Put the video back" hidden><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
-          <button type="button" className="cover warm" id="tt-cover" aria-label="Play: see how TrainerTwin works, 2 minutes">
-            <span className="cover-brand"><img src="/home-nov/tt-mark.png" alt="" width="240" height="238" />TrainerTwin</span>
-            <span className="cover-big-play" aria-hidden="true"><svg className="play-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 3.34a10 10 0 1 1 -15 8.66l.005 -.324a10 10 0 0 1 14.995 -8.336m-5.293 4.953a1 1 0 0 0 -1.707 .707v6c0 .217 .07 .433 .21 .613l.083 .094a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 0 -1.414z" /></svg><svg className="play-tri" viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
-            <span className="cover-title">See how TrainerTwin works</span>
-            <span className="cover-chapters"><span>Build</span><i></i><span>Calibrate</span><i></i><span>Deploy</span><i></i><span>Real coaches</span></span>
-            <span className="cover-len">2 min</span>
-            <span className="cover-mini"><b>How TrainerTwin works</b><small><span className="live-dot" aria-hidden="true"></span>2 min · Tap to watch</small></span>
-          </button>
-        </div></div>
-        <div className="hero-video-controls">
-          <button type="button" id="hero-video-play">Play</button>
-        </div>
-      </figure>
+      <HeroVideo digestOpen={digestOpen} />
     </div>
     </div>
   </div>
 </section>
-
-<div className="pop" id="pop" hidden role="dialog" aria-modal="true" aria-label="See how TrainerTwin works">
-  <div className="pop-box">
-    <button type="button" className="pop-x" id="pop-x" aria-label="Close the video"><svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
-    <div className="pop-slot" id="pop-slot"></div>
-  </div>
-</div>
 
 <section className="coaches" id="partners">
   <div className="wrap">
