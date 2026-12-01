@@ -1201,12 +1201,13 @@
 }
 .tt26 .top-digest{display:none}
 @media (max-width:640px){
+  .tt26 .top{flex-wrap:wrap}
   .tt26 .top-digest{
     display:inline-flex;
     align-items:center;
-    gap:7px;
-    min-height:38px;
-    padding:0 14px;
+    gap:6px;
+    min-height:40px;
+    padding:0 10px;
     border:1px solid rgba(255,255,255,.14);
     border-radius:999px;
     background:rgba(255,255,255,.06);

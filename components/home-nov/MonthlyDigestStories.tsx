@@ -153,6 +153,7 @@ export function MonthlyDigestStories({
         e.preventDefault();
         go(idx - 1);
       } else if (e.key === " ") {
+        if (e.target instanceof HTMLElement && e.target.closest("button, a")) return;
         e.preventDefault();
         setPaused((p) => {
           if (p && idx === STORY_COUNT - 1 && elapsedRef.current >= DURATION_MS) {
@@ -186,7 +187,7 @@ export function MonthlyDigestStories({
       <div className="tt26-digest-shell">
         <button
           type="button"
-          className="tt26-digest-desktop-arrow"
+          className="tt26-digest-arrow tt26-digest-prev"
           aria-label="Previous story"
           disabled={idx === 0}
           onClick={() => go(idx - 1)}
@@ -230,12 +231,22 @@ export function MonthlyDigestStories({
             }
           }}
           onPointerCancel={() => setHeld(false)}
+          onScrollCapture={(e) => {
+            if (e.target instanceof HTMLElement && e.target.matches(".tt26-digest-card.on")) {
+              setPaused(true);
+            }
+          }}
           onClickCapture={(e) => {
             if (swipedRef.current) {
               e.stopPropagation();
               e.preventDefault();
               swipedRef.current = false;
             }
+          }}
+          onClick={(e) => {
+            if (!(e.target instanceof Element) || !e.target.closest(".tt26-digest-card.on") || e.target.closest("a, button")) return;
+            const { left, width } = e.currentTarget.getBoundingClientRect();
+            go(idx + (e.clientX - left < width / 3 ? -1 : 1));
           }}
         >
           {/* Progress bars */}
@@ -263,7 +274,7 @@ export function MonthlyDigestStories({
             </div>
             <div className="top-r">
               <a
-                className="mini-cta tap-above"
+                className="mini-cta"
                 href="#build"
                 style={{
                   visibility: idx === STORY_COUNT - 1 ? "hidden" : "visible",
@@ -274,7 +285,7 @@ export function MonthlyDigestStories({
                 Build your twin today <span>→</span>
               </a>
               <button
-                className="pause-btn tap-above"
+                className="pause-btn"
                 type="button"
                 aria-pressed={paused}
                 aria-label={paused ? "Play" : "Pause"}
@@ -296,7 +307,7 @@ export function MonthlyDigestStories({
                 {paused ? "▶" : "❚❚"}
               </button>
               <button
-                className="close-btn tap-above"
+                className="close-btn"
                 type="button"
                 aria-label="Close monthly digest"
                 onClick={(e) => {
@@ -310,21 +321,10 @@ export function MonthlyDigestStories({
             </div>
           </div>
 
-          {/* Tap zones */}
-          <div
-            className="tt26-digest-nav-zone prev"
-            aria-hidden="true"
-            onClick={() => go(idx - 1)}
-          />
-          <div
-            className="tt26-digest-nav-zone next"
-            aria-hidden="true"
-            onClick={() => go(idx + 1)}
-          />
-
           {/* 1. Cover */}
           <section
             className={`tt26-digest-card c1 ${idx === 0 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="1 of 8: Cover"
             aria-hidden={idx !== 0}
           >
@@ -358,6 +358,7 @@ export function MonthlyDigestStories({
           {/* 2. Numbers */}
           <section
             className={`tt26-digest-card c4 ${idx === 1 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="2 of 8: The twins, by niche"
             aria-hidden={idx !== 1}
           >
@@ -411,6 +412,7 @@ export function MonthlyDigestStories({
           {/* 3. First client */}
           <section
             className={`tt26-digest-card c2 ${idx === 2 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="3 of 8: Our first client"
             aria-hidden={idx !== 2}
           >
@@ -457,6 +459,7 @@ export function MonthlyDigestStories({
           {/* 4. Olga's AI twin */}
           <section
             className={`tt26-digest-card c7 ${idx === 3 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="4 of 8: Olga's AI twin"
             aria-hidden={idx !== 3}
           >
@@ -513,6 +516,7 @@ export function MonthlyDigestStories({
           {/* 5. How your twin is built */}
           <section
             className={`tt26-digest-card c3 ${idx === 4 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="5 of 8: Meet your twin in 7 days"
             aria-hidden={idx !== 4}
           >
@@ -576,6 +580,7 @@ export function MonthlyDigestStories({
           {/* 6. How the twin works */}
           <section
             className={`tt26-digest-card c6 ${idx === 5 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="6 of 8: How the twin works"
             aria-hidden={idx !== 5}
           >
@@ -613,6 +618,7 @@ export function MonthlyDigestStories({
           {/* 7. Roleplays */}
           <section
             className={`tt26-digest-card c8 ${idx === 6 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="7 of 8: Roleplays"
             aria-hidden={idx !== 6}
           >
@@ -682,6 +688,7 @@ export function MonthlyDigestStories({
           {/* 8. CTA */}
           <section
             className={`tt26-digest-card c5 ${idx === 7 ? "on" : ""}`}
+            tabIndex={0}
             aria-label="8 of 8: Get your twin and roleplays"
             aria-hidden={idx !== 7}
           >
@@ -693,7 +700,7 @@ export function MonthlyDigestStories({
               about your coaching to get started.
             </p>
             <div className="grow" />
-            <div className="ctas tap-above">
+            <div className="ctas">
               <a className="btn" href="#build" onClick={handleBuildClick}>
                 Build your twin today <span>→</span>
               </a>
@@ -712,7 +719,7 @@ export function MonthlyDigestStories({
 
         <button
           type="button"
-          className="tt26-digest-desktop-arrow"
+          className="tt26-digest-arrow tt26-digest-next"
           aria-label="Next story"
           disabled={idx === STORY_COUNT - 1}
           onClick={() => go(idx + 1)}
