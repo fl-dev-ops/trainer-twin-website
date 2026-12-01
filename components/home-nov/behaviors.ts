@@ -32,11 +32,19 @@ export function initNovemberHome(root: HTMLElement): () => void {
     wrap.style.minHeight = '0px';
     var content = wrap.getBoundingClientRect().height;
     var slack = Math.max(0, window.innerHeight - content);
-    heroStage.style.paddingBottom = (slack / 2) + 'px';
-    wrap.style.minHeight = (content + slack / 2) + 'px';
+    var zoom = parseFloat(root.style.zoom) || 1;
+    heroStage.style.paddingBottom = (slack / 2 / zoom) + 'px';
+    wrap.style.minHeight = ((content + slack / 2) / zoom) + 'px';
   }
-  halfHeroBottom();
-  window.addEventListener('resize', halfHeroBottom);
+  /* Scale the page up a little on large screens so it fills the screen like it does on a laptop */
+  function fit() {
+    var z = Math.min(1.7, Math.max(1, window.innerWidth / 1440));
+    root.style.zoom = String(z);
+    root.style.setProperty('--z', String(z));
+    halfHeroBottom();
+  }
+  fit();
+  window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(halfHeroBottom);
 
   try {
