@@ -624,11 +624,14 @@
 .tt26 .assure{grid-template-columns:repeat(2,max-content)}
 @media (max-width:520px){.tt26 .assure{grid-template-columns:1fr 1fr}}
 
-.tt26 .hero-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
-.tt26 .hero-video [data-video-player-container]{border-radius:16px;overflow:hidden}
-/* A click anywhere on the video switches the sound, so Primer's play/pause button is hidden */
-.tt26 .hero-video{position:relative}
-.tt26 .hero-video [data-video-player-container]>button{display:none}
+.tt26 .hero-video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink)}
+/* Safari crops an iframe inside a zoomed page, so undo the body's 1.1 and the page scaling here */
+.tt26 .hero-frame{position:absolute;inset:0;zoom:calc(1 / (1.1 * var(--z, 1)))}
+.tt26 .hero-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+/* Covers YouTube's own start, pause and end screens */
+.tt26 .hero-poster{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.tt26 .hero-video[data-playing=true] .hero-poster{opacity:0;transition:opacity .3s ease}
+/* A click anywhere on the video switches the sound */
 .tt26 .hero-sound{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:16px;background:transparent;cursor:pointer}
 .tt26 .hero-sound-icon{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(14,16,20,.68);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
 .tt26 .hero-sound:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

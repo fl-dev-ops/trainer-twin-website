@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./digest.css";
+import { VIDEO_ID } from "./heroVideoId";
 
 const STORY_COUNT = 8;
 const DURATION_MS = 3750;
@@ -708,7 +709,7 @@ export function MonthlyDigestStories({
               </a>
               <a
                 className="btn ghost"
-                href="https://youtu.be/b8cVHnndFcc?si=is3XDizIyxqrYzKi"
+                href={`https://youtu.be/${VIDEO_ID}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
