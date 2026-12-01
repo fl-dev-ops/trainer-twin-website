@@ -1,5 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
+import { createOverviewFrame, mountHeroAutoplay } from "./heroVideo";
+
 /**
  * Behaviour for the November homepage, ported from the mock's own script so the page works the way the mock did:
  * use-case demos, form chips, the video pop-out and corner pin, the team cover flow,
@@ -10,6 +12,7 @@
 export function initNovemberHome(root: HTMLElement): () => void {
   var _timers = [];
   var _restore = null;
+  var _stopHeroAutoplay = null;
   var _setTimeout = function (fn, ms) { var id = window.setTimeout(fn, ms); _timers.push(['t', id]); return id; };
   var _setInterval = function (fn, ms) { var id = window.setInterval(fn, ms); _timers.push(['i', id]); return id; };
 
@@ -172,17 +175,10 @@ export function initNovemberHome(root: HTMLElement): () => void {
   chips('f-clients', clientCounts, true);
   var cover = $('tt-cover');
   if (cover) {
-    /* Clicking the video opens it big, over the page. The YouTube player only loads on that click. */
-    var pop = $('pop'), popSlot = $('pop-slot');
+    var pop = $('pop'), popSlot = $('pop-slot'), heroScreen = $('screen');
+    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen);
     function openPop() {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/b8cVHnndFcc?autoplay=1&rel=0&playsinline=1';
-      f.title = 'TrainerTwin overview';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      popSlot.textContent = '';
-      popSlot.appendChild(f);
+      popSlot.replaceChildren(createOverviewFrame({ autoplay: '1' }));
       pop.hidden = false; root.classList.add('popping'); document.body.style.overflow = 'hidden';
       $('pop-x').focus();
     }
@@ -190,7 +186,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
       if (pop.hidden) return;
       popSlot.textContent = ''; // removing the player stops the sound
       pop.hidden = true; root.classList.remove('popping'); document.body.style.overflow = '';
-      cover.focus();
+      (cover.getClientRects().length ? cover : heroScreen.querySelector('.hero-video'))?.focus();
     }
     _restore = closePop;
     cover.addEventListener('click', openPop);
@@ -468,6 +464,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
   }
 
   return function cleanup() {
+    _stopHeroAutoplay?.();
     if (_restore) { try { _restore(); } catch (e) {} }
     _added.forEach(function (a) { try { a[0].removeEventListener(a[1], a[2], a[3]); } catch (e) {} });
     _timers.forEach(function (t) { if (t[0] === 't') window.clearTimeout(t[1]); else window.clearInterval(t[1]); });
