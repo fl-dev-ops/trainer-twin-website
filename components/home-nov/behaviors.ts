@@ -25,9 +25,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
     return _orig.call(this, type, fn, opts);
   };
 
-  /* Scale the page up a little on large screens so it fills the screen like it does on a laptop */
-  /* The first screen is at least one viewport tall, and the video card grows to fill it.
-     That leftover under the card is the "bottom padding". Keep half of it. */
+  /* Keep half the unused viewport space below the desktop hero. */
   function halfHeroBottom() {
     var wrap = root.querySelector('#twin .wrap');
     var heroStage = root.querySelector('.hero-main > .stage');
@@ -38,18 +36,11 @@ export function initNovemberHome(root: HTMLElement): () => void {
     wrap.style.minHeight = '0px';
     var content = wrap.getBoundingClientRect().height;
     var slack = Math.max(0, window.innerHeight - content);
-    var zoom = parseFloat(root.style.zoom) || 1;
-    heroStage.style.paddingBottom = (slack / 2 / zoom) + 'px';
-    wrap.style.minHeight = ((content + slack / 2) / zoom) + 'px';
+    heroStage.style.paddingBottom = (slack / 2) + 'px';
+    wrap.style.minHeight = (content + slack / 2) + 'px';
   }
-  function fit() {
-    var z = Math.min(1.7, Math.max(1, window.innerWidth / 1440));
-    root.style.zoom = String(z);
-    root.style.setProperty('--z', String(z));
-    halfHeroBottom();
-  }
-  fit();
-  window.addEventListener('resize', fit);
+  halfHeroBottom();
+  window.addEventListener('resize', halfHeroBottom);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(halfHeroBottom);
 
   try {
@@ -176,11 +167,9 @@ export function initNovemberHome(root: HTMLElement): () => void {
   var cover = $('tt-cover');
   if (cover) {
     var pop = $('pop'), popSlot = $('pop-slot'), heroScreen = $('screen');
-    var videoTrigger = cover;
-    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen, openPop);
-    function openPop(trigger, start) {
-      videoTrigger = trigger;
-      popSlot.replaceChildren(createOverviewFrame(start ? { autoplay: '1', start: String(start) } : { autoplay: '1' }));
+    if (!still) _stopHeroAutoplay = mountHeroAutoplay(root, $('screen-slot'), heroScreen);
+    function openPop() {
+      popSlot.replaceChildren(createOverviewFrame({ autoplay: '1' }));
       pop.hidden = false; root.classList.add('popping'); document.body.style.overflow = 'hidden';
       $('pop-x').focus();
     }
@@ -188,10 +177,10 @@ export function initNovemberHome(root: HTMLElement): () => void {
       if (pop.hidden) return;
       popSlot.textContent = ''; // removing the player stops the sound
       pop.hidden = true; root.classList.remove('popping'); document.body.style.overflow = '';
-      (videoTrigger.getClientRects().length ? videoTrigger : heroScreen.querySelector('.hero-video'))?.focus();
+      (cover.getClientRects().length ? cover : $('hero-video-play')).focus();
     }
     _restore = closePop;
-    cover.addEventListener('click', function () { openPop(cover, 0); });
+    cover.addEventListener('click', openPop);
     $('pop-x').addEventListener('click', closePop);
     pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
@@ -339,7 +328,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
   var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if (fine && !still) {
     slot.addEventListener('pointermove', function (e) {
-      if (!tiltOn || pinned) return;
+      if (!tiltOn || pinned || scr.classList.contains('has-inline-player')) return;
       var r = slot.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       scr.style.transform = 'perspective(1100px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg)';

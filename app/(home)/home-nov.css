@@ -1,4 +1,7 @@
-/* TrainerTwin November homepage. Ported from the mock; every selector is scoped under .tt26. */
+/* TrainerTwin November homepage. Ported from the mock. */
+
+/* WebKit can crop iframe contents when a parent applies CSS zoom. */
+body:has(.tt26){zoom:1}
 
 /* Layout: dark twin stage, light wall of coaches, dark closing form. One accent, used for the twin and the button. */
 .tt26{
@@ -10,7 +13,7 @@
 }
 .tt26 *{box-sizing:border-box}
 .tt26{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.5}
-.tt26 .wrap{max-width:1024px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.tt26 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .tt26 h1,.tt26 h2,.tt26 h3,.tt26 p,.tt26 figure,.tt26 blockquote{margin:0}
 .tt26 h1,.tt26 h2,.tt26 h3{font-family:var(--display);font-weight:700;text-wrap:balance}
 .tt26 button,.tt26 input{font-family:inherit}
@@ -272,7 +275,6 @@
 .tt26 .end .foot{border-top:1px solid var(--line)}
 
 /* Keep the hero exactly one screen tall when the page is scaled */
-.tt26 .hero .wrap{min-height:calc(100svh / var(--z, 1))}
 
 /* Confirmation: a week strip where only day 7 can be booked */
 .tt26 .send p b{color:var(--paper);font-weight:700}
@@ -629,7 +631,7 @@
 .tt26 .screen.has-video{position:absolute;inset:0;border-radius:22px;border:0;overflow:hidden;transition:transform .25s ease-out;transform-origin:center;will-change:transform}
 .tt26 .screen.has-video:not(.pinned,.has-inline-player)::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.36),rgba(255,255,255,.08) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.19));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
 .tt26 .hero-video{display:block;width:100%;height:100%;border:0}
-.tt26 .screen.has-inline-player:not(.pinned){border-radius:0;box-shadow:none}
+.tt26 .screen.has-inline-player:not(.pinned){border-radius:0;box-shadow:none;will-change:auto}
 .tt26 .screen.has-inline-player:not(.pinned) .cover,.tt26 .screen.pinned .hero-video{display:none}
 .tt26 .hero-video-controls{display:none}
 .tt26 .solo:has(.screen.has-inline-player:not(.pinned)){gap:0}
@@ -637,7 +639,6 @@
 .tt26 .hero-video-controls button{min-height:44px;padding-inline:10px;border:0;background:none;color:var(--text-soft);font:600 13px var(--body);cursor:pointer}
 .tt26 .hero-video-controls button:hover{color:var(--paper)}
 .tt26 .hero-video-controls button:focus-visible{outline:2px solid var(--paper);outline-offset:-3px}
-.tt26 #hero-video-full{margin-inline-start:auto}
 .tt26 .screen.pinned{position:fixed;inset:auto;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:170px;height:auto;aspect-ratio:16/9;border-radius:14px;overflow:visible;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14);transition:none}
 .tt26 .screen.pinned video,.tt26 .screen.pinned .cover{border-radius:14px}
 .tt26 .screen.pinned .cover-title,.tt26 .screen.pinned .cover-chapters,.tt26 .screen.pinned .cover-len,.tt26 .screen.pinned .cover-brand{display:none}
@@ -1017,7 +1018,7 @@
 .tt26 .lead .assure{color:#8E94A0}
 .tt26 .lead .pitch .cta{color:#fff;font-size:16px}
 .tt26 .top nav a{font-size:14px}
-.tt26 .hero-main > .stage{flex:none;width:64%;max-width:486px}
+.tt26 .hero-main > .stage{flex:none;width:64%;max-width:clamp(536px,37vw,672px)}
 @media (min-width:641px){
   .tt26 .lead .pitch > p{max-width:none;white-space:nowrap}
 }

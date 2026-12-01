@@ -12,9 +12,6 @@ export function createOverviewFrame(params: Record<string, string>) {
 
 type YouTubePlayer = {
   mute(): void;
-  unMute(): void;
-  isMuted(): boolean;
-  getCurrentTime(): number;
   playVideo(): void;
   pauseVideo(): void;
   destroy(): void;
@@ -24,7 +21,7 @@ type YouTubeAPI = {
   Player: new (frame: HTMLIFrameElement, options: {
     events: {
       onReady: () => void;
-      onStateChange: (event: { target: YouTubePlayer; data: number }) => void;
+      onStateChange: (event: { data: number }) => void;
       onError: () => void;
     };
   }) => YouTubePlayer;
@@ -69,39 +66,24 @@ export function mountHeroAutoplay(
   root: HTMLElement,
   slot: HTMLElement,
   screen: HTMLElement,
-  openFullPlayer: (trigger: HTMLElement, start: number) => void,
 ) {
   const play = root.querySelector<HTMLButtonElement>("#hero-video-play");
-  const sound = root.querySelector<HTMLButtonElement>("#hero-video-sound");
-  const full = root.querySelector<HTMLButtonElement>("#hero-video-full");
-  if (!play || !sound || !full) return;
+  if (!play) return;
 
   let player: YouTubePlayer | undefined;
   let frame: HTMLIFrameElement | undefined;
   let ready = false;
   let started = false;
   let playing = false;
-  let muted = true;
   let visible = false;
   let requested = false;
   let disposed = false;
 
   const listeners = new AbortController();
-  const options = { signal: listeners.signal };
   play.addEventListener("click", () => {
     if (playing) player?.pauseVideo();
     else player?.playVideo();
-  }, options);
-  sound.addEventListener("click", () => {
-    if (!player) return;
-    muted = !muted;
-    if (muted) player.mute();
-    else player.unMute();
-    sound.textContent = muted ? "Unmute" : "Mute";
-  }, options);
-  full.addEventListener("click", () => {
-    openFullPlayer(full, Math.floor(player?.getCurrentTime() ?? 0));
-  }, options);
+  }, { signal: listeners.signal });
 
   function update() {
     const canPlay = visible && !document.hidden && !root.inert &&
@@ -142,16 +124,15 @@ export function mountHeroAutoplay(
             onReady: () => {
               if (disposed || !frame) return;
               ready = true;
+              screen.style.removeProperty("transform");
               screen.classList.add("has-inline-player");
               frame.hidden = false;
               update();
             },
-            onStateChange: ({ target, data }) => {
+            onStateChange: ({ data }) => {
               if (disposed) return;
               playing = data === YOUTUBE_PLAYING || data === YOUTUBE_BUFFERING;
               play.textContent = playing ? "Pause" : "Play";
-              muted = target.isMuted();
-              sound.textContent = muted ? "Unmute" : "Mute";
               if (playing) update();
             },
             onError: removePlayer,
