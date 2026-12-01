@@ -232,7 +232,7 @@
 
 .tt26-digest-card {
   position: absolute;
-  inset: var(--d-header-height) 0 var(--d-nav-height, 0px);
+  inset: var(--d-header-height) 0 0;
   padding: 16px 26px 30px;
   display: flex;
   flex-direction: column;
@@ -927,14 +927,16 @@
 }
 
 @media (max-width: 640px) {
-  .tt26-digest-shell {
-    --d-nav-height: 52px;
-  }
-
   .tt26-digest-arrow {
     position: absolute;
     z-index: 1;
     bottom: calc(4px + max(var(--d-frame-gutter), (100% - var(--d-frame-max-height)) / 2));
+    background: var(--d-grey);
+  }
+
+  .tt26-digest-arrow:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 
   .tt26-digest-prev {

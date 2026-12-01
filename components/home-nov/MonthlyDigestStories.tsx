@@ -215,13 +215,17 @@ export function MonthlyDigestStories({
           aria-roledescription="carousel"
           aria-label="TrainerTwin digest, November 2026"
           onPointerDown={(e) => {
-            swipeStartRef.current = { x: e.clientX, y: e.clientY };
+            if (!e.isPrimary || e.button !== 0) return;
             swipedRef.current = false;
+            if (!(e.target instanceof Element) || e.target.closest("a, button")) return;
+            swipeStartRef.current = { x: e.clientX, y: e.clientY };
             setHeld(true);
           }}
           onPointerUp={(e) => {
-            setHeld(false);
+            if (!e.isPrimary) return;
             const s = swipeStartRef.current;
+            swipeStartRef.current = null;
+            setHeld(false);
             if (!s) return;
             const dx = e.clientX - s.x;
             const dy = e.clientY - s.y;
@@ -230,23 +234,24 @@ export function MonthlyDigestStories({
               go(idx + (dx < 0 ? 1 : -1));
             }
           }}
-          onPointerCancel={() => setHeld(false)}
+          onPointerCancel={() => {
+            swipeStartRef.current = null;
+            setHeld(false);
+          }}
           onScrollCapture={(e) => {
             if (e.target instanceof HTMLElement && e.target.matches(".tt26-digest-card.on")) {
               setPaused(true);
             }
           }}
-          onClickCapture={(e) => {
-            if (swipedRef.current) {
-              e.stopPropagation();
-              e.preventDefault();
-              swipedRef.current = false;
-            }
-          }}
           onClick={(e) => {
-            if (!(e.target instanceof Element) || !e.target.closest(".tt26-digest-card.on") || e.target.closest("a, button")) return;
+            if (
+              swipedRef.current || e.detail === 0 ||
+              !(e.target instanceof Element) ||
+              !e.target.closest(".tt26-digest-card.on") ||
+              e.target.closest("a, button")
+            ) return;
             const { left, width } = e.currentTarget.getBoundingClientRect();
-            go(idx + (e.clientX - left < width / 3 ? -1 : 1));
+            go(idx + (e.clientX - left < width / 2 ? -1 : 1));
           }}
         >
           {/* Progress bars */}
@@ -280,7 +285,6 @@ export function MonthlyDigestStories({
                   visibility: idx === STORY_COUNT - 1 ? "hidden" : "visible",
                 }}
                 onClick={handleBuildClick}
-                onPointerDown={(e) => e.stopPropagation()}
               >
                 Build your twin today <span>→</span>
               </a>
@@ -302,7 +306,6 @@ export function MonthlyDigestStories({
                     return !p;
                   });
                 }}
-                onPointerDown={(e) => e.stopPropagation()}
               >
                 {paused ? "▶" : "❚❚"}
               </button>
@@ -314,7 +317,6 @@ export function MonthlyDigestStories({
                   e.stopPropagation();
                   onClose();
                 }}
-                onPointerDown={(e) => e.stopPropagation()}
               >
                 ✕
               </button>
