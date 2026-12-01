@@ -35,7 +35,6 @@ export function Markup({ onOpenDigest }: { onOpenDigest?: () => void }) {
         <span className="nav-digest-ring" aria-hidden="true" />
         Monthly digest
       </button>
-      <a className="top-cta" href="#build" data-go="build">Build my demo</a>
     </header>
 
     <div className="hero-main">

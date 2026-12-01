@@ -363,7 +363,6 @@
 /* Phone fixes */
 .tt26 .coaches > .wrap{width:100%}
 @media (max-width:640px){
-  .tt26 .top{flex-direction:column;align-items:flex-start;gap:8px}
   .tt26 .top nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;margin-left:-14px;scrollbar-width:none}
   .tt26 .top nav::-webkit-scrollbar{display:none}
   .tt26 .top nav a{flex:none;min-height:40px;font-size:14px;padding:0 12px}
@@ -880,7 +879,6 @@
 .tt26 .cover-title,.tt26 .cover.quiet .cover-title,.tt26 .cover.warm .cover-title{line-height:1.2;letter-spacing:-.015em}
 @media (max-width:640px){
   .tt26 .top nav{display:none}
-  .tt26 .lead h1{font-size:36px;line-height:1.1}
   .tt26 .coaches h2,.tt26 .uses h2,.tt26 .team h2,.tt26 .build h2{font-size:30px;line-height:1.15}
   .tt26 .vision-line{font-size:26px;line-height:1.25}
   .tt26 .pitch p,.tt26 .done p{font-size:16px}
@@ -905,15 +903,19 @@
    -0.045em tracking, 16px text, 16px/600 buttons, 12px/600 eyebrow. */
 @media (max-width:640px){
   .tt26 .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .tt26 .hero .wrap{min-height:0;padding-block:16px 24px;gap:24px}
+  .tt26 .hero-main{flex:none;flex-direction:column;flex-wrap:nowrap;gap:20px}
+  .tt26 .lead{flex:none;width:100%;gap:12px}
   .tt26 .lead,.tt26 .lead .pitch{text-align:center;align-items:center}
-  .tt26 .lead h1{font-size:32px;line-height:1.14;letter-spacing:-.045em;margin-inline:auto}
+  .tt26 .lead h1{max-width:16ch;font-size:clamp(29px,8.5vw,42px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+  .tt26 .lead h1 .hl{white-space:nowrap}
+  .tt26 .lead .pitch{gap:12px}
   .tt26 .lead .pitch p{margin-inline:auto}
-  .tt26 .lead .assure{grid-template-columns:max-content;justify-content:center;justify-items:center;text-align:left;gap:8px}
-  .tt26 .lead .assure li{white-space:nowrap;align-items:center}
+  .tt26 .lead .assure{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+  .tt26 .lead .assure li{white-space:normal;align-items:center;line-height:1.35}
   .tt26 .lead .assure svg{margin-top:0}
   .tt26 .logos{justify-content:center}
   .tt26 .logos b{text-align:center}
-  .tt26 .hero-main > .stage{margin-top:-24px}
   .tt26 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-align:center}
   .tt26 .coaches h2,.tt26 .uses h2,.tt26 .team h2,.tt26 .build h2{font-size:30px;line-height:1.15;letter-spacing:-.04em;text-align:center;margin-inline:auto}
   .tt26 .uses-sub,.tt26 .team-sub{font-size:16px;line-height:1.6;text-align:center;margin-inline:auto}
@@ -959,7 +961,6 @@
   .tt26 .uses .wrap{padding-block:56px}
   .tt26 .build .wrap{padding-block:56px}
   .tt26 .vision .wrap{padding-block:64px 56px}
-  .tt26 .lead h1{font-size:clamp(28px,8.6vw,32px)}
   .tt26 .coaches h2,.tt26 .uses h2,.tt26 .team h2,.tt26 .build h2{font-size:clamp(24px,7.4vw,30px);max-width:none}
   .tt26 .vision-line{font-size:clamp(22px,6.6vw,26px)}
   .tt26 .spot{padding:14px;gap:16px}
@@ -1000,20 +1001,13 @@
 .tt26 .daychip[aria-pressed="true"] .daychip-m{color:var(--ink)}
 @media (max-width:380px){.tt26 .daychip-d{font-size:18px}}
 
-/* Header button: phones only (laptops have the section menu), like the live site's "Request a demo" */
-.tt26 .top-cta{display:none}
-@media (max-width:640px){
-  .tt26 .top{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
-  .tt26 .top-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-}
-
 /* V2 hero: smaller pitch, grey assurances, white button label, 14px nav */
 .tt26 .lead h1 .hl{color:#FFD84A}
 .tt26 .lead .pitch > p{font-size:14px}
 .tt26 .lead .assure{color:#8E94A0}
 .tt26 .lead .pitch .cta{color:#fff;font-size:16px}
 .tt26 .top nav a{font-size:14px}
-.tt26 .hero-main > .stage{width:64%;max-width:486px}
+.tt26 .hero-main > .stage{flex:none;width:64%;max-width:486px}
 @media (min-width:641px){
   .tt26 .lead .pitch > p{max-width:none;white-space:nowrap}
 }
@@ -1027,6 +1021,19 @@
   animation:tt26-shine 3.2s linear infinite;
 }
 @keyframes tt26-shine{to{background-position:-120% 0}}
+@media (max-width:640px){
+  .tt26 .lead .eyebrow{margin:0;background:none;color:var(--text-soft);animation:none;text-transform:none;letter-spacing:0;font-size:13px}
+  .tt26 .lead .pitch > p{max-width:34ch;font-size:15px;line-height:1.45}
+  .tt26 .lead .pitch .cta{color:var(--ink)}
+  .tt26 .hero-main > .stage{width:100%}
+  .tt26 .hero-main .screen-slot{aspect-ratio:auto;height:clamp(88px,26vw,132px)}
+  .tt26 .screen.has-video:not(.pinned){aspect-ratio:auto}
+  .tt26 .screen:not(.pinned) .cover.warm{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:4px 12px;padding:12px 16px;text-align:left}
+  .tt26 .screen:not(.pinned) .cover-brand{display:none}
+  .tt26 .screen:not(.pinned) .cover-big-play{grid-row:span 2;width:44px;height:44px}
+  .tt26 .screen:not(.pinned) .cover-title{justify-self:start;text-wrap:wrap}
+  .tt26 .screen:not(.pinned) .cover-len{position:static;justify-self:start;padding:0;background:none;color:var(--text-soft);font-size:12px}
+}
 
 /* What they've told us: four cards in the content width, straight, quote at body size */
 .tt26 .told{width:100%;align-items:center}
@@ -1201,19 +1208,20 @@
 }
 .tt26 .top-digest{display:none}
 @media (max-width:640px){
-  .tt26 .top{flex-wrap:wrap}
+  .tt26 .top{gap:8px}
+  .tt26 .top .brand{gap:6px;font-size:18px}
   .tt26 .top-digest{
     display:inline-flex;
     align-items:center;
     gap:6px;
-    min-height:40px;
-    padding:0 10px;
+    min-height:44px;
+    padding:0 8px;
     border:1px solid rgba(255,255,255,.14);
     border-radius:999px;
     background:rgba(255,255,255,.06);
     color:var(--paper);
     font:inherit;
-    font-size:13px;
+    font-size:12px;
     font-weight:600;
     cursor:pointer;
     white-space:nowrap;

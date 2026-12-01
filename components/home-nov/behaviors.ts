@@ -29,8 +29,9 @@ export function initNovemberHome(root: HTMLElement): () => void {
     var wrap = root.querySelector('#twin .wrap');
     var heroStage = root.querySelector('.hero-main > .stage');
     if (!wrap || !heroStage) return;
-    heroStage.style.flex = 'none';
-    heroStage.style.paddingBottom = '0px';
+    heroStage.style.paddingBottom = '';
+    wrap.style.minHeight = '';
+    if (window.matchMedia('(max-width: 640px)').matches) return;
     wrap.style.minHeight = '0px';
     var content = wrap.getBoundingClientRect().height;
     var slack = Math.max(0, window.innerHeight - content);
@@ -475,6 +476,6 @@ export function initNovemberHome(root: HTMLElement): () => void {
     var wrap = root.querySelector('#twin .wrap');
     var heroStage = root.querySelector('.hero-main > .stage');
     if (wrap) wrap.style.minHeight = '';
-    if (heroStage) { heroStage.style.flex = ''; heroStage.style.paddingBottom = ''; }
+    if (heroStage) heroStage.style.paddingBottom = '';
   };
 }
