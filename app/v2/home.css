@@ -1627,3 +1627,11 @@
   line-height: 19px;
   font-weight: var(--tt-weight-cta, 600);
 }
+
+/* Hero: 24px less air above the eyebrow (115px -> 91px). On a phone the shared
+   rule already sets its own, smaller padding. */
+@media (min-width: 641px) {
+  .tt-v2page .hero--centered .hero-v3-inner {
+    padding-top: 91px;
+  }
+}
