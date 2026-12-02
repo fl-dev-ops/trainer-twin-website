@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/v2/SiteHeader";
 import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
+import { CoachSpotlight } from "@/components/v2/CoachSpotlight";
 import { GlassTwin } from "@/components/v2/GlassTwin";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
@@ -81,6 +82,7 @@ export default function Home() {
           centered
         />
         <GlassTwin />
+        <CoachSpotlight />
         <UseCases />
         <SetupSteps />
         <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />
