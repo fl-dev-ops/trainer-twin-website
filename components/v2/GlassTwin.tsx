@@ -114,6 +114,15 @@ export function GlassTwin() {
       sec.style.setProperty("--gt-vh", `${vh}px`);
       sec.style.setProperty("--gt-h", `${vh * 2.1}px`);
       edge = window.innerWidth / z <= 860 ? 12 : 24;
+      /* Closed, the panel is as wide as the content of the other sections (the
+         page's own centred column), not the whole screen; it widens to the full
+         screen as it grows. */
+      const column = document.querySelector<HTMLElement>(".tt-v2page .wrap");
+      if (column) {
+        const box = column.getBoundingClientRect();
+        const left = box.left / z + (parseFloat(getComputedStyle(column).paddingLeft) || 0);
+        edge = Math.max(edge, left);
+      }
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
         if (!el) return;
