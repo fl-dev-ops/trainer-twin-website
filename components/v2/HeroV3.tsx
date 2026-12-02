@@ -17,6 +17,7 @@ export function HeroV3({
   assurances,
   partnersLabel,
   partners,
+  media,
 }: {
   eyebrow?: string;
   headline?: ReactNode;
@@ -30,6 +31,8 @@ export function HeroV3({
   /** Replaces the Microsoft / AWS trust line: a label and the names after it. */
   partnersLabel?: string;
   partners?: Array<{ name: string; src?: string; width?: number; height?: number }>;
+  /** Sits under the button and ticks, above the partners: the hero video. */
+  media?: ReactNode;
 } = {}) {
   return (
     <section className={centered ? "hero hero--v3 hero--centered" : "hero hero--v3"}>
@@ -85,6 +88,8 @@ export function HeroV3({
               ))}
             </ul>
           ) : null}
+
+          {media ? <div className="hero-v3-media">{media}</div> : null}
 
           {partners ? (
             <div className="hero-v3-trust">

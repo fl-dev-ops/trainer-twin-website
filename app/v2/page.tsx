@@ -3,6 +3,7 @@ import { CompareTwin, type CompareColumn } from "@/components/v2/CompareTwin";
 import { EarlyAccessSteps } from "@/components/v2/EarlyAccessSteps";
 import { FoundingTrainers } from "@/components/v2/FoundingTrainers";
 import { HeroV3 } from "@/components/v2/HeroV3";
+import { HeroVideo } from "@/components/v2/HeroVideo";
 import { PageFooter } from "@/components/v2/PageFooter";
 import { SiteHeader } from "@/components/v2/SiteHeader";
 import { WantToTwin } from "@/components/v2/WantToTwin";
@@ -118,6 +119,7 @@ export default function Home() {
           lede="We build your demo from your public courses, videos, books or posts."
           ctaLabel="Build my free demo"
           assurances={["No private content needed", "Your IP stays yours"]}
+          media={<HeroVideo />}
           partnersLabel="Part of"
           partners={[
             { name: "Microsoft for Startups", src: "/home-v3/microsoft.png", width: 24, height: 24 },

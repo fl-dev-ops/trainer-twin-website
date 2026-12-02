@@ -1507,3 +1507,82 @@
   line-height: 1.6;
   color: var(--tt-text-secondary);
 }
+
+/* ----------------------------------------------------------- hero video
+   The YouTube film sits under the button and ticks, centred, in a 16:9 frame
+   with a thin orange edge. The page is zoomed 1.1, and Safari crops an iframe
+   inside a zoomed page, so the frame undoes it. */
+.tt-v2page .hero-v3-media {
+  width: min(100%, 760px);
+  margin-block: var(--tt-space-4, 16px);
+}
+.tt-v2page .hero-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgb(254 89 0 / 0.35);
+  box-shadow: 0 0 60px -18px rgb(254 89 0 / 0.35);
+}
+.tt-v2page .hero-frame {
+  position: absolute;
+  inset: 0;
+  zoom: calc(1 / 1.1);
+}
+.tt-v2page .hero-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+/* Covers YouTube's own start, pause and end screens. */
+.tt-v2page .hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+}
+.tt-v2page .hero-video[data-playing="true"] .hero-poster {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+/* A click anywhere on the video switches the sound. */
+.tt-v2page .hero-sound {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.tt-v2page .hero-sound-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(14 16 20 / 0.68);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.tt-v2page .hero-sound:focus-visible {
+  outline: 3px solid var(--tt-primary);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .tt-v2page .hero-sound:hover .hero-sound-icon {
+    background: rgb(14 16 20 / 0.9);
+  }
+}
