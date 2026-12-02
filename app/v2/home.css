@@ -1760,6 +1760,12 @@
   width: min(960px, calc(100% - 48px));
   transform: translate(-50%, -50%);
 }
+/* The field and button keep the width they had in the narrower card (640px less
+   its padding), centred in the wider one. */
+.tt-v2page .vision-float .doubts-row {
+  max-width: 592px;
+  margin-inline: auto;
+}
 .tt-v2page .vision-float .doubts {
   max-width: none;
   margin: 0;
