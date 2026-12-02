@@ -36,6 +36,8 @@ export function HeroVideo() {
   const trigger = useRef<HTMLButtonElement>(null);
   const [root, setRoot] = useState<Element | null>(null);
   const [open, setOpen] = useState(false);
+  /* The widget in the corner can be closed; it stays closed until the page reloads. */
+  const [dismissed, setDismissed] = useState(false);
   const docked = useRef(false);
 
   /* The card and popup are rendered inside the page's own wrapper, so the page's
@@ -258,42 +260,52 @@ export function HeroVideo() {
               </div>
               {/* The small widget the video becomes: a portrait loop with a play
                   pill in the middle and the logo under a shade at the bottom. */}
-              <div
-                ref={widget}
-                className="hero-widget"
-                data-on="false"
-                style={{ opacity: 0 }}
-              >
-                <video
-                  ref={widgetClip}
-                  className="hero-widget-clip"
-                  src="/v2/widget-demo.mp4"
-                  poster="/v2/widget-demo-poster.jpg"
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-hidden="true"
-                />
-                <span className="hero-widget-shade" aria-hidden="true" />
-                <button
-                  type="button"
-                  className="hero-widget-play"
-                  aria-haspopup="dialog"
-                  onClick={() => setOpen(true)}
+              {dismissed ? null : (
+                <div
+                  ref={widget}
+                  className="hero-widget"
+                  data-on="false"
+                  style={{ opacity: 0 }}
                 >
-                  <Play
-                    size={14}
-                    strokeWidth={0}
-                    fill="currentColor"
+                  <video
+                    ref={widgetClip}
+                    className="hero-widget-clip"
+                    src="/v2/widget-demo.mp4"
+                    poster="/v2/widget-demo-poster.jpg"
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
                     aria-hidden="true"
                   />
-                  Watch 2min demo
-                </button>
-                <span className="hero-widget-logo" aria-hidden="true">
-                  <LogoSymbol size={22} />
-                </span>
-              </div>
+                  <span className="hero-widget-shade" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="hero-widget-play"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(true)}
+                  >
+                    <Play
+                      size={14}
+                      strokeWidth={0}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+                    Watch 2min demo
+                  </button>
+                  <button
+                    type="button"
+                    className="hero-widget-close"
+                    aria-label="Close the video widget"
+                    onClick={() => setDismissed(true)}
+                  >
+                    <X size={14} strokeWidth={2.4} aria-hidden="true" />
+                  </button>
+                  <span className="hero-widget-logo" aria-hidden="true">
+                    <LogoSymbol size={22} />
+                  </span>
+                </div>
+              )}
               {open ? <VideoPopup onClose={close} /> : null}
             </>,
             root,
