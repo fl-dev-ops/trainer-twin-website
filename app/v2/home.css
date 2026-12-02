@@ -3798,8 +3798,15 @@
    look the same, and cost far less to draw). While the frosted bar is showing,
    the older blur strip under it is switched off completely, so only one
    backdrop blur is at work. */
-.tt-v2page .l-footer-v3-cta > div[aria-hidden="true"] > div {
-  filter: none !important;
+/* The two glow elements are gone: their gradients are drawn as the band's own
+   background instead, with no layer of their own to be dropped and redrawn. */
+.tt-v2page .l-footer-v3-cta > div[aria-hidden="true"] {
+  display: none;
+}
+.tt-v2page .l-footer-v3-cta {
+  background-image:
+    radial-gradient(circle 520px at 70px 70px, rgb(255 102 0 / 0.2) 0%, rgb(255 150 80 / 0.08) 40%, transparent 100%),
+    radial-gradient(circle 520px at calc(100% - 70px) calc(100% - 150px), rgb(255 102 0 / 0.2) 0%, rgb(255 150 80 / 0.08) 40%, transparent 100%);
 }
 .tt-v2page .hdr.is-floating::before {
   display: none;
