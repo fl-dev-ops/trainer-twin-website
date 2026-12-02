@@ -178,7 +178,6 @@ function Controls({ on }: { on?: "mic" | "clip" }) {
       {c(glyph(<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>, 18), "mic")}
       {c(glyph(<path d="M4 5h16v11H9l-5 4z" />, 18), "chat")}
       {c(glyph(<path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8" />, 18), "clip")}
-      {c(glyph(<path d="M5 21V4h11l-2 4 2 4H5" />, 18), "flag")}
       <span className="end">{glyph(<path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a10 10 0 0 0-5 0V15l-3 1.5z" />, 20)}</span>
     </div>
   );

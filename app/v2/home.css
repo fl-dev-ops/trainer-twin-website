@@ -1132,10 +1132,14 @@
 }
 .tt-v2page .uc {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* The list and the screen sit side by side as one group, centred in the
+     section, with no spare room between them. */
+  --screen-w: 430px;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 460px) minmax(0, var(--screen-w));
+  justify-content: center;
+  column-gap: 32px;
+  align-items: center;
   margin-top: var(--tt-space-10, 40px);
 }
 .tt-v2page .uc-list {
@@ -1235,18 +1239,17 @@
 .tt-v2page .uc-stage {
   --screen-scale: 0.7;
   position: relative;
-  align-self: center;
   width: 100%;
   min-height: calc(470px * var(--screen-scale));
 }
 .tt-v2page .uc-swap {
   position: absolute;
   left: 0;
-  right: 0;
   top: 0;
+  width: calc(100% / var(--screen-scale));
   height: 470px;
   scale: var(--screen-scale);
-  transform-origin: 50% 0;
+  transform-origin: 0 0;
   animation: uc-swap 220ms var(--ease-out);
 }
 @keyframes uc-swap {
@@ -1540,7 +1543,12 @@
 .tt-v2page .uc-idea-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 900px) {
-  .tt-v2page .uc { grid-template-columns: minmax(0, 1fr); }
+  .tt-v2page .uc {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    row-gap: 24px;
+  }
+  .tt-v2page .uc-stage { width: min(100%, var(--screen-w)); margin-inline: auto; }
   .tt-v2page .uc-stage { min-height: calc(470px * var(--screen-scale)); }
 }
 @media (max-width: 640px) {
