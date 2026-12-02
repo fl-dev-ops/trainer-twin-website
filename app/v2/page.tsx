@@ -68,7 +68,7 @@ export default function Home() {
         <Faq />
       </main>
       <PageFooter
-        inlineMenu
+        centerBrand
         afterCta={<Vision />}
         cta={<EarlyAccessSteps />}
         nav={NAV_HOME}

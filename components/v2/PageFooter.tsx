@@ -65,11 +65,14 @@ export function PageFooter({
   logoSize,
   inlineMenu,
   afterCta,
+  centerBrand,
 }: {
   /** Shows the links as one row of menu items. See `SiteFooter`. */
   inlineMenu?: boolean;
   /** A band between the form and the dark link area. See `SiteFooter`. */
   afterCta?: ReactNode;
+  /** No menus; the logo and tagline are centred. See `SiteFooter`. */
+  centerBrand?: boolean;
   cta?: ReactNode;
   /** See `SiteFooter` — drops the intro-copy-plus-form row entirely. */
   hideCta?: boolean;
@@ -114,6 +117,7 @@ export function PageFooter({
         logoSize={logoSize}
         inlineMenu={inlineMenu}
         afterCta={afterCta}
+        centerBrand={centerBrand}
       />
     </div>
   );

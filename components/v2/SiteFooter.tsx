@@ -91,6 +91,7 @@ export function SiteFooter({
   logoSize,
   inlineMenu = false,
   afterCta,
+  centerBrand = false,
 }: {
   columns?: FooterColumn[];
   /** Shows every link as one row of menu items, like the header's nav, with
@@ -98,6 +99,8 @@ export function SiteFooter({
   inlineMenu?: boolean;
   /** A band that sits between the form and the dark link area (v3 layout). */
   afterCta?: ReactNode;
+  /** No menus: the logo and tagline sit alone, centred. */
+  centerBrand?: boolean;
   /**
    * Replaces the stacked invite form. Copy stays on the left; `cta` sits on
    * the right, stacking under the copy below `md`.
@@ -225,7 +228,13 @@ export function SiteFooter({
     <>
       {/* ----------------------------------------------------- link grid */}
       <div className="grid gap-12 py-12 md:grid-cols-12 md:gap-8">
-        <div className="flex flex-col items-start gap-6 md:col-span-4">
+        <div
+          className={
+            centerBrand
+              ? "flex flex-col items-center gap-6 text-center md:col-span-12"
+              : "flex flex-col items-start gap-6 md:col-span-4"
+          }
+        >
           {/* 28, down from 40 — the lockup was reading as a second
                 headline above the strapline rather than as a mark. v3 goes
                 further, to 22, matching its own header's `<Logo size={22} />`
@@ -248,7 +257,7 @@ export function SiteFooter({
               dropping Legals left three columns spread thin across the same
               8-span width, so v3 clusters them tighter and to the right
               instead of stretching each to fill the leftover space. */}
-        {inlineMenu ? (
+        {centerBrand ? null : inlineMenu ? (
           <nav
             aria-label="Footer"
             className="flex flex-wrap items-start gap-x-8 gap-y-3 md:col-span-8 md:justify-end"
