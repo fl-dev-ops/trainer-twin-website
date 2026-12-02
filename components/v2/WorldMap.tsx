@@ -32,8 +32,11 @@ const ROTATE_MS = 2600;
 /** After a visitor picks a coach, stay on that one this long. */
 const HOLD_MS = 12000;
 
-/** The coastline: one solid, light grey line. */
-const LINE = "#d3d1cc";
+/** The coastline: one solid line in the theme gradient, orange on the left
+    to blue on the right, softened so it stays quiet behind the faces. */
+const LINE_FROM = "#f4a27a";
+const LINE_MID = "#d6bcd0";
+const LINE_TO = "#86a0f4";
 
 /* The reveal, in seconds, and quick: the coastline spreads out from India in
    under a second, and the faces follow one by one almost at once, overlapping
@@ -111,7 +114,11 @@ export function WorldMap() {
       const reach = t * SPREAD;
       /* The coastline, drawn a short piece at a time so it fades in as the
          reveal spreads out from India. */
-      x.strokeStyle = LINE;
+      const gradient = x.createLinearGradient(0, 0, w, 0);
+      gradient.addColorStop(0, LINE_FROM);
+      gradient.addColorStop(0.5, LINE_MID);
+      gradient.addColorStop(1, LINE_TO);
+      x.strokeStyle = gradient;
       x.lineWidth = 1.5;
       x.lineCap = "round";
       x.lineJoin = "round";
