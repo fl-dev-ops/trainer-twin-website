@@ -1873,8 +1873,10 @@
   outline: 2px solid var(--tt-primary);
   outline-offset: 2px;
 }
+/* The fields are 20px apart; the hint belongs to the field above it, so it is
+   pulled back up to sit 6px under that field. */
 .tt-v2page .ea-hint {
-  margin: 6px 0 0;
+  margin: -14px 0 0;
   font-size: 12px;
   line-height: 16px;
   color: var(--tt-text-muted);
