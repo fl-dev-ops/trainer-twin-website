@@ -1848,14 +1848,15 @@
   grid-template-columns: 18px 1fr;
   gap: 12px;
   align-items: start;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
   color: var(--tt-text-primary);
 }
 .tt-v2page .gt-can li svg {
   width: 18px;
   height: 18px;
-  margin-top: 3px;
+  margin-top: 1px;
   color: #2f7a4b;
 }
 .tt-v2page .gt-can li.is-miss {
