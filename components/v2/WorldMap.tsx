@@ -28,7 +28,7 @@ const AT: Record<string, [number, number]> = {
 };
 
 /** How long each coach stays open before the next one opens. */
-const ROTATE_MS = 4200;
+const ROTATE_MS = 2600;
 /** After a visitor picks a coach, stay on that one this long. */
 const HOLD_MS = 12000;
 
