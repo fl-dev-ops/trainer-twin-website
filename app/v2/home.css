@@ -2285,3 +2285,186 @@
 @media (prefers-reduced-motion: reduce) {
   .tt-v2page .wm-pin::after { animation: none; }
 }
+
+/* ======================================================= testimonials (V16)
+   Next to the world map: the lead message on a soft orange-and-blue ground with
+   three numbers under it, and four smaller cards below. */
+.tt-v2page .ts {
+  padding: 56px 0 72px;
+  background: #f7f7f7;
+}
+.tt-v2page .ts .head {
+  max-width: 820px;
+}
+.tt-v2page .ts-soft {
+  color: var(--tt-text-muted);
+}
+.tt-v2page .ts-feat {
+  position: relative;
+  margin: var(--tt-space-10, 40px) 0 0;
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: 26px;
+  overflow: hidden;
+}
+.tt-v2page .ts-fbg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 90% at 15% 20%, #f6c4a3, transparent 70%),
+    radial-gradient(50% 80% at 90% 80%, #bccdf7, transparent 70%),
+    radial-gradient(40% 60% at 60% 10%, #f9e1c8, transparent 70%),
+    #efe7dd;
+}
+.tt-v2page .ts-fin {
+  position: relative;
+  padding: clamp(26px, 4vw, 56px);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.tt-v2page .ts-feat blockquote {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--tt-text-primary);
+}
+.tt-v2page .ts-feat figcaption,
+.tt-v2page .ts-nt figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.tt-v2page .ts-feat figcaption b,
+.tt-v2page .ts-nt figcaption b {
+  display: block;
+  font-weight: 600;
+  color: var(--tt-text-primary);
+}
+.tt-v2page .ts-feat figcaption small,
+.tt-v2page .ts-nt figcaption small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .ts-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.tt-v2page .ts-av--tw { background: #fbe6da; color: #b03f12; }
+.tt-v2page .ts-av--gr { background: #ecebe6; color: #55534d; }
+.tt-v2page .ts-tag {
+  margin-left: auto;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #d8d4cb;
+  font-size: 13px;
+}
+.tt-v2page .ts-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 34px;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+}
+.tt-v2page .ts-stats div {
+  padding: 22px 20px 0 0;
+}
+.tt-v2page .ts-stats b {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: #b03f12;
+}
+.tt-v2page .ts-stats span {
+  display: block;
+  max-width: 26ch;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .ts-notes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.tt-v2page .ts-nt {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 22px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e8e5de;
+}
+.tt-v2page .ts-nt p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tt-text-primary);
+}
+.tt-v2page .ts-nt figcaption {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.tt-v2page .ts-wa {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 12px !important;
+  border-radius: 10px 10px 10px 3px;
+  background: #dcf8c6;
+}
+.tt-v2page .ts-wa span {
+  margin-left: 10px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #6b7a63;
+}
+.tt-v2page .ts-nt--thread {
+  gap: 7px;
+}
+.tt-v2page .ts-lbl {
+  margin: 0 0 4px !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  color: var(--tt-text-muted) !important;
+}
+.tt-v2page .ts-msg {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f1efea;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.tt-v2page .ts-msg--me {
+  align-self: flex-end;
+  background: #dcf8c6;
+}
+@media (max-width: 1000px) {
+  .tt-v2page .ts-notes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .tt-v2page .ts-notes { grid-template-columns: minmax(0, 1fr); }
+  .tt-v2page .ts-stats { grid-template-columns: minmax(0, 1fr); }
+  .tt-v2page .ts-feat figcaption { flex-wrap: wrap; }
+}
