@@ -3223,3 +3223,10 @@
      the bottom of this band, plus some air above it. */
   padding-bottom: 130px;
 }
+
+/* The early-access badge's confetti icon: a filled glyph, in the same light
+   tone the old outline envelope was drawn in. */
+.tt-v2page .ea-badge-glyph {
+  fill: var(--tt-on-night-2);
+  stroke: none;
+}
