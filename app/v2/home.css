@@ -1805,9 +1805,9 @@
 }
 .tt-v2page .gt-card-name h3 {
   margin: 0;
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
   color: var(--tt-text-primary);
 }
 .tt-v2page .gt-card-icon {
