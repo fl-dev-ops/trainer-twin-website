@@ -8,7 +8,6 @@ export function Testimonials() {
     <section className="ts" id="said" aria-labelledby="said-h">
       <div className="wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">What they say</span>
           <h2 id="said-h">What they’ve told us</h2>
         </div>
 

@@ -2698,6 +2698,10 @@
 .tt-v2page .ts .head {
   max-width: 820px;
 }
+/* A step down from the other section titles (44px). */
+.tt-v2page .ts .head h2 {
+  font-size: 36px;
+}
 .tt-v2page .ts-feat {
   position: relative;
   margin: var(--tt-space-10, 40px) 0 0;
