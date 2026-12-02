@@ -1770,7 +1770,9 @@
   margin: var(--tt-space-10, 40px) auto 0;
   padding: var(--tt-space-6, 24px);
   border-radius: 20px;
-  background: var(--tt-surface-sunken);
+  /* The same near-black as the "different idea" bar in the use cases. */
+  background: #131417;
+  color: #fff;
   text-align: center;
 }
 .tt-v2page .doubts-title {
@@ -1778,13 +1780,13 @@
   font-size: 18px;
   line-height: 26px;
   font-weight: 600;
-  color: var(--tt-text-primary);
+  color: #fff;
 }
 .tt-v2page .doubts-sub {
   margin: 4px 0 var(--tt-space-4, 16px);
   font-size: 14px;
   line-height: 20px;
-  color: var(--tt-text-secondary);
+  color: #a3a6af;
 }
 .tt-v2page .doubts-row {
   display: flex;
@@ -1795,18 +1797,27 @@
   min-width: 0;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--tt-border-field, var(--tt-border));
+  border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 12px;
-  background: #fff;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
   font: inherit;
   font-size: 15px;
+}
+.tt-v2page .doubts-row input::placeholder {
+  color: #8d909a;
+}
+.tt-v2page .doubts-row input:focus {
+  outline: none;
+  border-color: #f26a2e;
+  background: rgb(255 255 255 / 0.09);
 }
 .tt-v2page .doubts-row button {
   height: 44px;
   padding: 0 20px;
   border: 0;
   border-radius: 12px;
-  background: var(--tt-text-primary);
+  background: #f26a2e;
   color: #fff;
   font: inherit;
   font-size: 15px;
@@ -1819,13 +1830,13 @@
 }
 .tt-v2page .doubts-thanks {
   margin: 0;
-  color: var(--tt-success);
+  color: #7ddba1;
   font-weight: 600;
 }
 .tt-v2page .doubts-error {
   margin: 8px 0 0;
   font-size: 13px;
-  color: var(--tt-danger, #c0392b);
+  color: #ff9b8c;
 }
 
 /* ------------------------------------------------------ invite form chips */
