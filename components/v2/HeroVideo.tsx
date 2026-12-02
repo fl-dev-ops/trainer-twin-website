@@ -166,6 +166,13 @@ export function HeroVideo() {
   useEffect(() => {
     const el = lens.current;
     if (!root || !el) return;
+    /* The lens filter works in Chrome and Edge only; everything on iOS, and
+       Safari, uses the plain blur. */
+    const ua = navigator.userAgent;
+    const chromium =
+      /Chrome|Chromium|Edg\//.test(ua) &&
+      !/iPhone|iPad|iPod|CriOS|EdgiOS/.test(ua);
+    card.current?.setAttribute("data-lens", chromium ? "true" : "false");
     const n = 128;
     const c = document.createElement("canvas");
     c.width = c.height = n;
