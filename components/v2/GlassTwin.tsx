@@ -7,7 +7,7 @@ import { Icon } from "./icons";
 import { PartnersCard } from "./PartnersCard";
 import { createGlass } from "./ribbedGlass";
 
-/* The light behind the glass shifts between these two as you scroll. */
+/* The two lights behind the glass: one on the left, one on the right. */
 const ORANGE = [0.92, 0.42, 0.24];
 const BLUE = [0.3, 0.45, 0.93];
 
@@ -92,7 +92,6 @@ export function GlassTwin() {
     const zoom = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
 
     let melt = 0;
-    let mix = 0;
     let top = 96;
     let drop = 0;
     let edge = 24;
@@ -101,7 +100,12 @@ export function GlassTwin() {
     const glass = createGlass(
       cv,
       {
-        hue: () => ORANGE.map((v, i) => v + (BLUE[i] - v) * mix),
+        /* Red-orange on the left, blue on the right, nearly white where they
+           meet. Held still: scrolling only grows and softens the panel. */
+        hue: () => ORANGE,
+        hue2: () => BLUE,
+        across: true,
+        still: true,
         rib: 48,
         blur: () => melt,
       },
@@ -159,8 +163,6 @@ export function GlassTwin() {
          section is leaving, straight into the page behind it. */
       const out = ease((q - 0.72) / 0.28);
       melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
-      /* Orange at the top, blue in the middle, orange again at the bottom. */
-      mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
       glass?.draw();
 
       box.style.clipPath = `inset(${(top + drop) * c}px ${edge * c}px ${(top - drop) * c}px round ${28 * c}px)`;
