@@ -2436,11 +2436,9 @@
   gap: 14px;
   width: 100%;
   padding: 20px 32px 24px;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow:
-    0 2px 6px rgb(30 28 25 / 0.04),
-    0 16px 40px rgb(30 28 25 / 0.06);
+  /* No panel behind the logos: just the label and the row. */
+  background: none;
+  box-shadow: none;
 }
 .tt-v2page .ps-label {
   margin: 0;
