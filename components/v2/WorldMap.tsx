@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FOUNDERS } from "./coaches";
-import { LAND_EDGE } from "./landDots";
+import { FOUNDERS, placeOf } from "./coaches";
+import { landContours } from "./landDots";
 
 /* Where each coach sits on the 131 x 55 dot grid. Near their country, nudged
    apart where a country has several (the UK, the UAE) so the faces never sit on
@@ -32,7 +32,8 @@ const ROTATE_MS = 4200;
 /** After a visitor picks a coach, stay on that one this long. */
 const HOLD_MS = 12000;
 
-const DOT = "#bdb9b2";
+/** The coastline: one solid, light grey line. */
+const LINE = "#d3d1cc";
 /** Where the dots start spreading from: India. */
 const ORIGIN = [(80.2 + 128) / 2.2, (72 - 13) / 2.2] as const;
 
@@ -41,7 +42,7 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const COACHES = FOUNDERS.filter((c) => AT[c.name]);
 
 /**
- * "Already building with coaches." The outline of the world, in dots, drawn from India
+ * "Already building with coaches." The outline of the world, as one solid line, drawn from India
  * outwards, then each coach's face appears where they are. One face opens at a
  * time into a small card with their details, then closes as the next opens.
  */
@@ -57,6 +58,21 @@ export function WorldMap() {
   const hovering = useRef(false);
   const holdUntil = useRef(0);
 
+  /* Each card is as wide as its own words: measure the text once the font is in
+     and hand the width to the CSS. */
+  useEffect(() => {
+    const box = mapBox.current;
+    if (!box) return;
+    const measure = () => {
+      box.querySelectorAll<HTMLElement>(".wm-coach").forEach((b) => {
+        const info = b.querySelector<HTMLElement>(".wm-info");
+        if (info) b.style.setProperty("--w", `${Math.ceil(info.scrollWidth) + 108}px`);
+      });
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+  }, []);
+
   useEffect(() => {
     const sec = section.current;
     const box = mapBox.current;
@@ -64,6 +80,7 @@ export function WorldMap() {
     if (!sec || !box || !cv) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const lines = landContours();
     let t = reduced ? 99 : 0;
     let raf = 0;
     let last = 0;
@@ -84,15 +101,24 @@ export function WorldMap() {
       x.clearRect(0, 0, w, h);
       const u = w / 131;
       const reach = t * 62;
-      x.fillStyle = DOT;
-      for (let i = 0; i < LAND_EDGE.length; i += 2) {
-        const dist = Math.hypot(LAND_EDGE[i] - ORIGIN[0], LAND_EDGE[i + 1] - ORIGIN[1]);
-        const g = clamp((reach - dist) / 9);
-        if (!g) continue;
-        x.globalAlpha = g;
-        x.beginPath();
-        x.arc((LAND_EDGE[i] + 0.5) * u, (LAND_EDGE[i + 1] + 0.5) * u, u * (0.34 + 0.22 * Math.sin(Math.PI * g)), 0, 7);
-        x.fill();
+      /* The coastline, drawn a short piece at a time so it can fade in as the
+         reveal spreads out from India. */
+      x.strokeStyle = LINE;
+      x.lineWidth = 1.5;
+      x.lineCap = "round";
+      x.lineJoin = "round";
+      for (const line of lines) {
+        for (let i = 0; i < line.length - 2; i += 2) {
+          const mx = (line[i] + line[i + 2]) / 2;
+          const my = (line[i + 1] + line[i + 3]) / 2;
+          const g = clamp((reach - Math.hypot(mx - ORIGIN[0], my - ORIGIN[1])) / 9);
+          if (!g) continue;
+          x.globalAlpha = g;
+          x.beginPath();
+          x.moveTo((line[i] + 0.5) * u, (line[i + 1] + 0.5) * u);
+          x.lineTo((line[i + 2] + 0.5) * u, (line[i + 3] + 0.5) * u);
+          x.stroke();
+        }
       }
       x.globalAlpha = 1;
       setArrived(t < 1.95 ? 0 : Math.min(COACHES.length, Math.floor((t - 1.95) / 0.1) + 1));
@@ -193,8 +219,8 @@ export function WorldMap() {
                 <img src={`/v2/coaches/${c.photo}.jpg`} alt="" width={64} height={64} loading="lazy" />
                 <span className="wm-info" aria-hidden="true">
                   <b>{c.name}</b>
-                  <small>{c.meta}</small>
-                  {c.uses.length > 0 ? <em>{c.uses.join(" · ")}</em> : null}
+                  <small>{c.kind}</small>
+                  <em>{placeOf(c)}</em>
                 </span>
               </button>
             );
@@ -207,8 +233,8 @@ export function WorldMap() {
           <img src={`/v2/coaches/${open.photo}.jpg`} alt="" width={48} height={48} />
           <div>
             <b>{open.name}</b>
-            <small>{open.meta}</small>
-            {open.uses.length > 0 ? <em>{open.uses.join(" · ")}</em> : null}
+            <small>{open.kind}</small>
+            <em>{placeOf(open)}</em>
           </div>
         </div>
       </div>

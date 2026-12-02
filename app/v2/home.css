@@ -2542,7 +2542,7 @@
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 16px; /* half of the closed 32px face, so it is a circle until it opens */
   background: #fff;
   box-shadow: 0 0 0 2px #fff, 0 4px 12px rgb(23 24 28 / 0.22);
   overflow: hidden;
@@ -2566,9 +2566,12 @@
   display: block;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 16px;
   object-fit: cover;
-  transition: width 0.55s cubic-bezier(0.23, 1, 0.32, 1), height 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    width 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+    height 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+    border-radius 0.55s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .tt-v2page .wm-coach.live {
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f26a2e, 0 4px 12px rgb(23 24 28 / 0.22);
@@ -2603,10 +2606,11 @@
 .tt-v2page .wm-coach.is-open {
   --c: 36px;
   z-index: 5;
-  width: 340px;
+  width: var(--w, 280px); /* set from the text's own width */
   height: 84px;
   padding: 8px 18px 8px 8px;
   gap: 14px;
+  border-radius: 16px;
   box-shadow: 0 0 0 1px rgb(23 24 28 / 0.06), 0 24px 50px -12px rgb(23 24 28 / 0.35);
 }
 .tt-v2page .wm-coach.is-open.flip {
@@ -2615,6 +2619,7 @@
 .tt-v2page .wm-coach.is-open img {
   width: 68px;
   height: 68px;
+  border-radius: 8px; /* the card's 16px less its 8px padding */
 }
 .tt-v2page .wm-coach.is-open .wm-info {
   opacity: 1;

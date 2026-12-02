@@ -20,3 +20,111 @@ export const LAND_EDGE: readonly number[] = (() => {
   }
   return edge;
 })();
+
+/**
+ * The coastline as smooth, closed lines instead of dots. The dots are treated as
+ * a map of land cells; marching squares traces where land meets sea (and the
+ * shores of lakes and inland seas), and two rounds of corner-cutting turn the
+ * stair-steps into a soft outline. Each line is a flat list of x, y pairs in the
+ * same grid as the dots, with the dot centred on the half-cell, so draw at
+ * (x + 0.5, y + 0.5).
+ */
+let contours: number[][] | null = null;
+export function landContours(): number[][] {
+  if (contours) return contours;
+
+  const land = new Set<number>();
+  const key = (x: number, y: number) => (y + 2) * 1000 + (x + 2);
+  let maxX = 0;
+  let maxY = 0;
+  for (let i = 0; i < LAND_DOTS.length; i += 2) {
+    land.add(key(LAND_DOTS[i], LAND_DOTS[i + 1]));
+    maxX = Math.max(maxX, LAND_DOTS[i]);
+    maxY = Math.max(maxY, LAND_DOTS[i + 1]);
+  }
+  const at = (x: number, y: number) => (land.has(key(x, y)) ? 1 : 0);
+
+  /* Segments between edge midpoints, with points keyed in half-cells. */
+  type P = [number, number];
+  const segs: Array<[P, P]> = [];
+  for (let y = -1; y <= maxY; y++) {
+    for (let x = -1; x <= maxX; x++) {
+      const idx = at(x, y) * 8 + at(x + 1, y) * 4 + at(x + 1, y + 1) * 2 + at(x, y + 1);
+      const T: P = [x + 0.5, y];
+      const R: P = [x + 1, y + 0.5];
+      const B: P = [x + 0.5, y + 1];
+      const L: P = [x, y + 0.5];
+      const add = (p: P, q: P) => segs.push([p, q]);
+      switch (idx) {
+        case 1: add(L, B); break;
+        case 2: add(B, R); break;
+        case 3: add(L, R); break;
+        case 4: add(T, R); break;
+        case 5: add(T, R); add(L, B); break;
+        case 6: add(T, B); break;
+        case 7: add(T, L); break;
+        case 8: add(T, L); break;
+        case 9: add(T, B); break;
+        case 10: add(T, L); add(B, R); break;
+        case 11: add(T, R); break;
+        case 12: add(L, R); break;
+        case 13: add(B, R); break;
+        case 14: add(L, B); break;
+        default: break;
+      }
+    }
+  }
+
+  /* Chain the segments into closed lines. */
+  const k2 = (p: P) => `${p[0] * 2},${p[1] * 2}`;
+  const next = new Map<string, Array<{ to: P; used: boolean }>>();
+  const link = (a: P, b: P) => {
+    const e = next.get(k2(a)) ?? [];
+    e.push({ to: b, used: false });
+    next.set(k2(a), e);
+  };
+  segs.forEach(([a, b]) => {
+    link(a, b);
+    link(b, a);
+  });
+
+  const lines: number[][] = [];
+  for (const [a, b] of segs) {
+    const first = next.get(k2(a))?.find((e) => !e.used && k2(e.to) === k2(b));
+    if (!first) continue;
+    first.used = true;
+    const back = next.get(k2(b))?.find((e) => !e.used && k2(e.to) === k2(a));
+    if (back) back.used = true;
+    const pts: P[] = [a, b];
+    let cur = b;
+    for (;;) {
+      const step = next.get(k2(cur))?.find((e) => !e.used);
+      if (!step) break;
+      step.used = true;
+      const rev = next.get(k2(step.to))?.find((e) => !e.used && k2(e.to) === k2(cur));
+      if (rev) rev.used = true;
+      pts.push(step.to);
+      cur = step.to;
+      if (k2(cur) === k2(a)) break;
+    }
+    lines.push(smooth(pts));
+  }
+
+  function smooth(pts: P[]): number[] {
+    let p = pts;
+    for (let round = 0; round < 2; round++) {
+      const out: P[] = [];
+      for (let i = 0; i < p.length - 1; i++) {
+        const [x0, y0] = p[i];
+        const [x1, y1] = p[i + 1];
+        out.push([x0 * 0.75 + x1 * 0.25, y0 * 0.75 + y1 * 0.25], [x0 * 0.25 + x1 * 0.75, y0 * 0.25 + y1 * 0.75]);
+      }
+      out.push(out[0]);
+      p = out;
+    }
+    return p.flatMap(([x, y]) => [x, y]);
+  }
+
+  contours = lines;
+  return lines;
+}

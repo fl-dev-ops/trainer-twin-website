@@ -33,8 +33,6 @@ export function HeroVideo() {
   const trigger = useRef<HTMLButtonElement>(null);
   const [root, setRoot] = useState<Element | null>(null);
   const [open, setOpen] = useState(false);
-  /* The video is playing inside the card itself (started from the hero). */
-  const [playing, setPlaying] = useState(false);
   const docked = useRef(false);
 
   /* The card and popup are rendered inside the page's own wrapper, so the page's
@@ -64,7 +62,9 @@ export function HeroVideo() {
       const vh = window.innerHeight / z;
 
       const narrow = vw < 640;
-      const w1 = narrow ? Math.min(180, vw * 0.5) : Math.min(300, Math.max(240, vw * 0.22));
+      const w1 = narrow
+        ? Math.min(180, vw * 0.5)
+        : Math.min(300, Math.max(240, vw * 0.22));
       const h1 = (w1 * 9) / 16;
       const x1 = vw - w1 - (narrow ? 12 : 24);
       const y1 = vh - h1 - (narrow ? 12 : 24);
@@ -108,7 +108,7 @@ export function HeroVideo() {
      popup is open. */
   useEffect(() => {
     const video = clip.current;
-    if (!root || !video || playing) return;
+    if (!root || !video) return;
     video.muted = true; // React does not always write the attribute, and autoplay needs it
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const sync = () => {
@@ -118,7 +118,7 @@ export function HeroVideo() {
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
-  }, [root, open, playing]);
+  }, [root, open]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -133,49 +133,37 @@ export function HeroVideo() {
       {root
         ? createPortal(
             <>
-              <div ref={card} className="hero-video" data-docked="false" style={{ opacity: 0 }}>
-                {playing ? (
-                  /* Played in place: the full video takes over the card. */
-                  <div className="hero-frame">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
-                      title="How TrainerTwin works"
-                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : (
-                  <>
-                    <video
-                      ref={clip}
-                      className="hero-clip"
-                      src="/v2/hero-preview.mp4"
-                      poster="/v2/hero-preview-poster.jpg"
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      aria-hidden="true"
-                    />
-                    <button
-                      ref={trigger}
-                      type="button"
-                      className="hero-play"
-                      aria-label="Play the video with sound"
-                      aria-haspopup={docked.current ? "dialog" : undefined}
-                      onClick={() => {
-                        /* Up in the hero it plays right there; from the small
-                           widget it opens in a popup. */
-                        if (docked.current) setOpen(true);
-                        else setPlaying(true);
-                      }}
-                    >
-                      <span className="hero-play-icon" aria-hidden="true">
-                        <Play size={30} strokeWidth={0} fill="currentColor" />
-                      </span>
-                    </button>
-                  </>
-                )}
+              <div
+                ref={card}
+                className="hero-video"
+                data-docked="false"
+                style={{ opacity: 0 }}
+              >
+                <>
+                  <video
+                    ref={clip}
+                    className="hero-clip"
+                    src="/v2/hero-preview.mp4"
+                    poster="/v2/hero-preview-poster.jpg"
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-hidden="true"
+                  />
+                  <button
+                    ref={trigger}
+                    type="button"
+                    className="hero-play"
+                    aria-label="Play the video with sound"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(true)}
+                  >
+                    <span className="hero-play-icon" aria-hidden="true">
+                      <Play size={30} strokeWidth={0} fill="currentColor" />
+                    </span>
+                  </button>
+                </>
               </div>
               {open ? <VideoPopup onClose={close} /> : null}
             </>,
@@ -210,8 +198,19 @@ function VideoPopup({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className={"hv-pop" + (shown ? " is-in" : "")} role="dialog" aria-modal="true" aria-label="How TrainerTwin works">
-      <button type="button" className="hv-scrim" aria-label="Close the video" tabIndex={-1} onClick={onClose} />
+    <div
+      className={"hv-pop" + (shown ? " is-in" : "")}
+      role="dialog"
+      aria-modal="true"
+      aria-label="How TrainerTwin works"
+    >
+      <button
+        type="button"
+        className="hv-scrim"
+        aria-label="Close the video"
+        tabIndex={-1}
+        onClick={onClose}
+      />
       <div className="hv-panel">
         <div className="hv-frame">
           <iframe
@@ -222,7 +221,13 @@ function VideoPopup({ onClose }: { onClose: () => void }) {
           />
         </div>
       </div>
-      <button ref={closeBtn} type="button" className="hv-close" aria-label="Close the video" onClick={onClose}>
+      <button
+        ref={closeBtn}
+        type="button"
+        className="hv-close"
+        aria-label="Close the video"
+        onClick={onClose}
+      >
         <X size={20} strokeWidth={2.2} />
       </button>
     </div>
