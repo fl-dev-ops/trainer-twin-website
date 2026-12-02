@@ -5,7 +5,10 @@ const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
 const CO=[["Vasanth Bhat","Staff engineer and tech career coach, India","vasanth-bhat",1],["Olga Sinenko","Real-estate sales coach, UAE","olga-sinenko",1],["Aishwarya Naresh Reganti","Founder and CEO, LevelUp Labs, US","aishwarya-reganti"],["Prathosh A P","ML professor, IISc, India","prathosh-a-p"],["Jameel","Demand planning interview coach, Canada","jameel"],["Antoni Lacinai","Keynote speaker and communication coach, Sweden","antoni-lacinai"],["Daniele Ponzo","English coach for IT professionals, Italy","daniele-ponzo"],["Darren Mitchell","Sales leadership coach, Australia","darren-mitchell"],["Tony Latimer","CEO and leadership coach, Singapore","tony-latimer"],["Marcus Cauchi","Sales prospecting coach, UK","marcus-cauchi"],["Bevan Broadbent","Founder coach, UK","bevan-broadbent"],["Flo Akinbiyi","Communication coach and TEDx speaker, UAE","flo-akinbiyi"],["Gopal RajGuru","Sales and negotiation coach, Switzerland","gopal-rajguru"],["Seán Weafer","Sales and leadership mentor, Ireland","sean-weafer"],["Clive Miller","Complex B2B sales coach, UK","clive-miller"],["Shehzad Mukadam","Sales trainer, UAE","shehzad-mukadam"],["Natalie Serebrennik","Career and executive presence coach, Canada","natalie-serebrennik"]];
 const img=(p,alt="")=>{const i=new Image();i.src="img/"+p+".jpg";i.alt=alt;i.loading="lazy";i.decoding="async";return i};
 const faces=(el,ids)=>ids.forEach(id=>el.append(img(id)));
-const F=Q("#faces");CO.forEach(c=>{const d=E("div","fcd"),t=E("div");t.append(E("b","",c[0]),E("small","",c[1]));d.append(img(c[2]),t);F.append(d)});{const y=E("a","fcd you");y.href="#book";y.innerHTML='<div><b>Your name here</b><small>Your twin and role-plays, ready in 7 days.</small></div><span class="ycta">Book a call →</span>';F.append(y)}
+const F=Q("#faces"),T=F.querySelector(".mqt"),card=c=>{const d=E("div","fcd"),t=E("div");t.append(E("b","",c[0]),E("small","",c[1]));d.append(img(c[2]),t);return d};
+/* two copies so the row loops seamlessly; the second is hidden from screen readers */
+[0,1].forEach(k=>{const g=E("div","mqg");if(k)g.setAttribute("aria-hidden","true");CO.forEach(c=>g.append(card(c)));T.append(g)});
+{const y=E("a","fcd you");y.href="#book";y.innerHTML='<div><b>Your twin could be next</b><small>Ready in 7 days, from one link to your work.</small></div><span class="ycta">Book a call →</span>';F.append(y)}
 
 /* how coaches use it: each from a real coach on the live site */
 const MM=(a)=>a.map(([k,t])=>`<div class="m ${k}">${k==="tw"?"<b>Your twin</b>":""}${t}</div>`).join("");
@@ -31,7 +34,7 @@ pts.forEach((r,i)=>r.forEach(p=>{h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${5-i*
 /* nav background, side index, reveal */
 const nav=Q("#nav"),secs=QA("[data-ix]"),idx=Q("#idx");secs.forEach(()=>idx.append(E("li")));const dots=[...idx.children];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
-QA(".row,.st,.trust li,.feat,.nt,.fcd,.tg>*,.hd").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(el.matches(".fcd,.nt,.st,.trust li")?(([...el.parentNode.children].indexOf(el)%6)*50):0)+"ms";io.observe(el)});
+QA(".row,.st,.trust li,.feat,.nt,.tg>*,.hd,.mq").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(el.matches(".fcd,.nt,.st,.trust li")?(([...el.parentNode.children].indexOf(el)%6)*50):0)+"ms";io.observe(el)});
 QA(".uc").forEach(el=>io.observe(el));
 const tick=()=>{nav.classList.toggle("sc",scrollY>20);const mid=innerHeight*.45;let a=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)a=i});dots.forEach((d,i)=>d.classList.toggle("on",i===a))};addEventListener("scroll",tick,{passive:true});tick();
 

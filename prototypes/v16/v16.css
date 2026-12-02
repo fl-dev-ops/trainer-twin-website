@@ -151,3 +151,14 @@ h2{font:500 clamp(2.1rem,4.4vw,3.7rem)/1.04 var(--f);letter-spacing:-.045em;colo
 .mini2>div:has(.met,.ms,.pt){display:flex;gap:8px;align-items:baseline}.mini2 .met,.mini2 .ms,.mini2 .pt{display:inline-block;text-align:center}.mini2 .lbl{font-size:.74rem;margin-bottom:2px}
 .fcd.you{background:var(--ink);border:0;color:#fff;justify-content:center;gap:16px}.fcd.you b{color:#fff;font-size:1.05rem}.fcd.you small{color:rgba(255,255,255,.65)}.ycta{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:500;transition:transform .15s var(--eo)}.fcd.you:hover .ycta{transform:translateX(2px)}
 .uc .uv{height:220px}.mini2>div:has(.met,.ms,.pt){font-size:.8rem}
+/* v16.4: coaches marquee under the map, CTA fixed on the right */
+.proof .ctr{display:none}.proof .map{margin-bottom:clamp(40px,5vw,64px)}
+.mq{display:flex;gap:12px;align-items:stretch;margin-inline:calc(-1*var(--px) + 1px)}
+.mqv{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 70s linear infinite}.mqv:hover .mqt{animation-play-state:paused}
+.mqg{display:flex;gap:12px;padding-right:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq .fcd{width:190px;flex:none}
+.mq .fcd.you{width:236px;margin-right:var(--px)}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}.mqv{overflow-x:auto}}
+@media(max-width:700px){.mq{flex-direction:column;margin-inline:0}.mq .fcd.you{width:auto;margin:0}.mqv{margin-inline:calc(-1*var(--px))}}
