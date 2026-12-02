@@ -34,17 +34,19 @@ const HOLD_MS = 12000;
 
 /** The coastline: one solid, light grey line. */
 const LINE = "#d3d1cc";
-/** Where the dots start spreading from: India. */
-const ORIGIN = [(80.2 + 128) / 2.2, (72 - 13) / 2.2] as const;
+
+/** How long the map and the faces take to come in, together. */
+const FADE = 0.5;
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
 const COACHES = FOUNDERS.filter((c) => AT[c.name]);
 
 /**
- * "Already building with coaches." The outline of the world, as one solid line, drawn from India
- * outwards, then each coach's face appears where they are. One face opens at a
- * time into a small card with their details, then closes as the next opens.
+ * "Coaches around the world are exploring their twins." The outline of the
+ * world, as one solid line, and each coach's face where they are, fading in
+ * together. One face opens at a time into a small card with their details,
+ * then closes as the next opens.
  */
 export function WorldMap() {
   const section = useRef<HTMLElement>(null);
@@ -100,29 +102,22 @@ export function WorldMap() {
       x.setTransform(k, 0, 0, k, 0, 0);
       x.clearRect(0, 0, w, h);
       const u = w / 131;
-      const reach = t * 62;
-      /* The coastline, drawn a short piece at a time so it can fade in as the
-         reveal spreads out from India. */
+      /* The whole coastline fades in at once, together with the faces. */
       x.strokeStyle = LINE;
       x.lineWidth = 1.5;
       x.lineCap = "round";
       x.lineJoin = "round";
+      x.globalAlpha = clamp(t / FADE);
+      x.beginPath();
       for (const line of lines) {
-        for (let i = 0; i < line.length - 2; i += 2) {
-          const mx = (line[i] + line[i + 2]) / 2;
-          const my = (line[i + 1] + line[i + 3]) / 2;
-          const g = clamp((reach - Math.hypot(mx - ORIGIN[0], my - ORIGIN[1])) / 9);
-          if (!g) continue;
-          x.globalAlpha = g;
-          x.beginPath();
-          x.moveTo((line[i] + 0.5) * u, (line[i + 1] + 0.5) * u);
-          x.lineTo((line[i + 2] + 0.5) * u, (line[i + 3] + 0.5) * u);
-          x.stroke();
-        }
+        x.moveTo((line[0] + 0.5) * u, (line[1] + 0.5) * u);
+        for (let i = 2; i < line.length; i += 2) x.lineTo((line[i] + 0.5) * u, (line[i + 1] + 0.5) * u);
       }
+      x.stroke();
       x.globalAlpha = 1;
-      setArrived(t < 1.95 ? 0 : Math.min(COACHES.length, Math.floor((t - 1.95) / 0.1) + 1));
-      if (!shown && t > 1.95 + COACHES.length * 0.1 + 0.6) {
+      /* Every face arrives with the map, not after it. */
+      setArrived(t > 0 ? COACHES.length : 0);
+      if (!shown && t > FADE + 0.4) {
         shown = true;
         setReady(true);
       }
@@ -132,7 +127,7 @@ export function WorldMap() {
       t += Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       draw();
-      raf = t < 6.2 ? requestAnimationFrame(step) : 0;
+      raf = t < FADE + 0.6 ? requestAnimationFrame(step) : 0;
     };
 
     if (!reduced) sec.classList.add("anim");
@@ -148,7 +143,9 @@ export function WorldMap() {
             raf = requestAnimationFrame(step);
           }
         },
-        { threshold: 0.25 },
+        /* Starts a little before the map scrolls into view, so it is already
+           there by the time anyone looks. */
+        { threshold: 0, rootMargin: "0px 0px 60% 0px" },
       );
       observer.observe(box);
     }
