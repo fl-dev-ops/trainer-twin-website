@@ -207,12 +207,12 @@ function Message({ line }: { line: Line }) {
   }
 }
 
-/** One use case, shown the way learners see it. Messages arrive one by one. */
-function Screen({ item, shown }: { item: Case; shown: number }) {
+/** The inside of one use case's window: what the learner sees. */
+function Body({ item, shown, leaving }: { item: Case; shown: number; leaving?: boolean }) {
   /* "Thinking…" gives way to the answer rather than stacking with it. */
   const visible = item.lines.filter((l, i) => i < shown && !(l.kind === "sys" && i < shown - 1));
   const lines = (
-    <div className="ucs-lines" aria-live="polite">
+    <div className="ucs-lines" aria-live={leaving ? "off" : "polite"}>
       {visible.map((line) => (
         <Message key={line.text} line={line} />
       ))}
@@ -220,12 +220,7 @@ function Screen({ item, shown }: { item: Case; shown: number }) {
   );
 
   return (
-    <div className={`ucs ucs--${item.screen}`}>
-      <div className="ucs-bar">
-        <i /><i /><i />
-        <span>{item.url}</span>
-      </div>
-
+    <div className={`ucs-body ucs--${item.screen}${leaving ? " is-leaving" : ""}`} aria-hidden={leaving ? true : undefined}>
       {item.screen === "call" ? (
         <>
           <div className="ucs-top">
@@ -268,7 +263,43 @@ function Screen({ item, shown }: { item: Case; shown: number }) {
           {lines}
         </>
       ) : null}
+    </div>
+  );
+}
 
+/**
+ * One use case, shown the way learners see it. The window itself stays put when
+ * you switch: only its title and its inside change, and the inside cross-fades
+ * from the old one to the new one, so nothing pops out and back in.
+ */
+function Screen({ item, shown }: { item: Case; shown: number }) {
+  /* The last screen shown, kept for a moment so it can fade out as the next
+     one fades in. Worked out while rendering so there is never a frame with
+     neither. */
+  const [snap, setSnap] = useState({ item, shown });
+  const [out, setOut] = useState<{ item: Case; shown: number } | null>(null);
+  if (snap.item.id !== item.id) {
+    setOut(snap);
+    setSnap({ item, shown });
+  } else if (snap.shown !== shown) {
+    setSnap({ item, shown });
+  }
+  useEffect(() => {
+    if (!out) return;
+    const t = window.setTimeout(() => setOut(null), 260);
+    return () => window.clearTimeout(t);
+  }, [out]);
+
+  return (
+    <div className="ucs">
+      <div className="ucs-bar">
+        <i /><i /><i />
+        <span>{item.url}</span>
+      </div>
+      <div className="ucs-stack">
+        {out ? <Body key={`out-${out.item.id}`} item={out.item} shown={out.shown} leaving /> : null}
+        <Body key={item.id} item={item} shown={shown} />
+      </div>
     </div>
   );
 }
@@ -376,8 +407,7 @@ export function UseCases() {
           </div>
 
           <div className="uc-stage" id="uc-screen" role="tabpanel" aria-labelledby={`uc-tab-${item.id}`}>
-            {/* key: a new use case replaces the screen instead of editing it */}
-            <div className="uc-swap" key={item.id}>
+            <div className="uc-swap">
               <Screen item={item} shown={shown} />
             </div>
           </div>

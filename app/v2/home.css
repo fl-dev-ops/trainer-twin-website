@@ -1256,11 +1256,37 @@
   height: calc(100% / var(--screen-scale));
   scale: var(--screen-scale);
   transform-origin: 0 0;
-  animation: uc-swap 220ms var(--ease-out);
 }
-@keyframes uc-swap {
+/* The window stays; its inside cross-fades. The new inside eases up a few
+   pixels as it arrives, the old one just fades. Opacity and transform only. */
+.tt-v2page .ucs-stack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tt-v2page .ucs-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: ucs-in 260ms var(--ease-out) both;
+}
+.tt-v2page .ucs-body.is-leaving {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: ucs-out 200ms var(--ease-out) both;
+}
+@keyframes ucs-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes ucs-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 /* The product screen, in light mode: a white window on the page's soft ground,
@@ -1567,7 +1593,7 @@
   .tt-v2page .uc-ic,
   .tt-v2page .uc-tx b,
   .tt-v2page .uc-more { transition: none; }
-  .tt-v2page .uc-swap,
+  .tt-v2page .ucs-body,
   .tt-v2page .ucs-ln { animation: none; }
 }
 
@@ -2997,6 +3023,6 @@
 
 /* What is inside the use-case window is 21% larger (10%, then 10% more); the
    window stays as it was. The title bar is chrome, so it stays too. */
-.tt-v2page .ucs > :not(.ucs-bar) {
+.tt-v2page .ucs-body > * {
   zoom: 1.21;
 }
