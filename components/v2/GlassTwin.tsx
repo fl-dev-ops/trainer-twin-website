@@ -1,0 +1,213 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { LogoSymbol } from "@/components/Logo";
+import { BulbIcon, ConfusedIcon } from "./FootIcons";
+import { Icon } from "./icons";
+import { createGlass } from "./ribbedGlass";
+
+/* The light behind the glass shifts between these two as you scroll. */
+const ORANGE = [0.92, 0.42, 0.24];
+const BLUE = [0.3, 0.45, 0.93];
+
+type Row = { ok: boolean; label: string; note?: string };
+type Column = {
+  key: string;
+  title: string;
+  tag?: string;
+  featured?: boolean;
+  rows: Row[];
+  foot: string;
+  footIcon: React.ReactNode;
+};
+
+const COLUMNS: Column[] = [
+  {
+    key: "presence",
+    title: "Most AI twins",
+    rows: [
+      { ok: true, label: "Your presence", note: "Face and voice" },
+      { ok: false, label: "Your intelligence" },
+      { ok: false, label: "Your training DNA" },
+    ],
+    foot: "Looks and sounds like you.",
+    footIcon: <ConfusedIcon />,
+  },
+  {
+    key: "full",
+    title: "Your TrainerTwin",
+    tag: "Our difference",
+    featured: true,
+    rows: [
+      { ok: true, label: "Your presence", note: "Your face and your voice, with your pace, tone and pauses." },
+      { ok: true, label: "Your intelligence", note: "Your courses, books, notes and sessions, so it answers from what you actually teach." },
+      { ok: true, label: "Your training DNA", note: "How you explain, question, coach and debrief." },
+    ],
+    foot: "Thinks, coaches and debriefs like you.",
+    footIcon: <BulbIcon />,
+  },
+];
+
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const ease = (x: number) => {
+  const t = clamp(x);
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * "What's a twin?" over the ribbed-glass pattern from V15.
+ *
+ * It opens as a panel of softly moving light holding the heading and the two
+ * cards, each showing only its name and its one-line summary. Scrolling grows
+ * the panel to the whole screen, melts the pattern out of focus and opens both
+ * cards to show their three points. While you scroll, the light drifts from
+ * orange to blue and back, in either direction.
+ */
+export function GlassTwin() {
+  const section = useRef<HTMLElement>(null);
+  const glassBox = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const lists = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    const sec = section.current;
+    const box = glassBox.current;
+    const cv = canvas.current;
+    if (!sec || !box || !cv) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* The site sets `zoom` on <body>: layout px are zoomed px, while scroll and
+       getBoundingClientRect are screen px. Everything is converted through it. */
+    const zoom = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
+
+    let melt = 0;
+    let mix = 0;
+    let top = 96;
+    let edge = 24;
+    let frame = 0;
+
+    const glass = createGlass(
+      cv,
+      {
+        hue: () => ORANGE.map((v, i) => v + (BLUE[i] - v) * mix),
+        rib: 48,
+        blur: () => melt,
+      },
+      reduced,
+    );
+
+    const measure = () => {
+      const z = zoom();
+      const vh = window.innerHeight / z;
+      sec.style.setProperty("--gt-vh", `${vh}px`);
+      sec.style.setProperty("--gt-h", `${vh * 3}px`);
+      edge = window.innerWidth / z <= 860 ? 12 : 24;
+      top = window.innerWidth / z <= 860 ? 72 : 96;
+      /* Natural height of each list, so it can open from nothing to that. */
+      lists.current.forEach((el) => {
+        if (!el) return;
+        el.style.setProperty("--gt-open", `${el.firstElementChild?.scrollHeight ?? 0}px`);
+      });
+    };
+
+    const paint = () => {
+      frame = 0;
+      const z = zoom();
+      const vh = window.innerHeight / z;
+      const r = sec.getBoundingClientRect();
+      const q = clamp(-(r.top / z) / Math.max(1, r.height / z - vh));
+
+      const grow = reduced ? (q > 0.12 ? 1 : 0) : ease(q / 0.3);
+      const c = 1 - grow;
+      const open = reduced ? (q > 0.3 ? 1 : 0) : ease((q - 0.22) / 0.26);
+      /* Nothing follows inside this fold, so the glass clears only as the
+         section is leaving, straight into the page behind it. */
+      const out = ease((q - 0.82) / 0.18);
+      melt = reduced ? grow : ease((q - 0.005) / 0.2);
+      /* Orange at the top, blue in the middle, orange again at the bottom. */
+      mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
+      glass?.draw();
+
+      box.style.clipPath = `inset(${top * c}px ${edge * c}px ${edge * c}px round ${28 * c}px)`;
+      box.style.opacity = String(1 - out);
+      sec.style.setProperty("--gt-open-p", String(open));
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const onResize = () => {
+      measure();
+      kick();
+    };
+
+    measure();
+    paint();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", onResize);
+    void document.fonts?.ready.then(onResize);
+    return () => {
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", onResize);
+      if (frame) cancelAnimationFrame(frame);
+      glass?.destroy();
+    };
+  }, []);
+
+  return (
+    <section ref={section} className="gt" id="twin" aria-labelledby="compare-h">
+      <div className="gt-stick">
+        <div ref={glassBox} className="gt-gls">
+          <canvas ref={canvas} aria-hidden="true" />
+        </div>
+
+        <div className="gt-content">
+          <div className="head gt-head">
+            <span className="eyebrow">Our difference</span>
+            <h2 id="compare-h">What’s a twin?</h2>
+            <p>A version of you that your learners, audience and coachees can reach anytime.</p>
+          </div>
+
+          <div className="gt-cards">
+            {COLUMNS.map((col, n) => (
+              <article key={col.key} className={col.featured ? "gt-card gt-card--twin" : "gt-card"}>
+                <header className="gt-card-head">
+                  <span className="gt-card-name">
+                    <span className="gt-card-icon">
+                      {col.featured ? <LogoSymbol size={16} /> : <Icon name="video" />}
+                    </span>
+                    <h3>{col.title}</h3>
+                  </span>
+                  {col.tag ? <span className="gt-tag">{col.tag}</span> : null}
+                </header>
+
+                <div
+                  className="gt-list"
+                  ref={(el) => {
+                    lists.current[n] = el;
+                  }}
+                >
+                  <ul className="gt-can">
+                    {col.rows.map((row) => (
+                      <li key={row.label} className={row.ok ? undefined : "is-miss"}>
+                        <Icon name={row.ok ? "check" : "x"} />
+                        <span>
+                          {row.label}
+                          {row.note ? <small>{row.note}</small> : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="gt-foot">
+                  <span aria-hidden="true">{col.footIcon}</span>
+                  {col.foot}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

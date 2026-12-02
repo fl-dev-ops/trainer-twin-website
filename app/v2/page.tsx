@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CompareTwin, type CompareColumn } from "@/components/v2/CompareTwin";
 import { EarlyAccessSteps } from "@/components/v2/EarlyAccessSteps";
 import { FoundingTrainers } from "@/components/v2/FoundingTrainers";
 import { HeroV3 } from "@/components/v2/HeroV3";
@@ -9,8 +8,7 @@ import { SiteHeader } from "@/components/v2/SiteHeader";
 import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
-import { BulbIcon, ConfusedIcon } from "@/components/v2/FootIcons";
-import { OpenFold } from "@/components/v2/OpenFold";
+import { GlassTwin } from "@/components/v2/GlassTwin";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
@@ -26,48 +24,6 @@ export const metadata: Metadata = {
   description:
     "We build your AI twin demo from your public courses, videos, books or posts. For coaches, trainers and professors.",
 };
-
-const COMPARE: CompareColumn[] = [
-  {
-    key: "presence",
-    title: "Most AI twins",
-    icon: "video",
-    featured: false,
-    rows: [
-      { ok: true, label: "Your presence", note: "Face and voice" },
-      { ok: false, label: "Your intelligence" },
-      { ok: false, label: "Your training DNA" },
-    ],
-    foot: "Looks and sounds like you.",
-    footIcon: <ConfusedIcon />,
-  },
-  {
-    key: "full",
-    title: "Your TrainerTwin",
-    tag: "Our difference",
-    icon: "face",
-    featured: true,
-    rows: [
-      {
-        ok: true,
-        label: "Your presence",
-        note: "Your face and your voice, with your pace, tone and pauses.",
-      },
-      {
-        ok: true,
-        label: "Your intelligence",
-        note: "Your courses, books, notes and sessions, so it answers from what you actually teach.",
-      },
-      {
-        ok: true,
-        label: "Your training DNA",
-        note: "How you explain, question, coach and debrief.",
-      },
-    ],
-    foot: "Thinks, coaches and debriefs like you.",
-    footIcon: <BulbIcon />,
-  },
-];
 
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
@@ -130,19 +86,7 @@ export default function Home() {
           ]}
           centered
         />
-        <CompareTwin
-          id="twin"
-          light
-          vs={false}
-          art={false}
-          columns={COMPARE}
-          head={{
-            eyebrow: "Our difference",
-            title: "What’s a twin?",
-            body: "A version of you that your learners, audience and coachees can reach anytime.",
-          }}
-        />
-        <OpenFold />
+        <GlassTwin />
         <UseCases />
         <SetupSteps />
         <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />
