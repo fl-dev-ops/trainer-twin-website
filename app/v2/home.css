@@ -2614,8 +2614,8 @@
   display: block;
   width: 100%;
   aspect-ratio: 131 / 55;
-  /* The outline sits back at 30%; the faces and cards on top stay full. */
-  opacity: 0.3;
+  /* The outline sits back at 45%; the faces and cards on top stay full. */
+  opacity: 0.45;
 }
 /* A coach's face on the map. Closed it is a small circle; open it widens into a
    card with their details, growing out from the face. Only one is open at a
