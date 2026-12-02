@@ -9,7 +9,6 @@ import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
 import { GlassTwin } from "@/components/v2/GlassTwin";
-import { PartnersStrip } from "@/components/v2/PartnersStrip";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
@@ -82,7 +81,6 @@ export default function Home() {
           centered
         />
         <GlassTwin />
-        <PartnersStrip />
         <UseCases />
         <SetupSteps />
         <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />

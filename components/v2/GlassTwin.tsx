@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { LogoSymbol } from "@/components/Logo";
 import { BulbIcon, ConfusedIcon } from "./FootIcons";
 import { Icon } from "./icons";
+import { PartnersCard } from "./PartnersCard";
 import { createGlass } from "./ribbedGlass";
 
 /* The light behind the glass shifts between these two as you scroll. */
@@ -74,6 +75,7 @@ export function GlassTwin() {
   const lists = useRef<Array<HTMLDivElement | null>>([]);
   const headRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
+  const partRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sec = section.current;
@@ -81,7 +83,8 @@ export function GlassTwin() {
     const cv = canvas.current;
     const head = headRef.current;
     const cards = cardsRef.current;
-    if (!sec || !box || !cv || !head || !cards) return;
+    const part = partRef.current;
+    if (!sec || !box || !cv || !head || !cards || !part) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* The site sets `zoom` on <body>: layout px are zoomed px, while scroll and
@@ -116,6 +119,9 @@ export function GlassTwin() {
         if (!el) return;
         el.style.setProperty("--gt-open", `${el.firstElementChild?.scrollHeight ?? 0}px`);
       });
+      /* The partners card opens out below the two cards, so it needs its own
+         natural height too. */
+      sec.style.setProperty("--gt-part-h", `${(part.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0}px`);
       /* The panel starts only as tall as what is on it, closed up, with
          breathing room, and sits in the middle of the screen. */
       const opened = sec.style.getPropertyValue("--gt-open-p");
@@ -225,6 +231,10 @@ export function GlassTwin() {
                 </p>
               </article>
             ))}
+          </div>
+
+          <div ref={partRef} className="gt-part">
+            <PartnersCard />
           </div>
         </div>
       </div>

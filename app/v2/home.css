@@ -1697,6 +1697,7 @@
   display: block;
 }
 .tt-v2page .gt-content {
+  --gt-gap: clamp(24px, 4.5vh, 44px);
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -1704,7 +1705,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 4.5vh, 44px);
+  gap: var(--gt-gap);
   padding: 36px var(--tt-space-6, 24px);
 }
 .tt-v2page .gt-head {
@@ -1949,14 +1950,8 @@
 }
 
 /* ======================================================== "Part of" card
-   Between "What's a twin?" and "Use cases": one white card, centred, floating
-   on a soft shadow, the partners in a quiet grey. */
-.tt-v2page .ps {
-  display: flex;
-  justify-content: center;
-  padding: 24px var(--tt-space-6, 24px) 8px;
-  background: #f7f7f7;
-}
+   One white card, centred, floating on a soft shadow, the partners in a quiet
+   grey. It sits on the glass under the two cards and opens out with them. */
 .tt-v2page .ps-card {
   display: flex;
   align-items: center;
@@ -2002,6 +1997,12 @@
   filter: grayscale(1);
   opacity: 0.75;
 }
+/* The AWS mark is white (it was made for a dark ground), so on the white card it
+   is darkened to the same grey as the others. */
+.tt-v2page .ps-list img.aws {
+  filter: brightness(0) invert(0.45);
+  opacity: 1;
+}
 @media (max-width: 640px) {
   .tt-v2page .ps-card {
     padding: 22px 24px;
@@ -2010,4 +2011,17 @@
   .tt-v2page .ps-list {
     gap: 14px 24px;
   }
+}
+
+/* The partners card is folded away until the cards open: zero height, and its
+   share of the column gap taken back, so the closed panel is exactly what it was.
+   It opens with the points, then fades in behind them. */
+.tt-v2page .gt-part {
+  height: calc(var(--gt-part-h, 0px) * var(--gt-open-p));
+  margin-top: calc(var(--gt-gap) * (var(--gt-open-p) - 1));
+  opacity: calc(var(--gt-open-p) * var(--gt-open-p));
+  pointer-events: none;
+}
+.tt-v2page .gt-part .ps-card {
+  pointer-events: auto;
 }
