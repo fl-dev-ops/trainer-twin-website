@@ -3,7 +3,7 @@
 import { Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Logo } from "@/components/Logo";
+import { LogoSymbol } from "@/components/Logo";
 
 /** The TrainerTwin video on YouTube. Change this one line to swap it. */
 const VIDEO_ID = "QMwjNj_gf3M";
@@ -291,7 +291,7 @@ export function HeroVideo() {
                   Watch 2min demo
                 </button>
                 <span className="hero-widget-logo" aria-hidden="true">
-                  <Logo size={22} color="#fff" />
+                  <LogoSymbol size={22} />
                 </span>
               </div>
               {open ? <VideoPopup onClose={close} /> : null}
