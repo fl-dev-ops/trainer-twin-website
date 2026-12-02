@@ -1942,7 +1942,9 @@
   background: #000;
   transform-origin: 0 0;
   will-change: transform;
-  transition: opacity 300ms ease-out, box-shadow 300ms ease-out;
+  /* Its size and corners are set from the script on every scroll, so the box
+     itself must not animate them. */
+  transition: box-shadow 300ms ease-out;
 }
 .tt-v2page .hero-video[data-docked="true"] {
   box-shadow:
@@ -3036,13 +3038,14 @@
    silent loop, the logo mark at the top, and a play pill at the bottom over a
    soft shade. */
 .tt-v2page .hero-widget {
+  /* Placed and sized from the script (the same box the wide video travels in),
+     so the video becomes this card as it reaches the corner. */
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 30;
-  width: 190px;
-  aspect-ratio: 0.7;
-  border-radius: 24px;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
   overflow: hidden;
   background: #d9d6d0;
   box-shadow: 0 14px 36px -8px rgb(23 24 28 / 0.4);
@@ -3138,12 +3141,6 @@
   pointer-events: none;
 }
 @media (max-width: 640px) {
-  .tt-v2page .hero-widget {
-    right: 12px;
-    bottom: 12px;
-    width: 148px;
-    border-radius: 18px;
-  }
   /* The pill spans the card with an even margin either side, its words centred,
      so it never runs past the edge. */
   .tt-v2page .hero-widget-play {

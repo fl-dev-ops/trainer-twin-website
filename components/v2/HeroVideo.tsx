@@ -66,11 +66,10 @@ export function HeroVideo() {
       const vw = window.innerWidth / z;
       const vh = window.innerHeight / z;
 
+      /* Where it ends up: the portrait widget in the bottom-right corner. */
       const narrow = vw < 640;
-      const w1 = narrow
-        ? Math.min(180, vw * 0.5)
-        : Math.min(300, Math.max(240, vw * 0.22));
-      const h1 = (w1 * 9) / 16;
+      const w1 = narrow ? 148 : 190;
+      const h1 = w1 / 0.7;
       const x1 = vw - w1 - (narrow ? 12 : 24);
       const y1 = vh - h1 - (narrow ? 12 : 24);
 
@@ -80,28 +79,33 @@ export function HeroVideo() {
       const q = clamp((240 - y0) / (h0 * 1.25));
       const e = ease(q);
 
-      const s = 1 + (w1 / w0 - 1) * e;
+      /* One box: its position, width, height and corners all move together, so
+         the wide video itself becomes the portrait widget. */
       const x = x0 + (x1 - x0) * e;
       const y = y0 + (y1 - y0) * e;
-
-      el.style.width = `${w0}px`;
-      el.style.height = `${h0}px`;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
-      /* The corners are drawn before the card is shrunk, so they shrink with it;
-         doubling them as it docks keeps the small widget's corners twice as round. */
-      el.style.borderRadius = `${16 * (1 + e)}px`;
+      const w = w0 + (w1 - w0) * e;
+      const h = h0 + (h1 - h0) * e;
+      const radius = 16 + ((narrow ? 18 : 24) - 16) * e;
+      const place3d = `translate3d(${x}px, ${y}px, 0)`;
+      for (const box of [el, widget.current]) {
+        if (!box) continue;
+        box.style.width = `${w}px`;
+        box.style.height = `${h}px`;
+        box.style.transform = place3d;
+        box.style.borderRadius = `${radius}px`;
+      }
       el.dataset.docked = e > 0.98 ? "true" : "false";
       docked.current = e > 0.6;
-      /* On the way to the corner the wide card gives way to the portrait
-         widget: the card fades out as it lands, the widget fades in and settles. */
-      const gone = ease((e - 0.6) / 0.38);
+      /* Halfway through, the picture inside changes from the wide video to the
+         portrait one by fading the widget in over it, in the same box. The wide
+         card stays solid underneath until the widget is fully there, so the
+         page never shows through. */
+      const into = ease((e - 0.35) / 0.4);
       const wd = widget.current;
-      el.style.opacity = String(1 - gone);
-      el.style.pointerEvents = gone > 0.5 ? "none" : "";
+      el.style.opacity = into >= 1 ? "0" : "1";
+      el.style.pointerEvents = into > 0.5 ? "none" : "";
       if (wd) {
-        const into = ease((e - 0.72) / 0.28);
         wd.style.opacity = String(into);
-        wd.style.translate = `0 ${(1 - into) * 14}px`;
         wd.style.pointerEvents = into > 0.6 ? "auto" : "none";
         wd.dataset.on = into > 0.6 ? "true" : "false";
       }
