@@ -38,6 +38,7 @@ uniform float uIntensity;
 uniform vec2 uWindow;
 uniform float uThickness;
 uniform float uGlow;
+uniform float uSpectrum;
 out vec4 outColor;
 
 float roundedBox(vec2 p, vec2 b, float r) {
@@ -79,12 +80,20 @@ void main() {
   float glow = streak * 0.2 * exp(-abs(d + width * 0.5) / (5.0 * uPx)) + inside * 0.08 * exp(-dot(pool, pool));
   float light = clamp((band * streak + glow * uGlow) * uIntensity, 0.0, 1.0);
   vec4 base = vec4(uBaseColor, 1.0) * hair * 0.6;
-  outColor = vec4(uLineColor, 1.0) * light + base * (1.0 - light);
+  /* The moving highlight is white at its core, light orange on one side and light
+     blue on the other, so the edge reads as a mix of the three. */
+  float offKey = fract(position - uSpot + 0.5) - 0.5;
+  float offBack = fract(position - uSpot) - 0.5;
+  float off = key >= back ? offKey : offBack;
+  float t = clamp(off / max(uWindow.x + uWindow.y, 0.0001), -1.0, 1.0);
+  vec3 side = t > 0.0 ? vec3(1.0, 0.72, 0.48) : vec3(0.5, 0.66, 1.0);
+  vec3 tone = mix(uLineColor, side, smoothstep(0.08, 0.85, abs(t)) * uSpectrum);
+  outColor = vec4(tone, 1.0) * light + base * (1.0 - light);
 }`;
 
 const UNIFORMS = [
   "uCenter", "uHalf", "uRadius", "uPx", "uSpot", "uEntry", "uLineColor",
-  "uBaseColor", "uIntensity", "uWindow", "uThickness", "uGlow",
+  "uBaseColor", "uIntensity", "uWindow", "uThickness", "uGlow", "uSpectrum",
 ] as const;
 type UniformName = (typeof UNIFORMS)[number];
 
@@ -178,6 +187,7 @@ type Settings = {
   shineFade: number;
   thickness: number;
   glow: number;
+  spectrum: number;
   speed: number;
   followMouse: boolean;
   proximity: number;
@@ -201,6 +211,8 @@ export type SpecularButtonProps = {
   shineFade?: number;
   thickness?: number;
   glow?: number;
+  /** Colour the moving edge light with orange and blue around a white core. */
+  spectrum?: boolean;
   speed?: number;
   followMouse?: boolean;
   proximity?: number;
@@ -230,6 +242,7 @@ export function SpecularButton({
   shineFade = 34,
   thickness = 1.2,
   glow = 1,
+  spectrum = true,
   speed = 0.35,
   followMouse = true,
   proximity = 250,
@@ -254,6 +267,7 @@ export function SpecularButton({
     shineFade: Math.max(0, shineFade),
     thickness: Math.max(0, thickness),
     glow: Math.max(0, glow),
+    spectrum: spectrum ? 1 : 0,
     speed,
     followMouse,
     proximity: Math.max(1, proximity),
@@ -363,6 +377,7 @@ export function SpecularButton({
       gl.uniform2f(uniforms.uWindow, s.shineSize / 360 + state.press * 0.06, s.shineFade / 360 + 0.0001);
       gl.uniform1f(uniforms.uThickness, s.thickness);
       gl.uniform1f(uniforms.uGlow, s.glow);
+      gl.uniform1f(uniforms.uSpectrum, s.spectrum);
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
