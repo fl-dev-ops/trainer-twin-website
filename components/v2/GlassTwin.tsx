@@ -112,7 +112,7 @@ export function GlassTwin() {
       const z = zoom();
       const vh = window.innerHeight / z;
       sec.style.setProperty("--gt-vh", `${vh}px`);
-      sec.style.setProperty("--gt-h", `${vh * 3}px`);
+      sec.style.setProperty("--gt-h", `${vh * 2.1}px`);
       edge = window.innerWidth / z <= 860 ? 12 : 24;
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
@@ -143,13 +143,13 @@ export function GlassTwin() {
       const r = sec.getBoundingClientRect();
       const q = clamp(-(r.top / z) / Math.max(1, r.height / z - vh));
 
-      const grow = reduced ? (q > 0.12 ? 1 : 0) : ease(q / 0.3);
+      const grow = reduced ? (q > 0.12 ? 1 : 0) : ease(q / 0.32);
       const c = 1 - grow;
-      const open = reduced ? (q > 0.3 ? 1 : 0) : ease((q - 0.22) / 0.26);
+      const open = reduced ? (q > 0.3 ? 1 : 0) : ease((q - 0.2) / 0.3);
       /* Nothing follows inside this fold, so the glass clears only as the
          section is leaving, straight into the page behind it. */
-      const out = ease((q - 0.82) / 0.18);
-      melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.2);
+      const out = ease((q - 0.72) / 0.28);
+      melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
       /* Orange at the top, blue in the middle, orange again at the bottom. */
       mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
       glass?.draw();
