@@ -3165,3 +3165,15 @@
 @media (prefers-reduced-motion: reduce) {
   .tt-v2page .hero-widget-play { transition: none; }
 }
+
+/* The early-access band is narrower than the page: the words and the form sit
+   closer together as one group, centred, instead of spread to the far edges. */
+.tt-v2page .l-footer-cta-row {
+  max-width: 960px;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .tt-v2page .l-footer-cta-row {
+    column-gap: 48px;
+  }
+}
