@@ -1939,7 +1939,9 @@
   z-index: 30;
   border-radius: 16px;
   overflow: hidden;
-  background: #000;
+  /* The cream of the wide video: what shows between it fading out and the
+     portrait video fading in. */
+  background: #efe9e2;
   transform-origin: 0 0;
   will-change: transform;
   /* Its size and corners are set from the script on every scroll, so the box

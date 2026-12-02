@@ -96,14 +96,20 @@ export function HeroVideo() {
       }
       el.dataset.docked = e > 0.98 ? "true" : "false";
       docked.current = e > 0.6;
-      /* Halfway through, the picture inside changes from the wide video to the
-         portrait one by fading the widget in over it, in the same box. The wide
-         card stays solid underneath until the widget is fully there, so the
-         page never shows through. */
-      const into = ease((e - 0.35) / 0.4);
+      /* The picture inside changes in two steps that never overlap: the wide
+         video fades out to the card's plain cream, then the portrait video
+         fades in from it. Showing both at once is what made two faces appear
+         on top of each other. */
+      const out = 1 - ease((e - 0.12) / 0.3);
+      const into = ease((e - 0.5) / 0.3);
+      if (clip.current) clip.current.style.opacity = String(out);
+      if (trigger.current) {
+        trigger.current.style.opacity = String(out);
+        trigger.current.style.pointerEvents = out > 0.5 ? "" : "none";
+      }
       const wd = widget.current;
       el.style.opacity = into >= 1 ? "0" : "1";
-      el.style.pointerEvents = into > 0.5 ? "none" : "";
+      el.style.pointerEvents = out > 0.5 ? "" : "none";
       if (wd) {
         wd.style.opacity = String(into);
         wd.style.pointerEvents = into > 0.6 ? "auto" : "none";
