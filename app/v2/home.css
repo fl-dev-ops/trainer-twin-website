@@ -3309,3 +3309,179 @@
   align-items: center;
   gap: 8px;
 }
+
+
+/* ========================================================== Monthly digest item
+   Sits in the menu like the other items, with a small orange dot that pulses
+   once in a while to say there is something new inside. */
+.tt-v2page .nav > .nav-digest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--tt-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.tt-v2page .nav > .nav-digest:hover {
+  color: var(--tt-text-primary);
+}
+.tt-v2page .nav-digest-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tt-primary);
+}
+.tt-v2page .nav-digest-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--tt-primary);
+  animation: nav-digest-ping 2.6s ease-out infinite;
+}
+@keyframes nav-digest-ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+/* The same item in the phone menu: a row like its neighbours. */
+.tt-v2page .hdr-menu-nav > .nav-digest--menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--tt-text-primary);
+  cursor: pointer;
+}
+.tt-v2page .hdr.is-floating .hdr-in .nav > .nav-digest {
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .hdr.is-floating .hdr-in .nav > .nav-digest:hover {
+  color: var(--tt-text-primary);
+}
+.tt-home--v3 .hdr.is-on-dark:not(.is-floating) .nav > .nav-digest {
+  color: var(--tt-on-night-3);
+}
+.tt-home--v3 .hdr.is-on-dark:not(.is-floating) .nav > .nav-digest:hover {
+  color: var(--tt-on-night);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .nav-digest-dot::after { animation: none; opacity: 0; }
+}
+
+
+/* ============================================ early-access form: dark card
+   The form is the dark card of the pair; "Still having doubts?" is the light
+   one. Fields, chips and the button are redrawn for a dark ground. */
+.tt-v2page footer#early-access .ea {
+  background: #131417;
+  border-color: rgb(255 255 255 / 0.08);
+  color: #fff;
+  box-shadow: 0 24px 60px -24px rgb(19 20 23 / 0.5);
+}
+.tt-v2page footer#early-access .ea-q legend,
+.tt-v2page footer#early-access .ea-fields label {
+  color: #fff;
+}
+.tt-v2page footer#early-access .ea-chip {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+.tt-v2page footer#early-access .ea-chip:hover {
+  border-color: var(--tt-primary);
+}
+.tt-v2page footer#early-access .ea-chip[aria-pressed="true"] {
+  background: rgb(242 106 46 / 0.2);
+  border-color: var(--tt-primary);
+  color: #ffb089;
+}
+.tt-v2page footer#early-access .ea-fields input {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+.tt-v2page footer#early-access .ea-fields input::placeholder {
+  color: #8d909a;
+}
+.tt-v2page footer#early-access .ea-fields input:hover,
+.tt-v2page footer#early-access .ea-fields input:focus {
+  border-color: var(--tt-primary);
+  outline: none;
+}
+.tt-v2page footer#early-access .ea-hint,
+.tt-v2page footer#early-access .ea-consent {
+  color: #a3a6af;
+}
+.tt-v2page footer#early-access .ea-actions button[type="submit"],
+.tt-v2page footer#early-access .ea-go {
+  background: #fff;
+  color: #131417;
+  border-color: transparent;
+}
+.tt-v2page footer#early-access .ea-actions button[type="submit"]:hover,
+.tt-v2page footer#early-access .ea-go:hover {
+  background: #ece9e4;
+}
+.tt-v2page footer#early-access .ea-done h3 {
+  color: #fff;
+}
+.tt-v2page footer#early-access .ea-done p {
+  color: #a3a6af;
+}
+
+/* ============================================= still having doubts: light card */
+.tt-v2page .doubts {
+  background: #fff;
+  color: var(--tt-text-primary);
+  box-shadow: 0 0 0 1px #e8e5de;
+}
+.tt-v2page .doubts-title {
+  color: var(--tt-text-primary);
+}
+.tt-v2page .doubts-sub {
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .doubts-row input {
+  background: #fff;
+  border: 1px solid var(--tt-border-field, #dcd8d0);
+  color: var(--tt-text-primary);
+}
+.tt-v2page .doubts-row input::placeholder {
+  color: var(--tt-text-muted);
+}
+.tt-v2page .doubts-row input:focus {
+  border-color: var(--tt-primary);
+  background: #fff;
+}
+.tt-v2page .doubts-thanks {
+  color: var(--tt-success);
+}
+.tt-v2page .doubts-error {
+  color: var(--tt-danger, #c0392b);
+}
+.tt-v2page .vision-float .doubts {
+  box-shadow:
+    0 0 0 1px #e8e5de,
+    0 4px 10px rgb(19 20 23 / 0.06),
+    0 24px 56px -12px rgb(19 20 23 / 0.28);
+}

@@ -45,15 +45,15 @@ export function Doubts() {
             aria-label="Your email or WhatsApp"
             autoComplete="email"
           />
-          {/* The same glass button as "Tell us your requirement" on the dark bar. */}
+          {/* The same glass button as "Tell us your requirement", as a dark pill on the light card. */}
           <SpecularButton
             type="submit"
             disabled={state === "sending"}
             size="md"
             className="doubts-go"
             radius={999}
-            tint="#ffffff"
-            tintOpacity={0.06}
+            tint="#131417"
+            tintOpacity={1}
             textColor="#ffffff"
             lineColor="#ffffff"
             baseColor="#6b6b6b"

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "@/components/Logo";
 import { CtaLink } from "./CtaLink";
+import { DigestNav } from "./DigestNav";
 import { NAV } from "./nav";
 import { WhoMenu } from "./WhoMenu";
 
@@ -160,11 +161,7 @@ export function SiteHeader({
       ref={barRef}
     >
       <div className="wrap hdr-in">
-        <a
-          href="/"
-          aria-label="TrainerTwin home"
-          className="hdr-logo shrink-0"
-        >
+        <a href="/" aria-label="TrainerTwin home" className="hdr-logo shrink-0">
           {/* The project lockup, not a re-drawing of it — the same component
               and the same size /TrainerTwin_home carries, so the two bars show
               one mark rather than two treatments of it. It is one colour
@@ -192,6 +189,7 @@ export function SiteHeader({
               </a>
             ),
           )}
+          <DigestNav />
         </nav>
         <CtaLink size="sm" href="#early-access" className="hdr-cta">
           {ctaLabel}
@@ -232,9 +230,7 @@ export function SiteHeader({
               while the menu reads as closed. */}
           <button
             type="button"
-            className={
-              menuOpen ? "hdr-menu-scrim is-open" : "hdr-menu-scrim"
-            }
+            className={menuOpen ? "hdr-menu-scrim is-open" : "hdr-menu-scrim"}
             inert={!menuOpen}
             tabIndex={-1}
             aria-label="Close menu"
@@ -259,6 +255,7 @@ export function SiteHeader({
                   {item.label}
                 </a>
               ))}
+              <DigestNav menu onOpen={closeMenu} />
             </nav>
           </div>
         </>

@@ -1,0 +1,1100 @@
+/* The Monthly Digest stories, in the site's own look: a light phone with soft
+   orange and blue light, dark ink, Figtree, and the orange-to-blue gradient on
+   the key words. The structure is the November page's; the colours are ours. */
+
+.v2d-backdrop {
+  --d-ink: #1C1B1B;
+  --d-paper: #FFFFFF;
+  --d-grey: #f1efea;
+  --d-muted: #6d6b66;
+  --d-orange: #f26a2e;
+  --d-orange-deep: #b03f12;
+  --d-orange-soft: #fbe6da;
+  --d-blue: #5b7cf0;
+  --d-line: #e9e6e0;
+  --d-grad: linear-gradient(90deg, #f26a2e 0%, #d8688f 55%, #5b7cf0 100%);
+  --d-display: var(--tt-font-ui, "Figtree"), -apple-system, system-ui, "Segoe UI", sans-serif;
+  --d-body: var(--tt-font-ui, "Figtree"), -apple-system, system-ui, "Segoe UI", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: rgba(23, 24, 28, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--d-ink);
+  font-family: var(--d-body);
+  -webkit-font-smoothing: antialiased;
+  animation: v2d-popFade 0.2s ease-out both;
+}
+
+@keyframes v2d-popFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v2d-popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.v2d-backdrop * {
+  box-sizing: border-box;
+}
+
+.v2d-shell {
+  --d-frame-gutter: 0px;
+  --d-frame-max-height: 880px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.v2d-phone {
+  --d-header-height: 76px;
+  position: relative;
+  container-type: inline-size;
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  height: calc(100% - 2 * var(--d-frame-gutter));
+  max-height: var(--d-frame-max-height);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  background:
+    radial-gradient(90% 55% at 0% 0%, rgba(242, 106, 46, 0.16) 0%, transparent 70%),
+    radial-gradient(90% 55% at 100% 100%, rgba(91, 124, 240, 0.18) 0%, transparent 70%),
+    linear-gradient(rgba(23, 24, 28, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(23, 24, 28, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    #fff;
+  animation: v2d-popIn 0.32s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+@media (min-width: 520px) {
+  .v2d-shell {
+    --d-frame-gutter: 20px;
+  }
+
+  .v2d-phone {
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.tt26 .v2d-bars,
+.v2d-bars {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--d-ink);
+}
+
+.tt26 .v2d-bar,
+.v2d-bar {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(23, 24, 28, 0.14);
+  overflow: hidden;
+}
+
+.tt26 .v2d-bar i,
+.v2d-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.tt26 .v2d-bar.done i,
+.v2d-bar.done i {
+  width: 100%;
+}
+
+.v2d-topline {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--d-ink);
+}
+
+.v2d-topline .brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2d-topline .tt-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--d-orange);
+}
+
+.v2d-topline .tt-word {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1;
+}
+
+.v2d-topline .top-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2d-topline .mini-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: #131417;
+  padding: 6px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(19, 20, 23, 0.22);
+}
+
+.v2d-topline .mini-cta:focus-visible {
+  outline: 3px solid var(--d-orange);
+  outline-offset: 2px;
+}
+
+.v2d-topline .pause-btn,
+.v2d-topline .close-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: -1px;
+  color: inherit;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.v2d-topline .close-btn {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.v2d-topline .pause-btn:focus-visible,
+.v2d-topline .close-btn:focus-visible {
+  outline: 3px solid var(--d-orange);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .v2d-phone {
+    --d-header-height: 80px;
+  }
+
+  .v2d-topline .pause-btn,
+  .v2d-topline .close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .v2d-topline .mini-cta {
+    min-height: 44px;
+  }
+}
+
+.v2d-card {
+  position: absolute;
+  inset: var(--d-header-height) 0 0;
+  padding: 16px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  color: var(--d-ink);
+}
+
+.v2d-card > :not(.grow) {
+  flex-shrink: 0;
+}
+
+.v2d-card.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.v2d-card:focus-visible {
+  outline: 2px solid var(--d-orange);
+  outline-offset: -2px;
+}
+
+.v2d-card .kicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--d-orange);
+}
+
+.v2d-card h1,
+.v2d-card h2 {
+  margin: 0;
+  font-family: var(--d-display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.v2d-card h1 {
+  font-size: clamp(44px, 13vw, 56px);
+}
+
+.v2d-card h2 {
+  font-size: clamp(32px, 9.5vw, 42px);
+}
+
+.v2d-card p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+.v2d-card .grow {
+  flex: 1;
+}
+
+.v2d-card .hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--d-ink);
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2d-card .btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 17px var(--d-body);
+  text-decoration: none;
+  padding: 16px 20px;
+  border-radius: 999px;
+  border: 2px solid #131417;
+  background: #131417;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.v2d-card .btn.ghost {
+  background: transparent;
+  border-color: rgba(23, 24, 28, 0.28);
+  color: var(--d-ink);
+}
+
+.v2d-card .btn:focus-visible {
+  outline: 3px solid var(--d-orange);
+  outline-offset: 3px;
+}
+
+/* Card 1: cover */
+.v2d-phone:has(.c1.on) {
+  background:
+    radial-gradient(120% 80% at 0% 100%, rgba(242, 106, 46, 0.42) 0%, rgba(242, 106, 46, 0.14) 45%, transparent 75%),
+    radial-gradient(100% 70% at 100% 0%, rgba(91, 124, 240, 0.28) 0%, transparent 70%),
+    linear-gradient(rgba(23, 24, 28, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(23, 24, 28, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    #fff;
+}
+
+.v2d-card.c1 .issue {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.v2d-card.c1 .chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(23, 24, 28, 0.18);
+}
+
+.v2d-card.c1 .cover-h {
+  font-size: clamp(48px, 18cqw, 86px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: var(--d-ink);
+  margin-top: 10px;
+}
+
+.v2d-card.c1 .cover-h em {
+  font-style: normal;
+  background: var(--d-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v2d-card .cover-sub {
+  font-size: 24px;
+  font-weight: 500;
+  color: #4a4845;
+  letter-spacing: -0.01em;
+}
+
+.v2d-card .cover-sub i {
+  font-style: normal;
+  color: #a39d95;
+  margin: 0 4px;
+}
+
+.v2d-card .cover-p {
+  font-size: 15px;
+  color: var(--d-muted);
+  margin-top: -8px;
+}
+
+.v2d-card .cover-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v2d-card .cover-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--d-orange);
+}
+
+.v2d-card .cover-logo svg {
+  width: 34px;
+  height: 34px;
+}
+
+.v2d-card .cover-logo span {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1;
+}
+
+/* Card 2: Numbers */
+.v2d-card.c4 {
+  gap: 14px;
+}
+
+.v2d-card .headrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.v2d-card .headrow p {
+  font-size: 16px;
+}
+
+.v2d-card.c4 .big {
+  font-family: var(--d-display);
+  font-weight: 800;
+  font-size: 84px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: var(--d-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v2d-card .faces {
+  display: flex;
+  padding-left: 8px;
+}
+
+.v2d-card .face {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin-left: -9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--d-grey);
+  display: grid;
+  place-items: center;
+}
+
+.v2d-card .face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v2d-card .face.more {
+  background: var(--d-orange-soft);
+  color: var(--d-orange-deep);
+  font: 800 12px var(--d-display);
+}
+
+.v2d-card .nchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2d-card .nchips span {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--d-grey);
+  color: var(--d-ink);
+}
+
+.v2d-card .map {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.v2d-card .map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.v2d-card .map .land {
+  fill: rgba(23, 24, 28, 0.08);
+  stroke: rgba(23, 24, 28, 0.06);
+  stroke-width: 0.5;
+}
+
+.v2d-card .map .dot {
+  fill: var(--d-orange);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.v2d-card .map .ring {
+  fill: var(--d-orange);
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v2d-ping 2.4s ease-out infinite;
+}
+
+@keyframes v2d-ping {
+  0% { transform: scale(0.5); opacity: 0.35; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2d-backdrop,
+  .v2d-phone,
+  .v2d-card .map .ring { animation: none; }
+  .v2d-card { transition: none; }
+}
+
+.v2d-card .map figcaption {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--d-muted);
+}
+
+/* Card 3: First client (Olga WhatsApp) */
+.v2d-card .small {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--d-muted);
+}
+
+.v2d-card .wa {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #E9E9E9;
+  background: #EFEAE2;
+}
+
+.v2d-card .wa-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid #E9E9E9;
+}
+
+.v2d-card .wa-head .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 0;
+}
+
+.v2d-card .wa-head strong {
+  display: block;
+  font-size: 15px;
+  color: #1C1B1B;
+}
+
+.v2d-card .wa-head small {
+  font-size: 12px;
+  color: #656565;
+}
+
+.v2d-card .wa-head .wa-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1A6739;
+  background: #D3F0DE;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.v2d-card .chat {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  padding: 14px 14px 18px;
+}
+
+.v2d-card .msg {
+  position: relative;
+  background: #fff;
+  color: #1C1B1B;
+  border-radius: 4px 16px 16px 16px;
+  padding: 9px 13px;
+  font-size: 16px;
+  line-height: 1.35;
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.12);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  max-width: 92%;
+}
+
+.v2d-card .msg time {
+  font-size: 11px;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+.v2d-card .msg .heart {
+  position: absolute;
+  right: -8px;
+  bottom: -12px;
+  background: #fff;
+  border-radius: 99px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: #E0245E;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.2);
+}
+
+/* Card 4: Olga's AI twin */
+.v2d-card.c7 {
+  gap: 10px;
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.v2d-card .twin-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.v2d-card .twin-hero strong {
+  display: block;
+  font-size: 17px;
+}
+
+.v2d-card .twin-hero span {
+  font-size: 12px;
+  color: var(--d-muted);
+}
+
+.v2d-card.c7 .twin-pic {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+
+.v2d-card .twin-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--d-orange);
+}
+
+.v2d-card.c7 .twin-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  background: var(--d-orange);
+  color: var(--d-paper);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v2d-card.c7 h2 {
+  font-size: clamp(22px, 6.6vw, 28px);
+  color: var(--d-ink);
+}
+
+.v2d-card.c7 .tstats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v2d-card.c7 .tstat2 {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--d-line);
+  font-size: 12px;
+  line-height: 1.35;
+  color: #4a4845;
+}
+
+.v2d-card.c7 .tstat2 .tn {
+  font: 800 30px/1 var(--d-display);
+  color: var(--d-orange);
+  letter-spacing: -0.02em;
+}
+
+.v2d-card.c7 .tstat2 .tn small {
+  font-size: 13px;
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+
+.v2d-card.c7 .tstat2 b {
+  color: var(--d-ink);
+}
+
+.v2d-card.c7 .thread {
+  background: #EFEAE2;
+  border-radius: 16px;
+  padding: 8px 10px 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.v2d-card.c7 .th-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: #656565;
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.v2d-card.c7 .tm {
+  justify-self: start;
+  max-width: 82%;
+  background: #fff;
+  color: #15161B;
+  font-size: 12.5px;
+  line-height: 1.35;
+  padding: 6px 10px;
+  border-radius: 4px 14px 14px 14px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.v2d-card.c7 .tm.me {
+  justify-self: end;
+  background: #D9FDD3;
+  border-radius: 14px 4px 14px 14px;
+}
+
+/* Card 5 & 7: Stages */
+.v2d-card.c3 h2 .hl,
+.v2d-card.c8 h2 .hl {
+  font-style: normal;
+  background: var(--d-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v2d-card .stages {
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+
+.v2d-card .stage {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--d-line);
+}
+
+.v2d-card .st-img {
+  width: 124px;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--d-grey);
+  border: 1px solid var(--d-line);
+}
+
+.v2d-card .st-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v2d-card .st-txt {
+  display: grid;
+  gap: 3px;
+}
+
+.v2d-card .st-n {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--d-orange);
+}
+
+.v2d-card .st-txt b {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.v2d-card .st-txt span:last-child {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--d-muted);
+}
+
+/* Card 6: How the twin works */
+.v2d-card .speed {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--d-line);
+}
+
+.v2d-card .speed div {
+  display: grid;
+}
+
+.v2d-card .speed .was {
+  font: 800 36px/1 var(--d-display);
+  color: #7D7772;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.v2d-card .speed .now {
+  font: 800 56px/1 var(--d-display);
+  color: var(--d-orange);
+  letter-spacing: -0.02em;
+}
+
+.v2d-card .speed small {
+  font-size: 13px;
+  color: var(--d-muted);
+  margin-top: 4px;
+}
+
+.v2d-card .speed .arrow {
+  font-size: 22px;
+  color: var(--d-muted);
+}
+
+.v2d-card .facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.v2d-card .facts li {
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--d-line);
+  color: var(--d-ink);
+}
+
+.v2d-card .facts b {
+  display: block;
+  font-size: 16px;
+}
+
+/* Card 8: CTA */
+.v2d-phone:has(.c5.on) {
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(91, 124, 240, 0.3) 0%, transparent 65%),
+    radial-gradient(110% 65% at 0% 100%, rgba(242, 106, 46, 0.32) 0%, transparent 70%),
+    #fff;
+}
+
+.v2d-card.c5 .kicker {
+  color: var(--d-orange);
+  opacity: 1;
+}
+
+.v2d-card .ctas {
+  display: grid;
+  gap: 12px;
+}
+
+.v2d-arrow {
+  position: relative;
+  pointer-events: auto;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.v2d-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.v2d-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .v2d-arrow {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(4px + max(var(--d-frame-gutter), (100% - var(--d-frame-max-height)) / 2));
+    background: var(--d-grey);
+  }
+
+  .v2d-arrow:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .v2d-prev {
+    right: calc(50% + 6px);
+  }
+
+  .v2d-next {
+    left: calc(50% + 6px);
+  }
+}
+
+@container (max-width: 310px) {
+  .v2d-topline .tt-word {
+    display: none;
+  }
+}
+
+@media (width < 520px) {
+  .v2d-phone {
+    max-width: none;
+  }
+
+  .v2d-topline .tt-mark {
+    width: 15px;
+    height: 15px;
+  }
+
+  .v2d-topline .tt-word {
+    font-size: 15px;
+  }
+
+  .v2d-topline .mini-cta {
+    padding-inline: 8px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .v2d-topline .mini-cta span {
+    display: none;
+  }
+
+  .v2d-card .face {
+    width: clamp(22px, 6.7cqw, 32px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+@media (width < 520px), (max-height: 700px) {
+  .v2d-topline,
+  .v2d-bars {
+    left: 12px;
+    right: 12px;
+  }
+
+  .v2d-card {
+    padding: 8px 16px 16px;
+    gap: 12px;
+  }
+
+  .v2d-card h2 {
+    font-size: clamp(25px, 8cqw, 34px);
+  }
+
+  .v2d-card p {
+    font-size: 15px;
+  }
+
+  .v2d-card.c1 .cover-h {
+    font-size: clamp(44px, 16cqw, 72px);
+    margin-top: 4px;
+  }
+
+  .v2d-card .cover-sub {
+    font-size: 19px;
+  }
+
+  .v2d-card .cover-logo svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .v2d-card .cover-logo span {
+    font-size: 24px;
+  }
+
+  .v2d-card .headrow {
+    gap: 10px;
+  }
+
+  .v2d-card.c4 .big {
+    font-size: clamp(52px, 16cqw, 76px);
+  }
+
+  .v2d-card .nchips span {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .v2d-card .msg {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .v2d-card.c7 {
+    padding-bottom: 16px;
+    gap: 8px;
+  }
+
+  .v2d-card.c7 h2 {
+    font-size: clamp(20px, 6cqw, 26px);
+  }
+
+  .v2d-card .stage {
+    grid-template-columns: min(24cqw, 92px) minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .v2d-card .st-img {
+    width: 100%;
+    height: 72px;
+  }
+
+  .v2d-card .speed {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .v2d-card .speed .was {
+    font-size: 28px;
+  }
+
+  .v2d-card .speed .now {
+    font-size: 44px;
+  }
+
+  .v2d-card .facts li {
+    padding: 8px 12px;
+  }
+
+  .v2d-card .btn {
+    padding: 12px 16px;
+  }
+}
