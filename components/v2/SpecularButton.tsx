@@ -16,6 +16,8 @@ import "./SpecularButton.css";
  */
 
 const PAD = 24;
+/** How long the one lap of light around the edge takes. */
+const INTRO_SECONDS = 1.7;
 const TAU = Math.PI * 2;
 
 const VERTEX = `#version 300 es
@@ -188,6 +190,7 @@ type Settings = {
   thickness: number;
   glow: number;
   spectrum: number;
+  intro: boolean;
   speed: number;
   followMouse: boolean;
   proximity: number;
@@ -213,6 +216,9 @@ export type SpecularButtonProps = {
   glow?: number;
   /** Colour the moving edge light with orange and blue around a white core. */
   spectrum?: boolean;
+  /** One lap of light around the edge when the button first appears, then it
+      follows the cursor as usual. */
+  intro?: boolean;
   speed?: number;
   followMouse?: boolean;
   proximity?: number;
@@ -243,6 +249,7 @@ export function SpecularButton({
   thickness = 1.2,
   glow = 1,
   spectrum = true,
+  intro = true,
   speed = 0.35,
   followMouse = true,
   proximity = 250,
@@ -268,6 +275,7 @@ export function SpecularButton({
     thickness: Math.max(0, thickness),
     glow: Math.max(0, glow),
     spectrum: spectrum ? 1 : 0,
+    intro,
     speed,
     followMouse,
     proximity: Math.max(1, proximity),
@@ -306,10 +314,12 @@ export function SpecularButton({
     const colors = new Map<string, number[]>();
     const view = { width: 1, height: 1, ratio: 1 };
     const pointer = { x: 0, y: 0, known: false };
-    const state = { spot: 0, level: 0, press: 0, ready: false };
+    const state = { spot: 0, level: 0, press: 0, ready: false, intro: -1, from: 0 };
     let raf = 0;
     let last = 0;
     let visible = true;
+    /* Only true once the button has actually been on screen. */
+    let seen = false;
 
     const toRgb = (value: string) => {
       const cached = colors.get(value);
@@ -396,8 +406,27 @@ export function SpecularButton({
         state.spot = restSpot(s);
         state.level = s.autoAnimate ? 1 : s.idleIntensity;
         state.ready = true;
+        /* The one lap waits until the button is first on screen. */
+        if (s.intro && !reduce && !s.disabled) state.intro = -2;
+      }
+      if (state.intro === -2 && seen) {
+        state.intro = 0;
+        state.from = state.spot;
       }
       let diff = 0;
+      const lapping = state.intro >= 0;
+      if (lapping) {
+        state.intro += dt / INTRO_SECONDS;
+        const p = Math.min(1, state.intro);
+        /* Starts and ends slowly, quick through the middle. */
+        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        state.spot = wrap(state.from + eased);
+        state.level += (1 - state.level) * (1 - Math.exp(-dt * 10));
+        if (p >= 1) state.intro = -1;
+        draw(s);
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (spinning && !steering) state.spot = wrap(state.spot + (s.speed / TAU) * dt);
       else {
         diff = (steering && target ? target.spot : restSpot(s)) - state.spot;
@@ -455,6 +484,7 @@ export function SpecularButton({
     resizeObserver.observe(button);
     const intersection = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) seen = true;
       if (visible) {
         last = 0;
         wake();
