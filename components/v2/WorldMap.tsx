@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FOUNDERS } from "./coaches";
-import { LAND_DOTS } from "./landDots";
+import { LAND_EDGE } from "./landDots";
 
 /* Where each coach sits on the 131 x 55 dot grid. Near their country, nudged
    apart where a country has several (the UK, the UAE) so the faces never sit on
@@ -32,7 +32,7 @@ const ROTATE_MS = 4200;
 /** After a visitor picks a coach, stay on that one this long. */
 const HOLD_MS = 12000;
 
-const DOT = "#cfccc6";
+const DOT = "#bdb9b2";
 /** Where the dots start spreading from: India. */
 const ORIGIN = [(80.2 + 128) / 2.2, (72 - 13) / 2.2] as const;
 
@@ -41,7 +41,7 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const COACHES = FOUNDERS.filter((c) => AT[c.name]);
 
 /**
- * "Already building with coaches." A dotted world map that fills in from India
+ * "Already building with coaches." The outline of the world, in dots, drawn from India
  * outwards, then each coach's face appears where they are. One face opens at a
  * time into a small card with their details, then closes as the next opens.
  */
@@ -85,13 +85,13 @@ export function WorldMap() {
       const u = w / 131;
       const reach = t * 62;
       x.fillStyle = DOT;
-      for (let i = 0; i < LAND_DOTS.length; i += 2) {
-        const dist = Math.hypot(LAND_DOTS[i] - ORIGIN[0], LAND_DOTS[i + 1] - ORIGIN[1]);
+      for (let i = 0; i < LAND_EDGE.length; i += 2) {
+        const dist = Math.hypot(LAND_EDGE[i] - ORIGIN[0], LAND_EDGE[i + 1] - ORIGIN[1]);
         const g = clamp((reach - dist) / 9);
         if (!g) continue;
         x.globalAlpha = g;
         x.beginPath();
-        x.arc((LAND_DOTS[i] + 0.5) * u, (LAND_DOTS[i + 1] + 0.5) * u, u * (0.3 + 0.22 * Math.sin(Math.PI * g)), 0, 7);
+        x.arc((LAND_EDGE[i] + 0.5) * u, (LAND_EDGE[i + 1] + 0.5) * u, u * (0.34 + 0.22 * Math.sin(Math.PI * g)), 0, 7);
         x.fill();
       }
       x.globalAlpha = 1;
