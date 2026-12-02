@@ -39,7 +39,7 @@ export default function Home() {
       <SiteHeader
         nav={NAV_HOME}
         mobileMenu
-        ctaLabel="Build my free demo"
+        ctaLabel="Build my twin"
         logoSize={16.5}
       />
       <main id="top">
@@ -54,7 +54,7 @@ export default function Home() {
             />
           }
           lede="We build your demo from your public courses, videos, books or posts."
-          ctaLabel="Build my free demo"
+          ctaLabel="Build my twin"
           assurances={["No private content needed", "Your IP stays yours"]}
           media={<HeroVideo />}
           partners={[]}
