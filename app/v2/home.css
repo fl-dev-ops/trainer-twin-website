@@ -1640,3 +1640,42 @@
 .tt-v2page .hero--centered .hero-v3-trust {
   padding-bottom: 16px;
 }
+
+/* The dark hero melts into the light "What's a twin?" band instead of ending
+   on a hard edge: over its last 240px the ground eases from night to the
+   band's own grey (#f7f7f7), and the lattice and cursor grid fade out with it.
+   The content sits above all of this, so the video stays crisp. */
+.tt-v2page .hero--centered {
+  --hero-melt: 240px;
+  background: linear-gradient(
+    to bottom,
+    var(--tt-night) 0,
+    var(--tt-night) calc(100% - var(--hero-melt)),
+    color-mix(in srgb, var(--tt-night) 70%, #f7f7f7) calc(100% - var(--hero-melt) * 0.72),
+    color-mix(in srgb, var(--tt-night) 35%, #f7f7f7) calc(100% - var(--hero-melt) * 0.42),
+    color-mix(in srgb, var(--tt-night) 10%, #f7f7f7) calc(100% - var(--hero-melt) * 0.18),
+    #f7f7f7 100%
+  );
+}
+.tt-v2page .hero--centered .hero-v3-wash {
+  background: transparent;
+}
+.tt-v2page .hero--centered .hero-v3-corners,
+.tt-v2page .hero--centered .hero-v3-cursor {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--hero-melt)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--hero-melt)),
+    transparent 100%
+  );
+}
+
+/* The hairline the band draws across its top edge goes, so the hero's fade runs
+   straight into it. */
+.tt-v2page #twin {
+  border-top: 0;
+}
