@@ -3491,8 +3491,8 @@
 }
 
 /* The party popper in the "Monthly digest" item: the cone gives a small pop and
-   the confetti bursts out and settles, then rests for a moment before doing it
-   again. Transform and opacity only. */
+   the confetti bursts out and settles, then rests for a short moment before
+   doing it again (a 2.2s cycle). Transform and opacity only. */
 .tt-v2page .nav-digest-icon {
   flex: none;
   overflow: visible;
@@ -3500,13 +3500,13 @@
 .tt-v2page .nd-cone {
   transform-box: fill-box;
   transform-origin: 20% 90%;
-  animation: nd-pop 3.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  animation: nd-pop 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
 }
 .tt-v2page .nd-bit {
   transform-box: fill-box;
   transform-origin: 0% 100%;
   opacity: 0;
-  animation: nd-burst 3.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  animation: nd-burst 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
 }
 .tt-v2page .nd-s2 { animation-delay: 0.04s; }
 .tt-v2page .nd-c1 { animation-delay: 0.06s; }
