@@ -2641,6 +2641,22 @@
 .tt-v2page .wm-cap {
   display: none;
 }
+/* Each face drifts a few pixels around its spot, each on its own beat, so the
+   map is never quite still. The open card holds still while it is read. */
+@keyframes wm-float {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -4px); }
+  50% { transform: translate(-1px, -6px); }
+  75% { transform: translate(-3px, -2px); }
+}
+.tt-v2page .wm-coach {
+  animation: wm-float var(--fd, 6s) ease-in-out var(--fl, 0s) infinite;
+}
+.tt-v2page .wm-coach.is-open { animation-play-state: paused; }
+.tt-v2page .wm-coach:nth-of-type(3n + 1) { --fd: 5.6s; --fl: -1.3s; }
+.tt-v2page .wm-coach:nth-of-type(3n + 2) { --fd: 7.2s; --fl: -3.9s; }
+.tt-v2page .wm-coach:nth-of-type(3n) { --fd: 6.4s; --fl: -5.1s; }
+.tt-v2page .wm-coach:nth-of-type(4n) { --fd: 8s; --fl: -2.2s; }
 @media (max-width: 640px) {
   .tt-v2page .wm { padding-top: 48px; }
   /* Faces too small to open: a ring marks the open one and a caption under the
@@ -2674,6 +2690,7 @@
   .tt-v2page .wm-cap em { display: block; font-style: normal; font-size: 12px; color: #b03f12; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tt-v2page .wm-coach { animation: none; }
   .tt-v2page .wm-coach,
   .tt-v2page .wm-coach img,
   .tt-v2page .wm-info { transition: none; }
