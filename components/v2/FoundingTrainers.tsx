@@ -54,7 +54,7 @@ export function FoundingTrainers({
           data-reveal
         >
           {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-          <h2 id="found-h">Coaches around the world are exploring their twins.</h2>
+          <h2 id="found-h">Meet the coaches exploring with us.</h2>
         </div>
       </div>
       <div data-reveal data-reveal-delay="100">
