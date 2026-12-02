@@ -10,6 +10,7 @@ import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
 import { BulbIcon, ConfusedIcon } from "@/components/v2/FootIcons";
+import { OpenFold } from "@/components/v2/OpenFold";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
@@ -141,6 +142,7 @@ export default function Home() {
             body: "A version of you that your learners, audience and coachees can reach anytime.",
           }}
         />
+        <OpenFold />
         <UseCases />
         <SetupSteps />
         <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />
