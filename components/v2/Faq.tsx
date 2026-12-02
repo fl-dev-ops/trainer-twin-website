@@ -1,4 +1,3 @@
-import { Doubts } from "./Doubts";
 
 const FAQS = [
   {
@@ -43,9 +42,6 @@ export function Faq() {
               <p>{item.a}</p>
             </details>
           ))}
-        </div>
-        <div data-reveal data-reveal-delay="150">
-          <Doubts />
         </div>
       </div>
     </section>

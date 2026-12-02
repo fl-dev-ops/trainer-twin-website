@@ -12,6 +12,7 @@ import { WorldMap } from "@/components/v2/WorldMap";
 import { GlassTwin } from "@/components/v2/GlassTwin";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
+import { Doubts } from "@/components/v2/Doubts";
 import { Vision } from "@/components/v2/Vision";
 import { ScrollEffects } from "@/components/landing2/ScrollEffects";
 import { SmoothAnchors } from "@/components/v2/SmoothAnchors";
@@ -69,7 +70,7 @@ export default function Home() {
       </main>
       <PageFooter
         centerBrand
-        afterCta={<Vision />}
+        afterCta={<Vision float={<Doubts />} />}
         cta={<EarlyAccessSteps />}
         nav={NAV_HOME}
         columns={FOOTER_COLUMNS}

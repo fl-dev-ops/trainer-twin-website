@@ -1744,6 +1744,28 @@
   background: var(--tt-surface-sunken);
   text-align: center;
 }
+/* With a card floating on its top edge: the card is centred on the edge, so half
+   of it hangs over the band above (which sits underneath, with room to spare)
+   and half is inside this one. The text starts below the card. */
+.tt-v2page .vision--float {
+  position: relative;
+  z-index: 3;
+  padding-top: calc(var(--tt-space-20, 80px) + 100px);
+}
+.tt-v2page .vision-float {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(640px, calc(100% - 48px));
+  transform: translate(-50%, -50%);
+}
+.tt-v2page .vision-float .doubts {
+  margin: 0;
+  box-shadow:
+    0 4px 10px rgb(19 20 23 / 0.12),
+    0 24px 56px -12px rgb(19 20 23 / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+}
 .tt-v2page .vision-kicker {
   margin: 0 0 var(--tt-space-4, 16px);
   font-family: var(--tt-font-mono);
@@ -3187,5 +3209,7 @@
   min-height: 0;
   align-items: flex-start;
   padding-top: 176px;
-  padding-bottom: 85px;
+  /* Room for the "still having doubts" card, which hangs half (about 80px) over
+     the bottom of this band, plus some air above it. */
+  padding-bottom: 130px;
 }
