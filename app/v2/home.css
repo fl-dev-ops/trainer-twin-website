@@ -2230,6 +2230,7 @@
 }
 .tt-v2page .ts-fin {
   position: relative;
+  margin: 0;
   padding: clamp(26px, 4vw, 56px);
   border-radius: 18px;
   background: rgb(255 255 255 / 0.72);
@@ -2313,6 +2314,7 @@
   color: var(--tt-text-secondary);
 }
 .tt-v2page .ts-notes {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
@@ -2325,7 +2327,7 @@
   padding: 22px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 0 0 1px #e8e5de;
+  box-shadow: 0 0 0 1px #e8e5de, 0 14px 34px -18px rgb(23 24 28 / 0.25);
 }
 .tt-v2page .ts-nt p {
   margin: 0;

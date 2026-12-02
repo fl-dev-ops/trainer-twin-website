@@ -22,9 +22,9 @@ export function Testimonials() {
           <p>Coaches, and the people they coach. Shared with their permission.</p>
         </div>
 
-        <figure className="ts-feat" data-reveal data-reveal-delay="100">
+        <div className="ts-feat" data-reveal data-reveal-delay="100">
           <div className="ts-fbg" aria-hidden="true" />
-          <div className="ts-fin">
+          <figure className="ts-fin">
             <blockquote>“I finished 2 sessions. Feels good enough to be honest.”</blockquote>
             <figcaption>
               <span className="ts-av ts-av--tw">OS</span>
@@ -42,10 +42,9 @@ export function Testimonials() {
                 </div>
               ))}
             </div>
-          </div>
-        </figure>
+          </figure>
 
-        <div className="ts-notes" data-reveal data-reveal-delay="150">
+          <div className="ts-notes">
           <figure className="ts-nt">
             <p>
               “So I usually work with a twin… just send a screenshot of the chat with the buyer, and
@@ -95,6 +94,7 @@ export function Testimonials() {
             <div className="ts-msg ts-msg--me">Added 60 more mins ✅</div>
             <div className="ts-msg">I’ll even ask her to record a voice note</div>
           </figure>
+          </div>
         </div>
       </div>
     </section>
