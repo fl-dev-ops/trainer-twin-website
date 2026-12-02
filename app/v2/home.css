@@ -2228,39 +2228,17 @@
     radial-gradient(40% 60% at 60% 10%, #f9e1c8, transparent 70%),
     #efe7dd;
 }
-.tt-v2page .ts-fin {
-  position: relative;
-  margin: 0;
-  padding: clamp(26px, 4vw, 56px);
-  border-radius: 18px;
-  background: rgb(255 255 255 / 0.72);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-}
-.tt-v2page .ts-feat blockquote {
-  margin: 0;
-  max-width: 22ch;
-  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  color: var(--tt-text-primary);
-}
-.tt-v2page .ts-feat figcaption,
 .tt-v2page .ts-nt figcaption {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 26px;
 }
-.tt-v2page .ts-feat figcaption b,
 .tt-v2page .ts-nt figcaption b {
   display: block;
   font-weight: 600;
   color: var(--tt-text-primary);
 }
-.tt-v2page .ts-feat figcaption small,
 .tt-v2page .ts-nt figcaption small {
   display: block;
   margin-top: 2px;
@@ -2278,41 +2256,7 @@
   font-size: 13.5px;
   font-weight: 500;
 }
-.tt-v2page .ts-av--tw { background: #fbe6da; color: #b03f12; }
 .tt-v2page .ts-av--gr { background: #ecebe6; color: #55534d; }
-.tt-v2page .ts-tag {
-  margin-left: auto;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #d8d4cb;
-  font-size: 13px;
-}
-.tt-v2page .ts-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 34px;
-  border-top: 1px solid rgb(0 0 0 / 0.08);
-}
-.tt-v2page .ts-stats div {
-  padding: 22px 20px 0 0;
-}
-.tt-v2page .ts-stats b {
-  display: block;
-  font-size: 2rem;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  color: #b03f12;
-}
-.tt-v2page .ts-stats span {
-  display: block;
-  max-width: 26ch;
-  margin-top: 8px;
-  font-size: 14.5px;
-  line-height: 1.4;
-  color: var(--tt-text-secondary);
-}
 .tt-v2page .ts-notes {
   position: relative;
   display: grid;
@@ -2380,6 +2324,4 @@
 }
 @media (max-width: 640px) {
   .tt-v2page .ts-notes { grid-template-columns: minmax(0, 1fr); }
-  .tt-v2page .ts-stats { grid-template-columns: minmax(0, 1fr); }
-  .tt-v2page .ts-feat figcaption { flex-wrap: wrap; }
 }

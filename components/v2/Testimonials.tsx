@@ -1,15 +1,8 @@
 /**
- * "What they've told us. In their own messages." From the V16 prototype: Olga's
- * message as the lead quote with three numbers under it, then four smaller
- * cards: a learner, two coaches' WhatsApp messages and a thread between Olga and
- * the team.
+ * "What they've told us. In their own messages." From the V16 prototype: four
+ * cards on a soft orange-and-blue ground: a learner, two coaches' WhatsApp
+ * messages and a thread between Olga and the team.
  */
-const STATS = [
-  { n: "30+", t: "screenshots her learners sent the twin in under 48 hours" },
-  { n: "+60 min", t: "one learner used up her minutes and asked for more" },
-  { n: "1 hour", t: "of checking her twin before she said “good enough”" },
-];
-
 export function Testimonials() {
   return (
     <section className="ts" id="said" aria-labelledby="said-h">
@@ -24,26 +17,6 @@ export function Testimonials() {
 
         <div className="ts-feat" data-reveal data-reveal-delay="100">
           <div className="ts-fbg" aria-hidden="true" />
-          <figure className="ts-fin">
-            <blockquote>“I finished 2 sessions. Feels good enough to be honest.”</blockquote>
-            <figcaption>
-              <span className="ts-av ts-av--tw">OS</span>
-              <div>
-                <b>Olga Sinenko</b>
-                <small>Real-estate sales coach, Dubai · on calibrating her twin</small>
-              </div>
-              <span className="ts-tag">WhatsApp</span>
-            </figcaption>
-            <div className="ts-stats">
-              {STATS.map((s) => (
-                <div key={s.n}>
-                  <b>{s.n}</b>
-                  <span>{s.t}</span>
-                </div>
-              ))}
-            </div>
-          </figure>
-
           <div className="ts-notes">
           <figure className="ts-nt">
             <p>
