@@ -207,8 +207,12 @@ export type SpecularButtonProps = {
   autoAnimate?: boolean;
   className?: string;
   style?: CSSProperties;
-  href: string;
-} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "style" | "className" | "href">;
+  /** A link when given, a button otherwise. */
+  href?: string;
+  /** For the button form. */
+  type?: "button" | "submit";
+  disabled?: boolean;
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "style" | "className" | "href" | "type">;
 
 export function SpecularButton({
   children = "Get Started",
@@ -233,9 +237,11 @@ export function SpecularButton({
   className = "",
   style,
   href,
+  type = "button",
+  disabled = false,
   ...rest
 }: SpecularButtonProps) {
-  const buttonRef = useRef<HTMLAnchorElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const settings: Settings = {
@@ -252,7 +258,7 @@ export function SpecularButton({
     followMouse,
     proximity: Math.max(1, proximity),
     autoAnimate,
-    disabled: false,
+    disabled,
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -469,25 +475,37 @@ export function SpecularButton({
     wakeRef.current?.();
   });
 
-  return (
-    <a
-      ref={buttonRef}
-      href={href}
-      className={`specular-button specular-button--${size}${className ? ` ${className}` : ""}`}
-      style={
-        {
-          "--sb-radius": `${radius}px`,
-          "--sb-tint": tint,
-          "--sb-tint-opacity": tintOpacity,
-          "--sb-blur": `${blur}px`,
-          "--sb-text-color": textColor,
-          ...style,
-        } as CSSProperties
-      }
-      {...rest}
-    >
+  const common = {
+    className: `specular-button specular-button--${size}${className ? ` ${className}` : ""}`,
+    style: {
+      "--sb-radius": `${radius}px`,
+      "--sb-tint": tint,
+      "--sb-tint-opacity": tintOpacity,
+      "--sb-blur": `${blur}px`,
+      "--sb-text-color": textColor,
+      ...style,
+    } as CSSProperties,
+  };
+  const inside = (
+    <>
       <canvas ref={canvasRef} className="specular-button__light" aria-hidden="true" />
       <span className="specular-button__label">{children}</span>
+    </>
+  );
+
+  return href !== undefined ? (
+    <a ref={buttonRef} href={href} {...common} {...rest}>
+      {inside}
     </a>
+  ) : (
+    <button
+      ref={buttonRef}
+      type={type}
+      disabled={disabled}
+      {...common}
+      {...(rest as unknown as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+    >
+      {inside}
+    </button>
   );
 }

@@ -1812,21 +1812,13 @@
   border-color: #f26a2e;
   background: rgb(255 255 255 / 0.09);
 }
-.tt-v2page .doubts-row button {
+.tt-v2page .doubts-row .doubts-go {
+  flex: none;
   height: 44px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #f26a2e;
-  color: #fff;
-  font: inherit;
+  padding: 0 26px;
+  font-family: var(--tt-font-ui);
   font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tt-v2page .doubts-row button:disabled {
-  opacity: 0.6;
-  cursor: default;
+  font-weight: var(--tt-weight-cta, 600);
 }
 .tt-v2page .doubts-thanks {
   margin: 0;
@@ -3186,4 +3178,14 @@
   .tt-v2page .l-footer-cta-row {
     column-gap: 48px;
   }
+}
+
+/* The early-access band used to be a full screen tall with its content centred,
+   which left as much empty space under the form as above it (about 170px).
+   Now it is as tall as its content: the same space above, half of it below. */
+.tt-v2page .l-footer-v3-cta {
+  min-height: 0;
+  align-items: flex-start;
+  padding-top: 176px;
+  padding-bottom: 85px;
 }

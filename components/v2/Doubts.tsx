@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { SpecularButton } from "./SpecularButton";
 
 /** "Still having doubts?" — a one-field contact under the FAQ. */
 export function Doubts() {
   const [value, setValue] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
 
   const send = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,9 +45,26 @@ export function Doubts() {
             aria-label="Your email or WhatsApp"
             autoComplete="email"
           />
-          <button type="submit" disabled={state === "sending"}>
+          {/* The same glass button as "Tell us your requirement" on the dark bar. */}
+          <SpecularButton
+            type="submit"
+            disabled={state === "sending"}
+            size="md"
+            className="doubts-go"
+            radius={999}
+            tint="#ffffff"
+            tintOpacity={0.06}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#6b6b6b"
+            idleIntensity={0.45}
+            shineSize={14}
+            shineFade={40}
+            thickness={1.4}
+            proximity={300}
+          >
             {state === "sending" ? "Sending…" : "Send"}
-          </button>
+          </SpecularButton>
         </div>
       )}
       {state === "error" ? (
