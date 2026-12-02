@@ -77,6 +77,20 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   /* Past the very top, the bar becomes a white floating bar. */
   const [floating, setFloating] = useState(false);
+  /* The soft capsule that slides to whichever menu item the pointer is on. */
+  const [glide, setGlide] = useState<{ x: number; w: number; on: boolean }>({
+    x: 0,
+    w: 0,
+    on: false,
+  });
+  const glideTo = (event: React.SyntheticEvent<HTMLElement>) => {
+    const item = (event.target as HTMLElement).closest<HTMLElement>(
+      ".nav > a, .nav > button",
+    );
+    const nav = event.currentTarget;
+    if (!item || !nav.contains(item)) return;
+    setGlide({ x: item.offsetLeft, w: item.offsetWidth, on: true });
+  };
   const barRef = useRef<HTMLElement>(null);
 
   /* The probe is the bar's own midline: the reversal should land when the
@@ -168,7 +182,24 @@ export function SiteHeader({
               across mark and wordmark, which is §9's rule. */}
           <Logo size={logoSize} color={logoColor} />
         </a>
-        <nav className="nav" aria-label="Sections">
+        <nav
+          className="nav"
+          aria-label="Sections"
+          onPointerOver={glideTo}
+          onFocus={glideTo}
+          onPointerLeave={() => setGlide((g) => ({ ...g, on: false }))}
+          onBlur={() => setGlide((g) => ({ ...g, on: false }))}
+        >
+          <span
+            className={glide.on ? "nav-glide is-on" : "nav-glide"}
+            aria-hidden="true"
+            style={
+              {
+                "--gx": `${glide.x}px`,
+                "--gw": `${glide.w}px`,
+              } as React.CSSProperties
+            }
+          />
           {nav.map((item) =>
             WHO_MENU_ENABLED && item.href === "#who" ? (
               <WhoMenu

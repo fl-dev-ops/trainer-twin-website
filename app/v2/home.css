@@ -3248,26 +3248,33 @@
   position: relative;
   isolation: isolate;
 }
+/* --hdr-p is how far the bar has grown: 0 is a small shape in the middle, 1 is
+   the full bar. Growing it springs a little past full and settles; going back
+   is a quick, plain ease. It is a registered number so the browser can move it
+   smoothly. */
+@property --hdr-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .tt-v2page .hdr .hdr-in::before {
   content: "";
   position: absolute;
-  inset: 12px 8px;
+  inset: 12px calc(8px + (1 - var(--hdr-p)) * 24%);
   z-index: -1;
   border-radius: 999px;
   background: #fff;
   box-shadow:
     0 1px 2px rgb(23 24 28 / 0.06),
     0 10px 30px -6px rgb(23 24 28 / 0.14);
-  opacity: 0;
-  transform: translateY(-8px);
-  transition:
-    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: min(1, calc(var(--hdr-p) * 2.4));
+  transform: translateY(calc((1 - var(--hdr-p)) * -10px));
+  transition: --hdr-p 320ms cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
 .tt-v2page .hdr.is-floating .hdr-in::before {
-  opacity: 1;
-  transform: none;
+  --hdr-p: 1;
+  transition: --hdr-p 760ms cubic-bezier(0.34, 1.32, 0.5, 1);
 }
 /* The bar's soft blur strip is not needed behind a white bar. */
 .tt-v2page .hdr.is-floating::before {
@@ -3300,7 +3307,8 @@
   color: var(--tt-text-primary);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tt-v2page .hdr .hdr-in::before { transition: none; }
+  .tt-v2page .hdr .hdr-in::before,
+  .tt-v2page .hdr.is-floating .hdr-in::before { transition: none; }
 }
 
 /* The hero button's stars icon sits before its words. */
@@ -3543,7 +3551,7 @@
    so the white shape behind them is taller (44px) and nearly full width. */
 @media (max-width: 768px) {
   .tt-v2page .hdr .hdr-in::before {
-    inset: 6px 4px;
+    inset: 6px calc(4px + (1 - var(--hdr-p)) * 20%);
     border-radius: 999px;
   }
 }
@@ -3685,4 +3693,40 @@
     transition: none !important;
     transform: none !important;
   }
+}
+
+
+/* The capsule that glides between the menu items: it slides and resizes to the
+   item under the pointer (or focus), and fades out when the pointer leaves. */
+.tt-v2page .nav {
+  position: relative;
+}
+.tt-v2page .nav > .nav-digest {
+  position: relative;
+}
+.tt-v2page .nav-glide {
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  width: calc(var(--gw, 0px) + 20px);
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 999px;
+  background: rgb(23 24 28 / 0.06);
+  opacity: 0;
+  transform: translateX(var(--gx, 0px));
+  pointer-events: none;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+.tt-v2page .nav-glide.is-on {
+  opacity: 1;
+}
+.tt-home--v3 .hdr.is-on-dark:not(.is-floating) .nav-glide {
+  background: rgb(255 255 255 / 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .nav-glide { transition: opacity 120ms ease; }
 }
