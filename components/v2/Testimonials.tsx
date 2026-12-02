@@ -16,14 +16,13 @@ export function Testimonials() {
 
           <div className="ts-notes">
             <figure className="ts-nt">
-              <div className="ts-pic">
-                <img
-                  src="/v2/notes/olga-whatsapp.jpg"
-                  alt="WhatsApp message from Olga: I finished 2 sessions. Feels good enough to be honest."
-                  width={876}
-                  height={260}
-                  loading="lazy"
-                />
+              <div className="ts-chat">
+                <p className="ts-bubble">
+                  I finished 2 sessions<span>6:58 PM</span>
+                </p>
+                <p className="ts-bubble">
+                  Feels good enough to be honest<span>6:58 PM</span>
+                </p>
               </div>
               <figcaption>
                 <img className="ts-face" src="/v2/coaches/olga-sinenko.jpg" alt="" width={44} height={44} loading="lazy" />

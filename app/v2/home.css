@@ -2856,6 +2856,10 @@
   line-height: 1.45;
   color: var(--tt-text-primary);
 }
+/* Two messages from the same person, one under the other. */
+.tt-v2page .ts-chat .ts-bubble + .ts-bubble {
+  margin-top: 6px;
+}
 .tt-v2page .ts-bubble span {
   margin-left: 10px;
   font-size: 12px;
