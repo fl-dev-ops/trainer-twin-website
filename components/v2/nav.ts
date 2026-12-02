@@ -48,5 +48,4 @@ export const NAV_HOME = [
   { href: "#modes", label: "Use cases" },
   { href: "#countries", label: "Who’s exploring" },
   { href: "#team", label: "Team" },
-  { href: "#faq", label: "FAQ" },
 ];
