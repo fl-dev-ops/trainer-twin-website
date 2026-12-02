@@ -3532,3 +3532,19 @@
   .tt-v2page .nd-bit { animation: none; }
   .tt-v2page .nd-bit { opacity: 1; }
 }
+
+/* On a phone the little "Your twin" label under the orb is left out. */
+@media (max-width: 640px) {
+  .tt-v2page .ucs-tag {
+    display: none;
+  }
+}
+
+/* On a phone the bar is 56px tall and holds a 34px button and a 40px menu icon,
+   so the white shape behind them is taller (44px) and nearly full width. */
+@media (max-width: 768px) {
+  .tt-v2page .hdr .hdr-in::before {
+    inset: 6px 4px;
+    border-radius: 22px;
+  }
+}
