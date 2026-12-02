@@ -3408,7 +3408,8 @@
   color: #fff;
 }
 .tt-v2page footer#early-access .ea-chip:hover {
-  border-color: var(--tt-primary);
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.09);
 }
 .tt-v2page footer#early-access .ea-chip[aria-pressed="true"] {
   background: rgb(242 106 46 / 0.2);
@@ -3423,9 +3424,12 @@
 .tt-v2page footer#early-access .ea-fields input::placeholder {
   color: #8d909a;
 }
-.tt-v2page footer#early-access .ea-fields input:hover,
+.tt-v2page footer#early-access .ea-fields input:hover {
+  border-color: rgb(255 255 255 / 0.4);
+}
 .tt-v2page footer#early-access .ea-fields input:focus {
-  border-color: var(--tt-primary);
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.09);
   outline: none;
 }
 .tt-v2page footer#early-access .ea-hint,

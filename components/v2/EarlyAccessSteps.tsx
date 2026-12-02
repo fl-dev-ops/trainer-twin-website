@@ -136,7 +136,7 @@ export function EarlyAccessSteps() {
             </p>
           ) : null}
           <Button variant="strong" size="xl" type="submit" disabled={submitting} className="ea-go">
-            {submitting ? "Sending…" : "Build my Demo"}
+            {submitting ? "Sending…" : "Build my twin"}
           </Button>
           <p className="ea-consent">
             By sending this, you agree to our <a href="/privacy">privacy policy</a>.
