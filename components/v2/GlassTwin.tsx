@@ -165,7 +165,11 @@ export function GlassTwin() {
       melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
       glass?.draw();
 
-      box.style.clipPath = `inset(${(top + drop) * c}px ${edge * c}px ${(top - drop) * c}px round ${28 * c}px)`;
+      /* Closed, the panel reaches right up to the top of the section, so the
+         hero's video card hangs over its upper part and there is no empty band
+         between the hero and the panel. Its bottom still sits just under the
+         cards. Scrolling grows the sides and bottom out to the screen. */
+      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round ${28 * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
