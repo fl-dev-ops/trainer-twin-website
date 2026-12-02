@@ -109,6 +109,7 @@ export function GlassTwin() {
     let top = 96;
     let drop = 0;
     let edge = 24;
+    let round = 28;
     let frame = 0;
 
     const glass = createGlass(
@@ -143,6 +144,11 @@ export function GlassTwin() {
           (parseFloat(getComputedStyle(column).paddingLeft) || 0);
         edge = Math.max(edge, left);
       }
+      /* On a phone the panel runs the full width of the screen, with straight
+         sides, instead of sitting inset like a card. */
+      const phone = window.innerWidth / z <= 860;
+      if (phone) edge = 0;
+      round = phone ? 0 : 28;
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
         if (!el) return;
@@ -197,7 +203,7 @@ export function GlassTwin() {
          hero's video card hangs over its upper part and there is no empty band
          between the hero and the panel. Its top corners are square, flush with the
          hero's edge; its bottom still sits just under the cards. Scrolling grows the sides and bottom out to the screen. */
-      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round 0 0 ${28 * c}px ${28 * c}px)`;
+      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round 0 0 ${round * c}px ${round * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
