@@ -1920,6 +1920,20 @@
     0 0 0 1px rgb(255 255 255 / 0.5),
     0 14px 36px -8px rgb(23 24 28 / 0.4);
 }
+/* The full video, played inside the card. The page is zoomed, which Safari
+   cannot draw an iframe through, so the frame undoes it. */
+.tt-v2page .hero-frame {
+  position: absolute;
+  inset: 0;
+  zoom: calc(1 / 1.1);
+}
+.tt-v2page .hero-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 /* The silent loop fills the frame; the play button sits in the middle on a
    soft shadow. */
 .tt-v2page .hero-clip {
@@ -2935,8 +2949,8 @@
   .tt-v2page .tm-card { transition: none; }
 }
 
-/* What is inside the use-case window is 10% larger; the window stays as it was.
-   The title bar is chrome, so it stays too. */
+/* What is inside the use-case window is 21% larger (10%, then 10% more); the
+   window stays as it was. The title bar is chrome, so it stays too. */
 .tt-v2page .ucs > :not(.ucs-bar) {
-  zoom: 1.1;
+  zoom: 1.21;
 }

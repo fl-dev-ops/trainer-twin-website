@@ -19,8 +19,8 @@ const ease = (x: number) => {
  * The hero's video. A silent 20-second loop plays on its own with a play button
  * in the middle. As the page scrolls past the hero the card shrinks and glides
  * to the bottom-right corner, where it stays as a small widget for the rest of
- * the page. Pressing play, in either place, opens the full video in a popup,
- * with sound.
+ * the page. Pressing play up in the hero plays the video in place, with sound;
+ * pressing play on the small widget opens the full video in a popup.
  *
  * The card is drawn once, fixed to the screen. Where it sits and how big it is
  * come from where its slot in the hero is, and how far that slot has scrolled
@@ -33,6 +33,9 @@ export function HeroVideo() {
   const trigger = useRef<HTMLButtonElement>(null);
   const [root, setRoot] = useState<Element | null>(null);
   const [open, setOpen] = useState(false);
+  /* The video is playing inside the card itself (started from the hero). */
+  const [playing, setPlaying] = useState(false);
+  const docked = useRef(false);
 
   /* The card and popup are rendered inside the page's own wrapper, so the page's
      styles reach them, but outside the hero, so the hero's clipping does not. */
@@ -80,6 +83,7 @@ export function HeroVideo() {
       el.style.height = `${h0}px`;
       el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
       el.dataset.docked = e > 0.98 ? "true" : "false";
+      docked.current = e > 0.6;
       el.style.opacity = "1";
     };
     const kick = () => {
@@ -104,7 +108,7 @@ export function HeroVideo() {
      popup is open. */
   useEffect(() => {
     const video = clip.current;
-    if (!root || !video) return;
+    if (!root || !video || playing) return;
     video.muted = true; // React does not always write the attribute, and autoplay needs it
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const sync = () => {
@@ -114,7 +118,7 @@ export function HeroVideo() {
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
-  }, [root, open]);
+  }, [root, open, playing]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -130,29 +134,48 @@ export function HeroVideo() {
         ? createPortal(
             <>
               <div ref={card} className="hero-video" data-docked="false" style={{ opacity: 0 }}>
-                <video
-                  ref={clip}
-                  className="hero-clip"
-                  src="/v2/hero-preview.mp4"
-                  poster="/v2/hero-preview-poster.jpg"
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-hidden="true"
-                />
-                <button
-                  ref={trigger}
-                  type="button"
-                  className="hero-play"
-                  aria-label="Play the video with sound"
-                  aria-haspopup="dialog"
-                  onClick={() => setOpen(true)}
-                >
-                  <span className="hero-play-icon" aria-hidden="true">
-                    <Play size={30} strokeWidth={0} fill="currentColor" />
-                  </span>
-                </button>
+                {playing ? (
+                  /* Played in place: the full video takes over the card. */
+                  <div className="hero-frame">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
+                      title="How TrainerTwin works"
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <video
+                      ref={clip}
+                      className="hero-clip"
+                      src="/v2/hero-preview.mp4"
+                      poster="/v2/hero-preview-poster.jpg"
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      aria-hidden="true"
+                    />
+                    <button
+                      ref={trigger}
+                      type="button"
+                      className="hero-play"
+                      aria-label="Play the video with sound"
+                      aria-haspopup={docked.current ? "dialog" : undefined}
+                      onClick={() => {
+                        /* Up in the hero it plays right there; from the small
+                           widget it opens in a popup. */
+                        if (docked.current) setOpen(true);
+                        else setPlaying(true);
+                      }}
+                    >
+                      <span className="hero-play-icon" aria-hidden="true">
+                        <Play size={30} strokeWidth={0} fill="currentColor" />
+                      </span>
+                    </button>
+                  </>
+                )}
               </div>
               {open ? <VideoPopup onClose={close} /> : null}
             </>,
