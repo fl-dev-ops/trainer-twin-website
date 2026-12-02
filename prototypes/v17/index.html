@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v17 · Your client’s side, and yours</title>
+<link rel="icon" href="img/tt-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v17.css?v=1">
+</head>
+<body>
+
+<header class="top" id="top-bar">
+  <a class="mark" href="#hero"><img src="img/tt-mark.png" alt="" width="20" height="20">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#two">Twin and role-play</a><a href="#week">7 days</a><a href="#coaches">Coaches</a><a href="#uses">Uses</a></nav>
+  <a class="cta" href="#book">Book a call</a>
+</header>
+
+<main>
+
+<!-- HERO: your client's side and your side, side by side -->
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <h1>Your AI twin and role&#8209;plays, ready in 7&nbsp;days.</h1>
+    <p>Your clients ask your twin and practise real conversations between sessions. You see what they asked, and how they did.</p>
+    <div class="acts"><a class="b" href="#book">Book a call</a><a class="b out" href="https://youtu.be/QMwjNj_gf3M" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the 2-minute video</a></div>
+    <p class="proof"><span class="live"></span>Already building with 20+ coaches in 11 countries</p>
+  </div>
+
+  <div class="sides" aria-label="Example: a client asks the twin on their phone, and the coach sees it on their dashboard" role="img">
+    <figure class="side client">
+      <div class="phone hp"><div class="screen">
+        <div class="ph-top"><span class="av o">Y</span><div><b>Your twin</b><small>Sales coaching</small></div></div>
+        <div class="ph-feed" id="heroFeed"></div>
+        <div class="ph-input"><span>Message your twin</span><i></i></div>
+      </div></div>
+      <figcaption><span>Your client</span>asks between sessions</figcaption>
+    </figure>
+    <div class="link" aria-hidden="true"><i></i><i></i><i></i></div>
+    <figure class="side coach">
+      <div class="desk">
+        <p class="desk-h">This week</p>
+        <div class="kpis"><div><b id="kQ">126</b><small>questions answered</small></div><div><b id="kR">41</b><small>role-plays practised</small></div></div>
+        <p class="desk-h">Most asked</p>
+        <ol class="most" id="most"><li><span>Holding the price</span><em>18</em></li><li><span>Following up after silence</span><em>14</em></li><li><span>Opening a cold call</span><em>9</em></li></ol>
+        <p class="desk-h">Just now</p>
+        <div class="just" id="just"><span class="dotty"></span><span>Waiting for a question…</span></div>
+      </div>
+      <figcaption><span>You</span>see what they asked</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" aria-label="Programmes we are part of">
+  <span class="lbl">Part of</span>
+  <span><img src="img/microsoft.png" alt="" width="20" height="20">Microsoft for Startups</span>
+  <span><img class="aws" src="img/aws.png" alt="" width="28" height="17">AWS Activate</span>
+  <span><img src="img/nvidia.png" alt="" width="30" height="20">NVIDIA Inception</span>
+  <span><img class="si" src="img/startup-india.png" alt="Startup India" width="98" height="22"></span>
+</section>
+
+<!-- TWO THINGS -->
+<section class="block" id="two">
+  <header class="intro">
+    <p class="kick">What your clients get</p>
+    <h2>Two ways to keep learning after the session ends.</h2>
+  </header>
+  <div class="pair">
+    <article class="half twin">
+      <div class="half-copy">
+        <p class="kind"><i></i>AI twin</p>
+        <h3>When they need your answer</h3>
+        <p>Trained on your courses, videos and books. It answers in your words and your method, and points to the session it learned from. Anything you don’t teach comes back to you.</p>
+      </div>
+      <div class="phone sm"><div class="screen">
+        <div class="ph-top"><span class="av o">Y</span><div><b>Your twin</b><small>Interview coaching</small></div></div>
+        <div class="ph-feed static">
+          <div class="msg me">My system design round is tomorrow and I’m blanking.</div>
+          <div class="msg tw">Don’t learn anything new tonight. Pick one system you’ve built and name its first bottleneck. That’s your opening.</div>
+          <div class="cite"><i></i>From “System design, the first 5 minutes” · 12:40</div>
+        </div>
+      </div></div>
+    </article>
+    <article class="half play">
+      <div class="half-copy">
+        <p class="kind"><i></i>Role-play</p>
+        <h3>When they need to practise first</h3>
+        <p>A buyer, an interviewer, a difficult colleague, from scenarios you choose. They talk out loud, then your twin debriefs them in your method: what they met, what they missed, what to try next.</p>
+      </div>
+      <div class="phone sm dark"><div class="screen">
+        <div class="call">
+          <span class="caller">D</span>
+          <b>Daniel, a buyer</b><small>Objections after the presentation · 03:12</small>
+          <div class="bars" aria-hidden="true"></div>
+        </div>
+        <div class="report">
+          <p>Your debrief</p>
+          <ul><li><span class="r met">Met</span>Stayed calm on price</li><li><span class="r part">Partly</span>Asked about the other quote</li><li><span class="r miss">Missed</span>Discounted before asking</li></ul>
+        </div>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<!-- THE LOOP -->
+<section class="block loop" id="loop">
+  <header class="intro">
+    <p class="kick">How it fits together</p>
+    <h2>One loop, between one session and the next.</h2>
+  </header>
+  <ol class="steps" id="steps">
+    <li><span class="n">1</span><b>They ask</b><p>“They went quiet after the viewing. What do I send?” Your twin answers the way you would.</p><span class="bar"><i></i></span></li>
+    <li><span class="n">2</span><b>They practise</b><p>They rehearse the follow-up call with a role-play buyer, out loud.</p><span class="bar"><i></i></span></li>
+    <li><span class="n">3</span><b>They get debriefed</b><p>Met, partly, missed, in your method, with one thing to try next time.</p><span class="bar"><i></i></span></li>
+    <li><span class="n">4</span><b>You see it</b><p>Every conversation, and what they ask most, so your next session starts where they are.</p><span class="bar"><i></i></span></li>
+  </ol>
+</section>
+
+<!-- 7 DAYS -->
+<section class="week" id="week">
+  <div class="week-in">
+    <header class="intro">
+      <p class="kick">Getting started</p>
+      <h2>Meet your twin in 7 days.</h2>
+      <p class="sub">You don’t build anything. We do. Send us one link to your work: a course, a YouTube channel, a book.</p>
+    </header>
+    <div class="plan" role="img" aria-label="A seven-day plan: days 1 to 3 we learn how you coach, days 4 to 6 you check it sounds like you, day 7 you share it">
+      <div class="days"><span>Day 1</span><span>Day 2</span><span>Day 3</span><span>Day 4</span><span>Day 5</span><span>Day 6</span><span>Day 7</span></div>
+      <div class="lane"><div class="task t1"><b>We learn how you coach</b><small>Your beliefs, topics, the situations your clients face, and what you tell them to do</small></div></div>
+      <div class="lane"><div class="task t2"><b>You check it sounds like you</b><small>Talk to it, mark each answer, we fix what feels off</small></div></div>
+      <div class="lane"><div class="task t3"><b>You share it</b><small>One link, or on your site</small></div></div>
+      <div class="today" id="today" aria-hidden="true"></div>
+    </div>
+    <ul class="vows">
+      <li><b>Nothing goes live until you approve it.</b>Three independent AI judges score sample conversations first.</li>
+      <li><b>Only from your material.</b>Anything outside it is sent back to you.</li>
+      <li><b>Your own voice.</b>20–30 seconds of your recording is enough.</li>
+      <li><b>It stays yours.</b>Your ideas and material belong to you.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="block" id="coaches">
+  <header class="intro">
+    <p class="kick">Already building with coaches</p>
+    <h2>20+ coaches in 50 days, across 11 countries.</h2>
+    <p class="sub">Two are live with their clients. The rest have their demo twin built and are trying it now.</p>
+  </header>
+  <dl class="nums"><div><dt>Coaches</dt><dd>20+</dd></div><div><dt>Days</dt><dd>50</dd></div><div><dt>Countries</dt><dd>11</dd></div><div><dt>Live with clients</dt><dd>2</dd></div></dl>
+  <div class="wall" id="wall"></div>
+</section>
+
+<!-- OLGA'S FIRST WEEKS: the testimonial, as it happened -->
+<section class="block story" id="said">
+  <header class="intro">
+    <p class="kick">In their own words</p>
+    <h2>What happened when Olga’s twin went live.</h2>
+    <p class="sub">Olga Sinenko coaches real-estate sales in Dubai. These are real messages and numbers, shared with her permission.</p>
+  </header>
+  <ol class="tl">
+    <li><span class="when">Before launch</span><div class="ev"><p class="big">“I finished 2 sessions. Feels good enough to be honest.”</p><p class="by">Olga, after about an hour of checking her twin</p></div></li>
+    <li><span class="when">First 48 hours</span><div class="ev"><p class="big"><b>30+</b> screenshots of real buyer chats sent to her twin by her learners.</p><p class="q">“So I usually work with a twin… just send a screenshot of the chat with the buyer, and then the twin is replying what should be next.”</p><p class="by">E., a learner</p></div></li>
+    <li><span class="when">Soon after</span><div class="ev"><p class="big">One learner used up all her minutes, and kept going.</p>
+      <div class="wa"><p class="bub me">A learner has used all her minutes but is still using the twin. Add more?</p><p class="bub">Let’s give her more</p><p class="bub me">Added 60 more mins ✅</p><p class="bub">I’ll even ask her to record a voice note</p></div><p class="by">Olga and our team, on WhatsApp</p></div></li>
+  </ol>
+  <div class="others">
+    <figure><blockquote>“The analysis is very good.”</blockquote><figcaption><b>Prathosh A P</b>Assoc. Prof., IISc · on our coaching method</figcaption></figure>
+    <figure><blockquote>“You have created an interesting product…”</blockquote><figcaption><b>Gopal RajGuru</b>Sales, leadership and negotiation coach</figcaption></figure>
+  </div>
+</section>
+
+<!-- USES -->
+<section class="block uses" id="uses">
+  <header class="intro">
+    <p class="kick">How coaches use it</p>
+    <h2>Six ways, each from a coach we work with.</h2>
+  </header>
+  <div class="uses-in">
+    <ol class="ulist" id="ulist"></ol>
+    <div class="phone ushow"><div class="screen" id="ushow"></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block faq">
+  <header class="intro"><p class="kick">Questions</p><h2>Answered before you book.</h2></header>
+  <div class="qs" id="qs"></div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="sched">
+    <div class="meta">
+      <p class="org"><img src="img/tt-mark.png" alt="" width="18" height="18">TrainerTwin</p>
+      <h2>A 30-minute call</h2>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Video call</li></ul>
+      <p class="what">You tell us what you do and who you help. We show you what your twin and role-plays could look like. Nothing to prepare: one link to your work is enough.</p>
+    </div>
+    <div class="pick" id="pick"></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="block team" id="team">
+  <header class="intro"><p class="kick">Team</p><h2>The people building it.</h2></header>
+  <ul class="crew" id="crew"></ul>
+</section>
+</main>
+
+<footer class="end">
+  <div class="end-in">
+    <p class="line">The class ends.<br>The practice doesn’t.</p>
+    <a class="b light" href="#book">Book a call</a>
+  </div>
+  <div class="end-base">
+    <span class="mark"><img src="img/tt-mark.png" alt="" width="18" height="18">TrainerTwin <small>by Forever Learning</small></span>
+    <nav aria-label="Footer"><a href="https://www.linkedin.com/company/trainertwin-by-forever-learning/">LinkedIn</a><a href="https://www.youtube.com/@TrainerTwin">YouTube</a><a href="https://wa.me/919840717917">WhatsApp</a><a href="https://trainertwin.com/privacy">Privacy</a></nav>
+  </div>
+  <p class="note">Prototype. Product screens and conversations are written examples; quotes, numbers and coaches are real. Booking doesn’t send anything yet.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="v17.js?v=1"></script>
+</body>
+</html>
