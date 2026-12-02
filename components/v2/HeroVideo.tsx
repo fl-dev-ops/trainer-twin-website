@@ -76,7 +76,7 @@ export function HeroVideo() {
       /* It starts easing away while the video is still fully on screen and is
          in the corner by the time it has gone past the header. A long, gentle
          run, so the move reads as one movement rather than a jump. */
-      const q = clamp((240 - y0) / (h0 * 1.25));
+      const q = clamp((240 - y0) / (h0 * 0.9));
       const e = ease(q);
 
       /* One box: its position, width, height and corners all move together, so
@@ -100,8 +100,10 @@ export function HeroVideo() {
          video fades out to the card's plain cream, then the portrait video
          fades in from it. Showing both at once is what made two faces appear
          on top of each other. */
-      const out = 1 - ease((e - 0.12) / 0.3);
-      const into = ease((e - 0.5) / 0.3);
+      /* Straight-line fades that meet back to back: soft ease curves left both
+         videos nearly invisible for a long stretch, which read as an empty box. */
+      const out = 1 - clamp((e - 0.3) / 0.1);
+      const into = clamp((e - 0.4) / 0.1);
       if (clip.current) clip.current.style.opacity = String(out);
       if (trigger.current) {
         trigger.current.style.opacity = String(out);
