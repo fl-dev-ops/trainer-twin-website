@@ -1538,51 +1538,61 @@
   border: 0;
   pointer-events: none;
 }
-/* Covers YouTube's own start, pause and end screens. */
-.tt-v2page .hero-poster {
+/* The silent loop fills the frame; the play button sits in the middle on a
+   soft shadow. */
+.tt-v2page .hero-clip {
   position: absolute;
   inset: 0;
-  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.08);
+  display: block;
 }
-.tt-v2page .hero-video[data-playing="true"] .hero-poster {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-/* A click anywhere on the video switches the sound. */
-.tt-v2page .hero-sound {
+.tt-v2page .hero-play {
   position: absolute;
   inset: 0;
   z-index: 2;
+  display: grid;
+  place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 16px;
   background: transparent;
   cursor: pointer;
 }
-.tt-v2page .hero-sound-icon {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
+.tt-v2page .hero-play-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding-left: 5px;
   border-radius: 50%;
-  background: rgb(14 16 20 / 0.68);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease;
-}
-.tt-v2page .hero-sound:focus-visible {
-  outline: 3px solid var(--tt-primary);
-  outline-offset: 3px;
+  background: #fff;
+  color: var(--tt-primary);
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 0.18),
+    0 18px 44px rgb(0 0 0 / 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 @media (hover: hover) {
-  .tt-v2page .hero-sound:hover .hero-sound-icon {
-    background: rgb(14 16 20 / 0.9);
+  .tt-v2page .hero-play:hover .hero-play-icon {
+    transform: scale(1.06);
+    box-shadow:
+      0 6px 16px rgb(0 0 0 / 0.2),
+      0 24px 56px rgb(0 0 0 / 0.38);
+  }
+}
+.tt-v2page .hero-play:focus-visible .hero-play-icon {
+  outline: 3px solid var(--tt-primary);
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .tt-v2page .hero-play-icon {
+    width: 64px;
+    height: 64px;
+    padding-left: 4px;
+  }
+  .tt-v2page .hero-play-icon svg {
+    width: 24px;
+    height: 24px;
   }
 }
