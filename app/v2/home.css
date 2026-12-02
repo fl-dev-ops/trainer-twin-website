@@ -1596,3 +1596,22 @@
     height: 24px;
   }
 }
+
+/* Hero headline on one line: "Meet your AI twin" and "in 7 days." sit side by
+   side (the template stacks the tail on its own line). On a narrow screen the
+   two halves may wrap onto two lines, centred. */
+.tt-v2page .hero--centered .hero-v3-want {
+  max-width: none;
+}
+.tt-v2page .hero--centered .hero-v3-want > span[aria-hidden="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.28em;
+}
+.tt-v2page .hero--centered .hero-v3-want .rot-line {
+  display: inline-block;
+  min-height: 0;
+  white-space: nowrap;
+}
