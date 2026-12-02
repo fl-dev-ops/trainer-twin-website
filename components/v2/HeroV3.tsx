@@ -13,12 +13,23 @@ export function HeroV3({
   headline = <WantToTwin />,
   lede = "TrainerTwin turns your knowledge and persona into a version of you that your people can reach whenever they need. It talks like you, teaches like you and thinks like you.",
   centered = false,
+  ctaLabel = "Request a demo",
+  assurances,
+  partnersLabel,
+  partners,
 }: {
   eyebrow?: string;
   headline?: ReactNode;
   lede?: ReactNode;
   /** Homepage: copy centred on its own, no pills column beside it. */
   centered?: boolean;
+  /** The primary button's text. */
+  ctaLabel?: string;
+  /** Short reassurances under the button, each with a tick. */
+  assurances?: string[];
+  /** Replaces the Microsoft / AWS trust line: a label and the names after it. */
+  partnersLabel?: string;
+  partners?: Array<{ name: string; src?: string; width?: number; height?: number }>;
 } = {}) {
   return (
     <section className={centered ? "hero hero--v3 hero--centered" : "hero hero--v3"}>
@@ -59,9 +70,44 @@ export function HeroV3({
           </div>
 
           <CtaLink href="#early-access" className="hero-v3-cta">
-            Request a demo
+            {ctaLabel}
           </CtaLink>
 
+          {assurances?.length ? (
+            <ul className="hero-assure">
+              {assurances.map((line) => (
+                <li key={line}>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 8.5l3.2 3L13 4.5" />
+                  </svg>
+                  {line}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {partners ? (
+            <div className="hero-v3-trust">
+              <p>{partnersLabel ?? "Part of"}</p>
+              <div className="hero-v3-backers">
+                {partners.map((partner, i) => (
+                  <span key={partner.name} className="hero-v3-backer-wrap">
+                    {i > 0 ? (
+                      <span className="hero-v3-pipe" aria-hidden="true">
+                        |
+                      </span>
+                    ) : null}
+                    <span className="hero-v3-backer">
+                      {partner.src ? (
+                        <img src={partner.src} alt="" width={partner.width ?? 24} height={partner.height ?? 24} />
+                      ) : null}
+                      {partner.name}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : (
           <div className="hero-v3-trust">
             <p>Part of Microsoft for Startups &amp; AWS Activate</p>
             <div className="hero-v3-backers">
@@ -83,6 +129,7 @@ export function HeroV3({
               </span>
             </div>
           </div>
+          )}
         </div>
 
         {centered ? null : (

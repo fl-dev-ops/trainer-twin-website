@@ -31,6 +31,7 @@ const WATCHED = [
   "#build",
   "#training-dna",
   "#founders",
+  "#team",
   "#how-it-differs",
   "#early-access",
 ];

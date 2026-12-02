@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import {
   DEFAULT_COLUMNS,
-  SiteFooter,
   type FooterColumn,
   type FooterLink,
 } from "@/components/landing2/SiteFooter";
+import { SiteFooter } from "./SiteFooter";
 import { FIELDS } from "./fields";
 import { NAV } from "./nav";
 import "@/app/TrainerTwin_home_2/landing.css";

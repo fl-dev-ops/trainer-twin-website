@@ -3,78 +3,55 @@
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
-import { MultiSelect } from "@/components/MultiSelect";
+
+/** Same two questions the November page asks, as chips. */
+const USES = ["AI Twin", "Roleplay Practice", "Other"] as const;
+const CLIENTS = ["1–10", "10–50", "50–100", "100+ (Enterprise)"] as const;
 
 /**
- * Invite CTA for the v3 footer: one flat form, Linear-style fields.
- * Home / v1 do not mount this.
+ * The footer's invite form: two chip questions, where to find your work, and
+ * where to send the demo. Posts to /api/invite, with use cases sent as `goals`
+ * and the client count as `earnings`, the two list fields the sheet already has.
  */
-const ROLES = [
-  { value: "coach", label: "1:1 Coach / Mentor" },
-  { value: "cohort", label: "Cohort / Course Trainer" },
-  { value: "corporate", label: "Corporate Trainer" },
-  { value: "educator", label: "Educator / Teacher" },
-  { value: "creator", label: "Creator / YouTuber" },
-  { value: "consultant", label: "Consultant / Subject-matter Expert" },
-  { value: "sales", label: "Sales Leader / Sales Trainer" },
-  { value: "other", label: "Other" },
-] as const;
-
-const GOALS = [
-  { value: "course-questions", label: "Answer questions on my course" },
-  { value: "book-questions", label: "Answer questions on my book" },
-  { value: "topic-questions", label: "Answer questions on a topic I teach" },
-  { value: "role-plays", label: "Run role-plays for my learners" },
-  { value: "debrief", label: "Debrief and score practice sessions" },
-  { value: "between-sessions", label: "Support learners between live sessions" },
-  { value: "income", label: "Earn me income from extra minutes" },
-] as const;
-
-const EARNINGS = [
-  { value: "one-to-one", label: "Paid 1:1 sessions" },
-  { value: "cohorts", label: "Paid cohorts / workshops" },
-  { value: "courses", label: "Course sales" },
-  { value: "consulting", label: "Consulting" },
-  { value: "corporate", label: "Corporate contracts" },
-  { value: "sponsorship", label: "Sponsorships / creator revenue" },
-  { value: "subscription", label: "Subscription / community" },
-  { value: "commissions", label: "Sales commissions / revenue" },
-  { value: "not-yet", label: "I don’t currently monetise it" },
-  { value: "private", label: "Prefer not to say" },
-] as const;
-
-/** "Choose up to three" — the cap the counter under the list reports against. */
-const GOAL_MAX = 3;
-
 export function EarlyAccessSteps() {
-  const [roles, setRoles] = useState<string[]>([]);
-  const [goals, setGoals] = useState<string[]>([]);
-  const [earnings, setEarnings] = useState<string[]>([]);
+  const [uses, setUses] = useState<string[]>([]);
+  const [clients, setClients] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState("");
+  const [submitted, setSubmitted] = useState<string | null>(null);
+  const [error, setError] = useState("");
+
+  const toggleUse = (use: string) =>
+    setUses((list) =>
+      list.includes(use) ? list.filter((item) => item !== use) : [...list, use],
+    );
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitting(true);
-    setSubmitError("");
+    const data = new FormData(event.currentTarget);
+    const contact = String(data.get("contact") || "").trim();
+    const link = String(data.get("link") || "").trim();
 
-    const formData = new FormData(event.currentTarget);
-    // Ensure MultiSelect values are appended if not already present
-    if (!formData.has("role")) roles.forEach((r) => formData.append("role", r));
-    if (!formData.has("earnings")) earnings.forEach((earn) => formData.append("earnings", earn));
-    if (!formData.has("goals")) goals.forEach((g) => formData.append("goals", g));
+    if (!uses.length) return setError("Pick at least one use case.");
+    if (!clients) return setError("Pick how many clients you serve.");
+    if (!contact)
+      return setError(
+        "Add an email or WhatsApp number so we know where to send your demo.",
+      );
+
+    setSubmitting(true);
+    setError("");
+    const body = new FormData();
+    body.append("contact", contact);
+    if (link) body.append("link", link);
+    uses.forEach((use) => body.append("goals", use));
+    body.append("earnings", `${clients} clients`);
 
     try {
-      const res = await fetch("/api/invite", {
-        method: "POST",
-        body: formData,
-      });
-
+      const res = await fetch("/api/invite", { method: "POST", body });
       if (!res.ok) throw new Error();
-      setSubmitted(true);
+      setSubmitted(contact);
     } catch {
-      setSubmitError("We couldn't submit your details. Please try again.");
+      setError("We could not send that. Please check your connection and try again.");
     } finally {
       setSubmitting(false);
     }
@@ -82,153 +59,89 @@ export function EarlyAccessSteps() {
 
   if (submitted) {
     return (
-      <div className="ea" style={{ textAlign: "center", padding: "var(--tt-space-12) var(--tt-space-6)" }}>
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 56,
-            height: 56,
-            borderRadius: "999px",
-            background: "var(--tt-success-subtle)",
-            color: "var(--tt-success)",
-            margin: "0 auto var(--tt-space-4)",
-          }}
-        >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+      <div className="ea ea-done" role="status">
+        <span className="ea-done-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3.5 8.5l3 3 6-7" />
           </svg>
-        </div>
-        <h3
-          style={{
-            fontFamily: "var(--tt-font-display)",
-            fontSize: 24,
-            lineHeight: 1.2,
-            margin: "0 0 var(--tt-space-2)",
-            color: "var(--tt-text-primary)",
-          }}
-        >
-          Request received!
-        </h3>
-        <p
-          style={{
-            fontFamily: "var(--tt-font-ui)",
-            fontSize: 15,
-            lineHeight: 1.6,
-            color: "var(--tt-text-secondary)",
-            maxWidth: "42ch",
-            margin: "0 auto",
-          }}
-        >
-          Thanks for sharing your details. We’ll follow up with a founding brief and demo slot within 24 hours.
+        </span>
+        <h3>Your twin is on its way.</h3>
+        <p>
+          We’ll {submitted.includes("@") ? "email it to" : "send it on WhatsApp to"}{" "}
+          <b>{submitted}</b> within 7 days.
         </p>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="ea-form"
-      aria-labelledby="early-access-step-title"
-    >
+    <form onSubmit={handleSubmit} className="ea-form" noValidate aria-label="Build my free demo">
       <div className="ea">
-        <p id="early-access-step-title" className="ea-kicker">
-          We&rsquo;d love to know more!
-        </p>
+        <fieldset className="ea-q">
+          <legend>Which use case(s) are you building for?</legend>
+          <div className="ea-chips">
+            {USES.map((use) => (
+              <button
+                key={use}
+                type="button"
+                className="ea-chip"
+                aria-pressed={uses.includes(use)}
+                onClick={() => toggleUse(use)}
+              >
+                {use}
+              </button>
+            ))}
+          </div>
+          <p className="ea-hint">Pick all that apply.</p>
+        </fieldset>
+
+        <fieldset className="ea-q">
+          <legend>How many clients do you serve?</legend>
+          <div className="ea-chips">
+            {CLIENTS.map((count) => (
+              <button
+                key={count}
+                type="button"
+                className="ea-chip"
+                aria-pressed={clients === count}
+                onClick={() => setClients(count)}
+              >
+                {count}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="ea-fields">
           <Input
-            name="name"
-            label="Your name"
-            required
-            autoComplete="name"
-            placeholder="Aditi Sharma"
-          />
-
-          <fieldset className="ea-group">
-            <legend className="sr-only">How can we reach you?</legend>
-            <div className="ea-row">
-              <Input
-                name="email"
-                label="Your email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@example.com"
-              />
-              <Input
-                name="mobile"
-                label="Mobile"
-                type="tel"
-                autoComplete="tel"
-                placeholder="+91 98400 12345"
-              />
-            </div>
-          </fieldset>
-
-          <Input
-            name="links"
-            label="Links: website, LinkedIn or YouTube"
+            name="link"
+            label="To build your twin, where can we find your work?"
             type="text"
             autoComplete="url"
-            placeholder="yoursite.com, linkedin.com/in/…, youtube.com/@…"
+            placeholder="Website, LinkedIn, YouTube, podcast or course"
           />
-
-          <MultiSelect
-            name="role"
-            label="Which best describes you?"
-            options={ROLES}
-            value={roles}
-            onChange={setRoles}
-            placeholder="Choose all that apply"
-          />
-
-          <MultiSelect
-            name="earnings"
-            label="How do you earn from your expertise today?"
-            options={EARNINGS}
-            value={earnings}
-            onChange={setEarnings}
-            placeholder="Choose all that apply"
-          />
-
-          <MultiSelect
-            name="goals"
-            label="What would you want your Twin to do?"
-            options={GOALS}
-            value={goals}
-            onChange={setGoals}
-            max={GOAL_MAX}
-            placeholder="Choose up to three"
+          <p className="ea-hint">One link is enough to begin.</p>
+          <Input
+            name="contact"
+            label="Where should we send your demo?"
+            type="text"
+            autoComplete="email"
+            placeholder="Email or WhatsApp"
           />
         </div>
 
         <div className="ea-actions" style={{ flexDirection: "column", alignItems: "stretch", gap: "var(--tt-space-3)" }}>
-          {submitError ? (
+          {error ? (
             <p role="alert" className="font-ui text-[13px] text-danger text-center">
-              {submitError}
+              {error}
             </p>
           ) : null}
-          <Button
-            variant="strong"
-            size="xl"
-            type="submit"
-            disabled={submitting}
-            className="ea-go"
-          >
-            {submitting ? "Submitting…" : "Submit"}
+          <Button variant="strong" size="xl" type="submit" disabled={submitting} className="ea-go">
+            {submitting ? "Sending…" : "Build my Demo"}
           </Button>
+          <p className="ea-consent">
+            By sending this, you agree to our <a href="/privacy">privacy policy</a>.
+          </p>
         </div>
       </div>
     </form>

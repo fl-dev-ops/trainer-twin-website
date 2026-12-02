@@ -1,3 +1,5 @@
+import { Doubts } from "./Doubts";
+
 const FAQS = [
   {
     q: "Will my twin replace me?",
@@ -41,6 +43,9 @@ export function Faq() {
               <p>{item.a}</p>
             </details>
           ))}
+        </div>
+        <div data-reveal data-reveal-delay="150">
+          <Doubts />
         </div>
       </div>
     </section>

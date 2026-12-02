@@ -9,7 +9,9 @@ import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
 import { BulbIcon, ConfusedIcon } from "@/components/v2/FootIcons";
-import { Modes } from "@/components/v2/Modes";
+import { UseCases } from "@/components/v2/UseCases";
+import { Team } from "@/components/v2/Team";
+import { Vision } from "@/components/v2/Vision";
 import { SetupSteps } from "@/components/v2/SetupSteps";
 import { ScrollEffects } from "@/components/landing2/ScrollEffects";
 import type { FooterColumn } from "@/components/landing2/SiteFooter";
@@ -18,9 +20,9 @@ import type { FooterColumn } from "@/components/landing2/SiteFooter";
    results so it never competes with the real homepage. */
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: "TrainerTwin (v2): turn your course into a conversation",
+  title: "TrainerTwin (v2): meet your AI twin in 7 days",
   description:
-    "An AI twin for coaches and trainers. Learners ask questions and practise real conversations, coached in your voice, with your frameworks.",
+    "We build your AI twin demo from your public courses, videos, books or posts. For coaches, trainers and professors.",
 };
 
 const COMPARE: CompareColumn[] = [
@@ -75,7 +77,8 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Sales", href: "#modes" },
       { label: "Communication", href: "#modes" },
-      { label: "Leadership", href: "#modes" },
+      { label: "Career & leadership", href: "#modes" },
+      { label: "Technical education", href: "#modes" },
     ],
   },
   {
@@ -98,21 +101,30 @@ export default function Home() {
       <SiteHeader
         nav={NAV_HOME}
         mobileMenu
-        ctaLabel="Request a demo"
+        ctaLabel="Build my free demo"
         logoSize={16.5}
       />
       <main id="top">
         <HeroV3
-          eyebrow="AN AI TWIN FOR COACHES AND TRAINERS"
+          eyebrow="FOR COACHES, TRAINERS AND PROFESSORS"
           headline={
             <WantToTwin
               inline
-              lead="Turn your"
-              asks={["course", "book", "videos", "workshop"]}
-              tail="into a two-way conversation."
+              lead="Meet your"
+              asks={["AI twin"]}
+              tail="in 7 days."
             />
           }
-          lede="Your twin brings the one-way parts of your course to life. Learners ask questions and practise real conversations, using your frameworks."
+          lede="We build your demo from your public courses, videos, books or posts."
+          ctaLabel="Build my free demo"
+          assurances={["No private content needed", "Your IP stays yours"]}
+          partnersLabel="Part of"
+          partners={[
+            { name: "Microsoft for Startups", src: "/home-v3/microsoft.png", width: 24, height: 24 },
+            { name: "AWS Activate", src: "/home-v3/aws.png", width: 28, height: 28 },
+            { name: "NVIDIA Inception", src: "/v2/partners/nvidia.png", width: 36, height: 24 },
+            { name: "Startup India" },
+          ]}
           centered
         />
         <CompareTwin
@@ -127,10 +139,12 @@ export default function Home() {
             body: "A version of you that your learners, audience and coachees can reach anytime.",
           }}
         />
-        <Modes />
+        <UseCases />
         <SetupSteps />
-        <FoundingTrainers eyebrow="Early interest" headClassName="home-how-head" />
+        <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />
+        <Team />
         <Faq />
+        <Vision />
       </main>
       <PageFooter
         cta={<EarlyAccessSteps />}
@@ -138,13 +152,11 @@ export default function Home() {
         columns={FOOTER_COLUMNS}
         logoSize={16.5}
         layout="v3"
-        title="Turn your course into a conversation"
-        points={[
-          "Learners ask questions and practise real conversations, in your voice",
-          "Our team supports you end to end, with a dedicated platform admin",
-          "Founding trainers get a special equity program",
-        ]}
-        pointsNote="Takes less than 5 mins. We'll follow up with a demo within 24hrs."
+        eyebrow="Early access"
+        title="Join the community today."
+        body="Tell us about your coaching. It takes 1 minute."
+        points={["Sales", "Communication", "Career & leadership", "Technical education"]}
+        pointsNote="Ireland · UK · Sweden · Switzerland · Italy · UAE · South Africa · India · Singapore · Australia"
       />
       <ScrollEffects />
     </>

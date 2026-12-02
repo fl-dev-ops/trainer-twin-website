@@ -7,66 +7,41 @@ import { CtaLink } from "./CtaLink";
 
 type Founder = {
   name: string;
-  href: string;
-  domain: string;
-  /** Bhuvan’s note as-is — one or more lines, never invented extras. */
-  notes: string[];
+  /** Role and country, as on the November page. */
+  meta: string;
+  /** What they are exploring with their twin. */
+  uses: string[];
+  live: boolean;
   photo: string;
 };
 
 const FOUNDERS: Founder[] = [
-  {
-    name: "Vasanth Bhat",
-    href: "https://www.linkedin.com/in/careerwithvasanth/",
-    domain: "Career / education",
-    notes: ["Onboarded design partner."],
-    photo: "/home-v3/founders/vasanth-bhat.png",
-  },
-  {
-    name: "Ranjith Ar",
-    href: "https://www.linkedin.com/in/ranjith-ar-41343879/",
-    domain: "Speaker / educator",
-    notes: [
-      "Interested in exploring how my Twin carries my teaching style beyond the textbook and into bite-sized learning.",
-    ],
-    photo: "/home-v3/founders/ranjith-ar.png",
-  },
-  {
-    name: "Shubham Londhe",
-    href: "https://www.linkedin.com/in/shubhamlondhe1996/",
-    domain: "Tech trainer",
-    notes: [
-      "Interested in exploring how my Twin carries my teaching beyond live sessions and keeps learners engaged between classes.",
-    ],
-    photo: "/home-v3/founders/shubham-londhe.png",
-  },
-  {
-    name: "Suren Saini",
-    href: "https://www.linkedin.com/in/surensainisalesandleadershiparchitect/",
-    domain: "Sales & leadership",
-    notes: [
-      "Interested in exploring how my Twin carries my sales framework, coaching style and role plays beyond the workshop.",
-    ],
-    photo: "/home-v3/founders/suren-saini.png",
-  },
-  {
-    name: "Gamaliel Das",
-    href: "https://www.linkedin.com/in/gamaliel-das/",
-    domain: "Coach / consultant",
-    notes: [
-      "Interested in exploring how my Twin carries my expertise into video lessons, without me having to be on camera every time.",
-    ],
-    photo: "/home-v3/founders/gamaliel-das.png",
-  },
-  {
-    name: "Uwais A A",
-    href: "https://www.linkedin.com/in/uwaisaa/",
-    domain: "Leadership & Communication trainer",
-    notes: [
-      "Interested in exploring how my Twin carries my delivery into UPSC practice, role plays and mock interviews.",
-    ],
-    photo: "/home-v3/founders/uswai_aa.png",
-  },
+  { name: "Vasanth Bhat", meta: "Staff engineer & tech career coach · India", uses: ["Role-plays with twin debrief"], live: true, photo: "vasanth-bhat" },
+  { name: "Olga Sinenko", meta: "Real-estate sales coach · UAE", uses: ["Role-plays with twin debrief", "Deal support"], live: true, photo: "olga-sinenko" },
+  { name: "Aishwarya Naresh Reganti", meta: "Founder & CEO, LevelUp Labs · US", uses: ["Course Q&A"], live: false, photo: "aishwarya-reganti" },
+  { name: "Prathosh A P", meta: "ML professor, IISc · India", uses: ["Course Q&A"], live: false, photo: "prathosh-a-p" },
+  { name: "Jameel", meta: "Demand planning interview coach · Canada", uses: ["Role-plays with twin debrief"], live: false, photo: "jameel" },
+  { name: "Antoni Lacinai", meta: "Keynote speaker & communication coach · Sweden", uses: ["Role-plays with twin debrief"], live: false, photo: "antoni-lacinai" },
+  { name: "Daniele Ponzo", meta: "English coach for IT professionals · Italy", uses: [], live: false, photo: "daniele-ponzo" },
+  { name: "Darren Mitchell", meta: "Sales leadership coach · Australia", uses: [], live: false, photo: "darren-mitchell" },
+  { name: "Tony Latimer", meta: "CEO & leadership coach · Singapore", uses: ["Course Q&A"], live: false, photo: "tony-latimer" },
+  { name: "Marcus Cauchi", meta: "Sales prospecting coach · UK", uses: ["Course Q&A"], live: false, photo: "marcus-cauchi" },
+  { name: "Bevan Broadbent", meta: "Founder coach · UK", uses: ["Lead generation"], live: false, photo: "bevan-broadbent" },
+  { name: "Flo Akinbiyi", meta: "Communication coach & TEDx speaker · UAE", uses: ["Executive speaking practice"], live: false, photo: "flo-akinbiyi" },
+  { name: "Gopal RajGuru", meta: "Sales, leadership & negotiation coach · Switzerland", uses: ["Role-plays with twin debrief", "Course Q&A"], live: false, photo: "gopal-rajguru" },
+  { name: "Seán Weafer", meta: "Sales & leadership mentor · Ireland", uses: ["Mentoring", "Role-plays with twin debrief"], live: false, photo: "sean-weafer" },
+  { name: "Clive Miller", meta: "Complex B2B sales coach · UK", uses: ["Course Q&A"], live: false, photo: "clive-miller" },
+  { name: "Shehzad Mukadam", meta: "Sales trainer · UAE", uses: ["Role-plays with twin debrief", "1:1 coaching"], live: false, photo: "shehzad-mukadam" },
+  { name: "Natalie Serebrennik", meta: "Career & executive presence coach · Canada", uses: ["Role-plays with twin debrief"], live: false, photo: "natalie-serebrennik" },
+];
+
+/** Messages coaches have sent, shown under the cards. Images are screenshots. */
+type Note = { who: string; role: string; quote?: string; time?: string; image?: string; avatar?: string };
+const NOTES: Note[] = [
+  { who: "Olga Sinenko", role: "Real-estate sales coach · Dubai, calibrating her twin", image: "olga-whatsapp" },
+  { who: "Prathosh A P", role: "Assoc. Prof., IISc / IITD, on our coaching method", quote: "The analysis is very good.", time: "5:26 pm", avatar: "prathosh-avatar" },
+  { who: "Gopal RajGuru", role: "Sales, leadership & negotiation coach", quote: "You have created an interesting product…", time: "8:22 PM", avatar: "gopal-avatar" },
+  { who: "E.", role: "Learner using Olga’s twin", quote: "So I usually work with a twin… just send a screenshot of the chat with the buyer, and then the twin is replying what should be next." },
 ];
 
 type MarqueeItem = Founder | "others";
@@ -108,7 +83,7 @@ export function FoundingTrainers({
           data-reveal
         >
           {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-          <h2 id="found-h">Meet people who have shown interest in TrainerTwin</h2>
+          <h2 id="found-h">Coaches around the world are exploring their twins.</h2>
         </div>
       </div>
       <div data-reveal data-reveal-delay="100">
@@ -130,6 +105,39 @@ export function FoundingTrainers({
           label="TrainerTwin community stories. Drag or use the left and right arrow keys."
         />
       </div>
+      <div className="wrap">
+        <div className="notes" data-reveal>
+          <h3 className="notes-title">What they’ve told us</h3>
+          <ul className="notes-grid">
+            {NOTES.map((note) => (
+              <li key={note.who + (note.quote ?? "")} className="note">
+                {note.image ? (
+                  <img
+                    className="note-shot"
+                    src={`/v2/notes/${note.image}.jpg`}
+                    alt={`Message from ${note.who}`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <p className="note-quote">
+                    “{note.quote}”
+                    {note.time ? <span className="note-time">{note.time}</span> : null}
+                  </p>
+                )}
+                <p className="note-who">
+                  {note.avatar ? (
+                    <img src={`/v2/notes/${note.avatar}.jpg`} alt="" width={28} height={28} />
+                  ) : null}
+                  <span>
+                    <b>{note.who}</b>
+                    {note.role}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
@@ -148,18 +156,11 @@ function FounderCard({
         <CardTitle display className="found-name">
           {founder.name}
         </CardTitle>
-        <p className="found-domain">{founder.domain}</p>
-        <a
-          className="found-in"
-          href={founder.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={duplicate ? -1 : undefined}
-          aria-label={`${founder.name} on LinkedIn`}
-        >
-          <LinkedInMark />
-        </a>
-        {founder.notes.map((line) => (
+        <p className="found-domain">{founder.meta}</p>
+        <p className={founder.live ? "found-status found-status--live" : "found-status"}>
+          {founder.live ? "Live" : "Shown interest · Demo built"}
+        </p>
+        {founder.uses.map((line) => (
           <p key={line} className="found-copy">
             {line}
           </p>
@@ -168,10 +169,11 @@ function FounderCard({
       <div className="found-media">
         <img
           className="found-photo"
-          src={founder.photo}
+          src={`/v2/coaches/${founder.photo}.jpg`}
           alt={label}
           width={800}
           height={800}
+          loading="lazy"
         />
       </div>
     </Card>
@@ -194,19 +196,5 @@ function OthersCard({ duplicate }: { duplicate: boolean }) {
         </CtaLink>
       </CardBody>
     </Card>
-  );
-}
-
-function LinkedInMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="currentColor"
-    >
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
   );
 }
