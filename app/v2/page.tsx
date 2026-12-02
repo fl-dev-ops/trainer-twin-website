@@ -14,6 +14,7 @@ import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
 import { ScrollEffects } from "@/components/landing2/ScrollEffects";
+import { SmoothAnchors } from "@/components/v2/SmoothAnchors";
 import type { FooterColumn } from "@/components/landing2/SiteFooter";
 
 /* A working copy of the home page for the December changes. Kept out of search
@@ -81,6 +82,7 @@ export default function Home() {
         pointsNote="Ireland · UK · Sweden · Switzerland · Italy · UAE · South Africa · India · Singapore · Australia"
       />
       <ScrollEffects />
+      <SmoothAnchors />
     </>
   );
 }
