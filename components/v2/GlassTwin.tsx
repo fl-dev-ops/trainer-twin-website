@@ -48,6 +48,10 @@ const COLUMNS: Column[] = [
   },
 ];
 
+/* How out of focus the pattern is before any scrolling: a little, so the ribs read
+   as soft light rather than hard stripes. It goes on to full blur as the panel grows. */
+const SOFT = 0.3;
+
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => {
   const t = clamp(x);
@@ -139,7 +143,7 @@ export function GlassTwin() {
       /* Nothing follows inside this fold, so the glass clears only as the
          section is leaving, straight into the page behind it. */
       const out = ease((q - 0.82) / 0.18);
-      melt = reduced ? grow : ease((q - 0.005) / 0.2);
+      melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.2);
       /* Orange at the top, blue in the middle, orange again at the bottom. */
       mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
       glass?.draw();
