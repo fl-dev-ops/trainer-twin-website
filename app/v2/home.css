@@ -1636,10 +1636,6 @@
   }
 }
 
-/* 16px more room under the partner row, above the video. */
-.tt-v2page .hero--centered .hero-v3-trust {
-  padding-bottom: 16px;
-}
 
 /* The hero's ground: the glass pattern at night, orange glowing from the top-left
    corner and blue from the bottom-right, the middle left as the hero's own dark.
@@ -1881,6 +1877,7 @@
 .tt-v2page .hero--centered .hero-v3-media {
   position: relative;
   aspect-ratio: 32 / 9;
+  margin-top: 44px;
   margin-bottom: 0;
 }
 .tt-v2page .hero--centered .hero-v3-media .hero-video {
@@ -1895,4 +1892,68 @@
     0 24px 48px -8px rgb(0 0 0 / 0.19),
     0 60px 110px -20px rgb(0 0 0 / 0.25),
     0 0 60px -18px rgb(254 89 0 / 0.175);
+}
+
+/* ======================================================== "Part of" card
+   Between "What's a twin?" and "Use cases": one white card, centred, floating
+   on a soft shadow, the partners in a quiet grey. */
+.tt-v2page .ps {
+  display: flex;
+  justify-content: center;
+  padding: 24px var(--tt-space-6, 24px) 8px;
+  background: #f7f7f7;
+}
+.tt-v2page .ps-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+  max-width: 100%;
+  padding: 26px 44px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgb(23 24 28 / 0.04),
+    0 24px 60px -12px rgb(23 24 28 / 0.14);
+}
+.tt-v2page .ps-label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .ps-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tt-v2page .ps-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #6d6c67;
+}
+.tt-v2page .ps-list img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+@media (max-width: 640px) {
+  .tt-v2page .ps-card {
+    padding: 22px 24px;
+    gap: 12px;
+  }
+  .tt-v2page .ps-list {
+    gap: 14px 24px;
+  }
 }

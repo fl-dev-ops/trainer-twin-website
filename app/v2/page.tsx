@@ -9,6 +9,7 @@ import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
 import { GlassTwin } from "@/components/v2/GlassTwin";
+import { PartnersStrip } from "@/components/v2/PartnersStrip";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
@@ -77,16 +78,11 @@ export default function Home() {
           ctaLabel="Build my free demo"
           assurances={["No private content needed", "Your IP stays yours"]}
           media={<HeroVideo />}
-          partnersLabel="Part of"
-          partners={[
-            { name: "Microsoft for Startups", src: "/home-v3/microsoft.png", width: 24, height: 24 },
-            { name: "AWS Activate", src: "/home-v3/aws.png", width: 28, height: 28 },
-            { name: "NVIDIA Inception", src: "/v2/partners/nvidia.png", width: 36, height: 24 },
-            { name: "Startup India" },
-          ]}
+          partners={[]}
           centered
         />
         <GlassTwin />
+        <PartnersStrip />
         <UseCases />
         <SetupSteps />
         <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />

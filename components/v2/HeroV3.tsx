@@ -110,7 +110,7 @@ export function HeroV3({
             </ul>
           ) : null}
 
-          {partners ? (
+          {partners?.length ? (
             <div className="hero-v3-trust">
               <p>{partnersLabel ?? "Part of"}</p>
               <div className="hero-v3-backers">
@@ -131,7 +131,7 @@ export function HeroV3({
                 ))}
               </div>
             </div>
-          ) : (
+          ) : partners ? null : (
           <div className="hero-v3-trust">
             <p>Part of Microsoft for Startups &amp; AWS Activate</p>
             <div className="hero-v3-backers">
