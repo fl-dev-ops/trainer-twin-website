@@ -7,7 +7,6 @@ import { SiteHeader } from "@/components/v2/SiteHeader";
 import { WantToTwin } from "@/components/v2/WantToTwin";
 import { NAV_HOME } from "@/components/v2/nav";
 import { Faq } from "@/components/v2/Faq";
-import { CoachSpotlight } from "@/components/v2/CoachSpotlight";
 import { Testimonials } from "@/components/v2/Testimonials";
 import { WorldMap } from "@/components/v2/WorldMap";
 import { GlassTwin } from "@/components/v2/GlassTwin";
@@ -83,7 +82,6 @@ export default function Home() {
           centered
         />
         <GlassTwin />
-        <CoachSpotlight />
         <WorldMap />
         <Testimonials />
         <UseCases />
