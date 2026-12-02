@@ -29,8 +29,9 @@ const AT: Record<string, [number, number]> = {
 
 /** How long each coach stays open before the next one opens. */
 const ROTATE_MS = 2600;
-/** After a visitor picks a coach, stay on that one this long. */
-const HOLD_MS = 12000;
+/** After a visitor picks a coach, stay on that one this long, then carry on.
+    Hovering the map does not pause anything. */
+const HOLD_MS = 3500;
 
 /** The coastline: one solid line in the theme gradient, orange on the left
     to blue on the right, softened so it stays quiet behind the faces. */
@@ -66,7 +67,6 @@ export function WorldMap() {
   const [arrived, setArrived] = useState(0);
   const [cur, setCur] = useState(0);
   const [manual, setManual] = useState(false);
-  const hovering = useRef(false);
   const holdUntil = useRef(0);
 
   /* Each card is as wide as its own words: measure the text once the font is in
@@ -77,7 +77,8 @@ export function WorldMap() {
     const measure = () => {
       box.querySelectorAll<HTMLElement>(".wm-coach").forEach((b) => {
         const info = b.querySelector<HTMLElement>(".wm-info");
-        if (info) b.style.setProperty("--w", `${Math.ceil(info.scrollWidth) + 108}px`);
+        if (info)
+          b.style.setProperty("--w", `${Math.ceil(info.scrollWidth) + 108}px`);
       });
     };
     measure();
@@ -89,7 +90,9 @@ export function WorldMap() {
     const box = mapBox.current;
     const cv = canvas.current;
     if (!sec || !box || !cv) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const lines = landContours();
     let t = reduced ? 99 : 0;
@@ -126,7 +129,9 @@ export function WorldMap() {
         for (let i = 0; i < line.length - 2; i += 2) {
           const mx = (line[i] + line[i + 2]) / 2;
           const my = (line[i + 1] + line[i + 3]) / 2;
-          const g = clamp((reach - Math.hypot(mx - ORIGIN[0], my - ORIGIN[1])) / 12);
+          const g = clamp(
+            (reach - Math.hypot(mx - ORIGIN[0], my - ORIGIN[1])) / 12,
+          );
           if (!g) continue;
           x.globalAlpha = g;
           x.beginPath();
@@ -136,7 +141,14 @@ export function WorldMap() {
         }
       }
       x.globalAlpha = 1;
-      setArrived(t < FACES_START ? 0 : Math.min(COACHES.length, Math.floor((t - FACES_START) / FACE_EVERY) + 1));
+      setArrived(
+        t < FACES_START
+          ? 0
+          : Math.min(
+              COACHES.length,
+              Math.floor((t - FACES_START) / FACE_EVERY) + 1,
+            ),
+      );
       if (!shown && t > FACES_START + COACHES.length * FACE_EVERY + 0.3) {
         shown = true;
         setReady(true);
@@ -181,7 +193,7 @@ export function WorldMap() {
     if (!ready) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (hovering.current || Date.now() < holdUntil.current) return;
+      if (Date.now() < holdUntil.current) return;
       setCur((c) => (c + 1) % COACHES.length);
     }, ROTATE_MS);
     return () => window.clearInterval(id);
@@ -196,11 +208,18 @@ export function WorldMap() {
   const open = COACHES[cur];
 
   return (
-    <section ref={section} className="wm" id="countries" aria-labelledby="countries-h">
+    <section
+      ref={section}
+      className="wm"
+      id="countries"
+      aria-labelledby="countries-h"
+    >
       <div className="wrap">
         <div className="head" data-reveal>
           <span className="eyebrow">Who’s exploring</span>
-          <h2 id="countries-h">Coaches around the world are exploring their twins.</h2>
+          <h2 id="countries-h">
+            Coaches around the world are exploring their twins.
+          </h2>
         </div>
 
         <div
@@ -208,14 +227,12 @@ export function WorldMap() {
           className="wm-map"
           data-reveal
           data-reveal-delay="100"
-          onMouseEnter={() => {
-            if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) hovering.current = true;
-          }}
-          onMouseLeave={() => {
-            hovering.current = false;
-          }}
         >
-          <canvas ref={canvas} role="img" aria-label="World map of the coaches’ countries" />
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label="World map of the coaches’ countries"
+          />
           {COACHES.map((c, i) => {
             const [gx, gy] = AT[c.name];
             const isOpen = ready && i === cur;
@@ -225,12 +242,21 @@ export function WorldMap() {
                 key={c.name}
                 type="button"
                 className={`wm-coach${i < arrived ? " on" : ""}${isOpen ? " is-open" : ""}${flip ? " flip" : ""}${c.live ? " live" : ""}`}
-                style={{ left: `${(gx / 131) * 100}%`, top: `${(gy / 55) * 100}%` }}
+                style={{
+                  left: `${(gx / 131) * 100}%`,
+                  top: `${(gy / 55) * 100}%`,
+                }}
                 aria-label={`${c.name}, ${c.meta}`}
                 aria-pressed={isOpen}
                 onClick={() => pick(i, Date.now())}
               >
-                <img src={`/v2/coaches/${c.photo}.jpg`} alt="" width={64} height={64} loading="lazy" />
+                <img
+                  src={`/v2/coaches/${c.photo}.jpg`}
+                  alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                />
                 <span className="wm-info" aria-hidden="true">
                   <b>{c.name}</b>
                   <small>{c.kind}</small>
@@ -244,7 +270,12 @@ export function WorldMap() {
         {/* On a phone the faces are too small to open into cards, so the open
             coach's details are shown here instead. */}
         <div className="wm-cap" aria-live={manual ? "polite" : "off"}>
-          <img src={`/v2/coaches/${open.photo}.jpg`} alt="" width={48} height={48} />
+          <img
+            src={`/v2/coaches/${open.photo}.jpg`}
+            alt=""
+            width={48}
+            height={48}
+          />
           <div>
             <b>{open.name}</b>
             <small>{open.kind}</small>
