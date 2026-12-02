@@ -1139,7 +1139,7 @@
   grid-template-columns: minmax(0, 460px) minmax(0, var(--screen-w));
   justify-content: center;
   column-gap: 32px;
-  align-items: center;
+  align-items: stretch;
   margin-top: var(--tt-space-10, 40px);
 }
 .tt-v2page .uc-list {
@@ -1147,6 +1147,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
+  /* Tall enough for the longest open description, so the column (and the
+     screen beside it, which matches it) never changes height as you switch. */
+  min-height: 424px;
 }
 .tt-v2page .uc-item {
   display: flex;
@@ -1239,15 +1242,18 @@
 .tt-v2page .uc-stage {
   --screen-scale: 0.7;
   position: relative;
+  align-self: stretch;
   width: 100%;
-  min-height: calc(470px * var(--screen-scale));
+  min-height: 424px;
 }
+/* The screen is drawn at 1 / scale of the column's height and width, then shown
+   at the scale, so it fills the column exactly: as tall as the list beside it. */
 .tt-v2page .uc-swap {
   position: absolute;
   left: 0;
   top: 0;
   width: calc(100% / var(--screen-scale));
-  height: 470px;
+  height: calc(100% / var(--screen-scale));
   scale: var(--screen-scale);
   transform-origin: 0 0;
   animation: uc-swap 220ms var(--ease-out);
@@ -1549,7 +1555,8 @@
     row-gap: 24px;
   }
   .tt-v2page .uc-stage { width: min(100%, var(--screen-w)); margin-inline: auto; }
-  .tt-v2page .uc-stage { min-height: calc(470px * var(--screen-scale)); }
+  .tt-v2page .uc-stage { min-height: 340px; }
+  .tt-v2page .uc-list { min-height: 0; }
 }
 @media (max-width: 640px) {
   .tt-v2page .uc-item { padding: 14px 16px; }
