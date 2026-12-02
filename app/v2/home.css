@@ -3230,3 +3230,76 @@
   fill: var(--tt-on-night-2);
   stroke: none;
 }
+
+
+/* ======================================================== the floating header
+   At the top of the page the bar is bare, on the hero. Once you scroll, a white
+   bar with a soft shadow appears behind the same three groups: the logo on the
+   left, the menu in the middle, the button on the right. The bar's own height
+   never changes, so nothing on the page moves when it appears; the white shape
+   is drawn behind it. */
+.tt-v2page .hdr .hdr-in {
+  position: relative;
+  isolation: isolate;
+}
+.tt-v2page .hdr .hdr-in::before {
+  content: "";
+  position: absolute;
+  inset: 12px 8px;
+  z-index: -1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(23 24 28 / 0.06),
+    0 10px 30px -6px rgb(23 24 28 / 0.14);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.tt-v2page .hdr.is-floating .hdr-in::before {
+  opacity: 1;
+  transform: none;
+}
+/* The bar's soft blur strip is not needed behind a white bar. */
+.tt-v2page .hdr.is-floating::before {
+  opacity: 0;
+}
+/* On the white bar everything is dark, whatever the page is under it. */
+.tt-v2page .hdr.is-floating .hdr-in .hdr-logo,
+.tt-v2page .hdr.is-floating .hdr-in .hdr-logo > span {
+  color: var(--tt-text-primary);
+}
+.tt-v2page .hdr.is-floating .hdr-in .nav > a {
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .hdr.is-floating .hdr-in .nav > a:hover,
+.tt-v2page .hdr.is-floating .hdr-in .nav > a[aria-current="true"] {
+  color: var(--tt-text-primary);
+}
+.tt-v2page .hdr.is-floating .hdr-in a.hdr-cta {
+  color: #fff;
+  background-color: #131417;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.tt-v2page .hdr.is-floating .hdr-in a.hdr-cta:hover {
+  background-color: #2a2b30;
+  background-image: none;
+}
+.tt-v2page .hdr.is-floating .hdr-in .hdr-menu-btn {
+  color: var(--tt-text-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .hdr .hdr-in::before { transition: none; }
+}
+
+/* The hero button's stars icon sits before its words. */
+.tt-v2page .hero-v3-specular .specular-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -75,7 +75,7 @@ export function EarlyAccessSteps() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="ea-form" noValidate aria-label="Build my free demo">
+    <form onSubmit={handleSubmit} className="ea-form" noValidate aria-label="Build my twin">
       <div className="ea">
         <fieldset className="ea-q">
           <legend>Which use case(s) are you building for?</legend>

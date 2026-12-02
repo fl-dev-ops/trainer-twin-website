@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { CursorGrid } from "@/components/CursorGrid";
 import { CtaLink } from "./CtaLink";
@@ -94,6 +95,7 @@ export function HeroV3({
             thickness={1.4}
             proximity={300}
           >
+            <Sparkles size={16} strokeWidth={2} aria-hidden="true" />
             {ctaLabel}
           </SpecularButton>
 

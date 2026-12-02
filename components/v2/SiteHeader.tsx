@@ -74,6 +74,8 @@ export function SiteHeader({
      this needs no prop to gate it. */
   const [onDark, setOnDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  /* Past the very top, the bar becomes a white floating bar. */
+  const [floating, setFloating] = useState(false);
   const barRef = useRef<HTMLElement>(null);
 
   /* The probe is the bar's own midline: the reversal should land when the
@@ -90,6 +92,7 @@ export function SiteHeader({
       frame = 0;
       const box = barRef.current?.getBoundingClientRect();
       const line = box ? box.top + box.height / 2 : 0;
+      setFloating(window.scrollY > 48);
       setOnDark(
         regions.some((el) => {
           const region = el.getBoundingClientRect();
@@ -152,7 +155,10 @@ export function SiteHeader({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={onDark ? "hdr is-on-dark" : "hdr"} ref={barRef}>
+    <header
+      className={`hdr${onDark ? " is-on-dark" : ""}${floating ? " is-floating" : ""}`}
+      ref={barRef}
+    >
       <div className="wrap hdr-in">
         <a
           href="/"
