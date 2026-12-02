@@ -31,7 +31,7 @@ new IntersectionObserver(([e])=>{vis=e.isIntersecting;go()},{rootMargin:"100px"}
 {const links=QA(".nl a"),ul=Q(".nl .ul"),ids=links.map(a=>a.dataset.s);let cur="";
 const set=id=>{if(id===cur)return;cur=id;links.forEach(a=>a.classList.toggle("on",a.dataset.s===id));const a=links.find(a=>a.dataset.s===id);if(!a){ul.style.opacity=0;return}ul.style.opacity=1;ul.style.width=a.offsetWidth+"px";ul.style.transform=`translateX(${a.offsetLeft}px)`};
 const chk=()=>{const y=innerHeight*.45;let on="";ids.forEach(id=>{const r=document.getElementById(id).getBoundingClientRect();if(r.top<y&&r.bottom>y)on=id});set(on)};
-addEventListener("scroll",chk,{passive:true});addEventListener("resize",()=>{cur="";chk()});chk()}
+addEventListener("scroll",chk,{passive:true});const re=()=>{cur="";chk()};addEventListener("resize",re);document.fonts.ready.then(re);chk()}
 
 /* ---------- 1. hero: one call at a time, the glass listens ---------- */
 const hero={k:"tw",amp:0};
@@ -84,14 +84,9 @@ addEventListener("scroll",upStories,{passive:true});addEventListener("resize",up
 
 /* ---------- 7. six ways, sliding across the glass ---------- */
 const M=(k,t,s)=>`<div class="m ${k}">${s?`<small>${s}</small>`:""}${t}</div>`;
-const USES=[
- ["rp","Role-plays with a twin debrief","Learners practise the conversation, then the twin debriefs them in the coach’s method.","Olga, Vasanth and 8 more",`<div class="rows" style="margin:0"><div><span class="tag m">Met</span><span>Stayed calm about salary</span></div><div><span class="tag x">Missed</span><span>Said “flexible”, not a number</span></div></div>${M("tw","Name a number and stop there.","Your twin")}`],
- ["tw","Deal support","Learners share a screenshot of a real chat with a buyer and get their next move.","Olga Sinenko · live",`<div class="shot"><i></i><i></i><i></i><small>chat-with-buyer.png</small></div>${M("tw","Check their timeline, not the decision.","Your twin")}`],
- ["tw","Course Q&A","Students ask about the course and get answers in the professor’s words, any time.","Prathosh, Aishwarya",`${M("me","Why do we add noise here?")}${M("tw","Imagine studying only last year’s paper. What happens when the question changes?","Your twin")}`],
- ["tw","Questions between sessions","Clients ask what they’d otherwise save for the next call, and get the coach’s answer now.","Tony, Marcus, Clive, Gopal",`${M("me","How do I say no to my boss?")}${M("tw","Say what you’d need in order to say yes.","Your twin")}`],
- ["rp","Executive speaking practice","Leaders rehearse a talk out loud and get notes before the real room.","Flo Akinbiyi",`${M("me","I have twelve minutes and forty slides.")}${M("tw","Which one sentence should they remember?","Your twin")}`],
- ["tw","A new income stream","Put your twin on your own website. Learners top up minutes, and payments come straight to you.","Open to every coach",`<div class="pay"><b>Practise with my twin</b><span>Top up 30 min</span></div><small style="color:var(--soft);font-size:.85rem">yourwebsite.com/practice</small>`]];
-{const sec=Q("#uses"),tr=Q("#uTrack"),cv=Q(".u-gl canvas");USES.forEach(([k,h,p,w,demo],i)=>{const c=E("article","uc");c.innerHTML=`<span class="n">0${i+1}</span><h3>${h}</h3><p>${p}</p><div class="demo">${demo}</div><span class="who2"><i class="ic ${k}"></i>${w}</span>`;tr.append(c)});
+
+{const sec=Q("#uses"),tr=Q("#uTrack"),cv=Q(".u-gl canvas");(window.FIELDS||[]).forEach((f,i)=>{const r=f.needs.find(n=>n.m==="role"),c=E("article","uc");c.innerHTML=`<span class="n">0${i+1}</span><h3>${f.label}</h3><p>For ${f.who.toLowerCase().replace("l&d","L&D")}, and their ${f.learners}.</p><div class="demo"><span class="dk"><i class="ic tw"></i>They ask your twin</span>${M("me",f.asks[0])}<span class="dk"><i class="ic rp"></i>They practise with</span><div class="rpc"><b>${r.p}</b><small>${r.t}</small></div></div>`;tr.append(c)});
+ const y=E("article","uc you");y.innerHTML=`<span class="n">Yours?</span><h3>Teach something else?</h3><p>If people practise it by talking, they can practise it with your twin.</p><a class="b" href="#book">Book a call</a>`;tr.append(y);
  glass(cv,{hue:()=>CORAL,rib:40,seed:13,speed:.7});
  const up=()=>{const r=sec.getBoundingClientRect(),p=cl(-r.top/Math.max(1,r.height-innerHeight)),max=Math.max(0,tr.scrollWidth-innerWidth);tr.style.transform=`translate3d(${-max*p}px,0,0)`};
  addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up()}
