@@ -3457,7 +3457,7 @@
 .tt-v2page .doubts {
   background: #fff;
   color: var(--tt-text-primary);
-  box-shadow: 0 0 0 1px #e8e5de;
+  box-shadow: none;
 }
 .tt-v2page .doubts-title {
   color: var(--tt-text-primary);
@@ -3485,7 +3485,6 @@
 }
 .tt-v2page .vision-float .doubts {
   box-shadow:
-    0 0 0 1px #e8e5de,
     0 4px 10px rgb(19 20 23 / 0.06),
     0 24px 56px -12px rgb(19 20 23 / 0.28);
 }
@@ -3546,5 +3545,17 @@
   .tt-v2page .hdr .hdr-in::before {
     inset: 6px 4px;
     border-radius: 22px;
+  }
+}
+
+
+/* On a phone the early-access form card runs nearly edge to edge: 12px of
+   page either side instead of 24px, and a little less padding inside. */
+@media (max-width: 640px) {
+  .tt-v2page .l-footer-v3-cta > .relative {
+    padding-inline: 12px;
+  }
+  .tt-v2page footer#early-access .ea {
+    padding: 24px 20px;
   }
 }
