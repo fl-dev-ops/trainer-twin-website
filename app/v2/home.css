@@ -1756,10 +1756,12 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(640px, calc(100% - 48px));
+  /* As wide as the early-access band above it (960px), so the edges line up. */
+  width: min(960px, calc(100% - 48px));
   transform: translate(-50%, -50%);
 }
 .tt-v2page .vision-float .doubts {
+  max-width: none;
   margin: 0;
   box-shadow:
     0 4px 10px rgb(19 20 23 / 0.12),
