@@ -3214,11 +3214,11 @@
 
 /* The early-access band used to be a full screen tall with its content centred,
    which left as much empty space under the form as above it (about 170px).
-   Now it is as tall as its content: the same space above, half of it below. */
+   Now it is as tall as its content: half the space above (88px) and 130px below. */
 .tt-v2page .l-footer-v3-cta {
   min-height: 0;
   align-items: flex-start;
-  padding-top: 176px;
+  padding-top: 88px;
   /* Room for the "still having doubts" card, which hangs half (about 80px) over
      the bottom of this band, plus some air above it. */
   padding-bottom: 130px;
