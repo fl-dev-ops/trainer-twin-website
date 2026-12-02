@@ -3747,16 +3747,16 @@
 }
 .tt-v2page .hdr.is-floating .hdr-in {
   max-width: 960px;
-  /* More room inside the rounded ends, so the logo and the button do not sit
-     against the curve. */
-  padding-inline: 40px;
+  /* More room on the left, inside the rounded end, so the logo does not sit
+     against the curve. The right side keeps its original spacing. */
+  padding-inline-start: 40px;
   transition:
     max-width 760ms cubic-bezier(0.34, 1.2, 0.5, 1),
     padding 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (max-width: 768px) {
   .tt-v2page .hdr.is-floating .hdr-in {
-    padding-inline: 28px;
+    padding-inline-start: 28px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
