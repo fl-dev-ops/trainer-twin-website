@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Aurora } from "@/components/Aurora";
 import { LogoSymbol } from "@/components/Logo";
+import { SpecularButton } from "./SpecularButton";
 
 /* ----------------------------------------------------------------- the five */
 
@@ -397,9 +398,24 @@ export function UseCases() {
             <b>Have a different idea for your twin?</b>
             <span>We’d be happy to explore it with you.</span>
           </div>
-          <a className="uc-idea-go" href="#early-access">
-            Tell us your idea
-          </a>
+          <SpecularButton
+            href="#early-access"
+            size="md"
+            className="uc-idea-go"
+            radius={999}
+            tint="#ffffff"
+            tintOpacity={0.06}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#6b6b6b"
+            idleIntensity={0.45}
+            shineSize={14}
+            shineFade={40}
+            thickness={1.4}
+            proximity={300}
+          >
+            Tell us your requirement
+          </SpecularButton>
         </div>
       </div>
     </section>

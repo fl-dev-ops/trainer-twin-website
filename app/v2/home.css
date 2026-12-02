@@ -1513,7 +1513,7 @@
   width: min(100%, 922px);
   margin: 28px auto 0;
   padding: 20px 24px;
-  border-radius: 28px;
+  border-radius: 20px;
   background: #131417;
   color: #fff;
 }
@@ -1530,25 +1530,17 @@
 .tt-v2page .uc-idea-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tt-v2page .uc-idea-tx b { font-size: 18px; line-height: 24px; font-weight: 600; }
 .tt-v2page .uc-idea-tx span { font-size: 15px; line-height: 22px; color: #a3a6af; }
-.tt-v2page .uc-idea-go {
-  display: inline-flex;
-  align-items: center;
-  margin-left: auto;
+/* The same glass button as the hero's, on the dark bar. */
+.tt-v2page a.uc-idea-go {
   flex: none;
-  height: 50px;
+  height: 46px;
+  margin: 0 0 0 auto;
   padding: 0 28px;
-  border-radius: 999px;
-  background: #f26a2e;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 120ms var(--ease-out, ease-out), filter 160ms ease-out;
+  font-family: var(--tt-font-ui);
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: var(--tt-weight-cta, 600);
 }
-.tt-v2page .uc-idea-go:active { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) {
-  .tt-v2page .uc-idea-go:hover { filter: brightness(1.06); }
-}
-.tt-v2page .uc-idea-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 900px) {
   .tt-v2page .uc {
@@ -2211,7 +2203,9 @@
 .tt-v2page .gt-tag {
   padding: 4px 12px;
   border-radius: 999px;
-  background: #f26a2e;
+  /* The page's two colours: the orange it opens on, easing into the blue the
+     glass turns to. */
+  background: linear-gradient(100deg, #f26a2e 0%, #e5648a 48%, #5a78e8 100%);
   color: #fff;
   font-size: 13px;
   line-height: 18px;
@@ -2710,4 +2704,155 @@
 }
 @media (max-width: 640px) {
   .tt-v2page .ts-notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============================================================ the team
+   A cover-flow row: the person in the middle is large and clear, neighbours
+   step back, shrink and go grey. Transform and opacity only. */
+.tt-v2page .tm {
+  position: relative;
+  padding: 72px 0 80px;
+  background: #fff;
+  overflow-x: clip;
+}
+.tt-v2page .tm .head {
+  max-width: 820px;
+}
+.tt-v2page .tm-flow {
+  position: relative;
+  margin-top: var(--tt-space-8, 32px);
+  padding-top: 20px;
+}
+.tt-v2page .tm-stage {
+  position: relative;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+.tt-v2page .tm-stage:active { cursor: grabbing; }
+.tt-v2page .tm-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #ecebe6;
+  box-shadow: 0 26px 50px -26px rgb(14 16 20 / 0.5);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  transition:
+    transform 560ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 400ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.tt-v2page .tm-card img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tt-v2page .tm-card:focus-visible {
+  outline: 3px solid #f26a2e;
+  outline-offset: 4px;
+}
+.tt-v2page .tm-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: rgb(10 102 194 / 0.8);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+.tt-v2page .tm-in span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #fff;
+  color: #0a66c2;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tt-v2page .tm-card.cur:hover .tm-in { opacity: 1; }
+}
+.tt-v2page .tm-arrow {
+  position: absolute;
+  z-index: 20;
+  top: calc(20px + var(--tm-mid, 188px));
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgb(14 16 20 / 0.12);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.94);
+  color: #0e1014;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgb(14 16 20 / 0.45);
+  transition: background-color 200ms ease-out, color 200ms ease-out, scale 120ms ease-out;
+}
+.tt-v2page .tm-arrow:active { scale: 0.94; }
+@media (hover: hover) and (pointer: fine) {
+  .tt-v2page .tm-arrow:hover { background: #0e1014; color: #fff; }
+}
+.tt-v2page .tm-prev { left: max(24px, calc(50% - 600px)); }
+.tt-v2page .tm-next { right: max(24px, calc(50% - 600px)); }
+.tt-v2page .tm-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 16px;
+  text-align: center;
+}
+.tt-v2page .tm-cap b {
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tt-text-primary);
+}
+.tt-v2page .tm-cap span {
+  font-size: 16px;
+  color: var(--tt-text-secondary);
+}
+.tt-v2page .tm-li {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: #f1efea;
+  color: var(--tt-text-primary);
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tt-v2page .tm-li:hover { background: #0a66c2; color: #fff; }
+}
+@media (max-width: 640px) {
+  .tt-v2page .tm { padding: 48px 0 56px; }
+  .tt-v2page .tm-card { border-radius: 18px; }
+  .tt-v2page .tm-arrow { --tm-mid: 110px; width: 38px; height: 38px; }
+  .tt-v2page .tm-prev { left: 8px; }
+  .tt-v2page .tm-next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .tm-card { transition: none; }
 }
