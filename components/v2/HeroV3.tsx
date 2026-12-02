@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Aurora } from "@/components/Aurora";
 import { CursorGrid } from "@/components/CursorGrid";
 import { CtaLink } from "./CtaLink";
 import { SpecularButton } from "./SpecularButton";
@@ -56,6 +57,18 @@ export function HeroV3({
           gridColor="#e7ebf1"
         />
       </div>
+      {centered ? (
+        /* The same blue-to-peach wash that opens "Use cases", rising from the
+           hero's lower edge as the dark ground gives way to the light band. */
+        <Aurora
+          className="hero-aurora"
+          colorStops={["--tt-blue-300", "--tt-primary-subtle", "--tt-primary"]}
+          blend={0.78}
+          amplitude={0.65}
+          speed={0.32}
+          lightMode
+        />
+      ) : null}
       <div className="hero-v3-inner">
         <div className="hero-v3-col hero-v3-col--copy">
           <div className="hero-v3-copy">

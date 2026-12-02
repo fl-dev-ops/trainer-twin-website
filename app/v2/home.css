@@ -1643,10 +1643,15 @@
 
 /* The dark hero melts into the light "What's a twin?" band instead of ending
    on a hard edge: over its last 240px the ground eases from night to the
-   band's own grey (#f7f7f7), and the lattice and cursor grid fade out with it.
-   The content sits above all of this, so the video stays crisp. */
+   band's own grey (#f7f7f7), and the cursor grid fades out with it. The ground
+   lives on the wash layer, which also runs up behind the header, so the header
+   stays dark. The lattice keeps its own corner masks. The content sits above
+   all of this, so the video stays crisp. */
 .tt-v2page .hero--centered {
   --hero-melt: 240px;
+  background: transparent;
+}
+.tt-v2page .hero--centered .hero-v3-wash {
   background: linear-gradient(
     to bottom,
     var(--tt-night) 0,
@@ -1657,10 +1662,6 @@
     #f7f7f7 100%
   );
 }
-.tt-v2page .hero--centered .hero-v3-wash {
-  background: transparent;
-}
-.tt-v2page .hero--centered .hero-v3-corners,
 .tt-v2page .hero--centered .hero-v3-cursor {
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -1678,4 +1679,48 @@
    straight into it. */
 .tt-v2page #twin {
   border-top: 0;
+}
+
+/* Hero: the "Use cases" aurora at the bottom edge. It lives in the same 260px
+   the ground melts over and shows only where the ground has gone light (on the
+   dark part it would just read as a muddy brown). It fades back out at the very
+   bottom so the hero ends on exactly the grey the next band starts with. */
+.tt-v2page .hero--centered .hero-aurora {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--hero-melt, 240px) + 40px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28%,
+    #000 62%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28%,
+    #000 62%,
+    transparent 100%
+  );
+}
+
+/* The lattice's bottom-right corner patch would end on a hard line at the
+   hero's edge, so it fades out with the rest of the ground. Its two corner
+   masks stay as they were; a third, vertical one is intersected with the
+   bottom-right one only. */
+.tt-v2page .hero--centered .hero-v3-corners {
+  -webkit-mask-image:
+    radial-gradient(ellipse 40% 44% at 0% 0%, #000 0%, #000 12%, transparent 72%),
+    radial-gradient(ellipse 40% 44% at 100% 100%, #000 0%, #000 12%, transparent 72%),
+    linear-gradient(to bottom, #000 calc(100% - var(--hero-melt)), transparent 100%);
+  -webkit-mask-composite: source-over, source-in, source-over;
+  mask-image:
+    radial-gradient(ellipse 40% 44% at 0% 0%, #000 0%, #000 12%, transparent 72%),
+    radial-gradient(ellipse 40% 44% at 100% 100%, #000 0%, #000 12%, transparent 72%),
+    linear-gradient(to bottom, #000 calc(100% - var(--hero-melt)), transparent 100%);
+  mask-composite: add, intersect, add;
 }
