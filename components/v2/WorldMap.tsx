@@ -183,9 +183,7 @@ export function WorldMap() {
       <div className="wrap">
         <div className="head" data-reveal>
           <span className="eyebrow">Who’s exploring</span>
-          <h2 id="countries-h">
-            <span className="wm-soft">Already building with coaches.</span> 20+ coaches in 50 days, across 11 countries.
-          </h2>
+          <h2 id="countries-h">Coaches around the world are exploring their twins.</h2>
           <p>Two are live with their clients. The rest have their demo twin built and are trying it now.</p>
         </div>
 

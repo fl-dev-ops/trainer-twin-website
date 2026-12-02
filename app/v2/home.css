@@ -2510,9 +2510,6 @@
 .tt-v2page .wm .head {
   max-width: 820px;
 }
-.tt-v2page .wm-soft {
-  color: var(--tt-text-muted);
-}
 .tt-v2page .wm-map {
   position: relative;
   width: min(100%, 1040px);
