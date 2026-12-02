@@ -1198,8 +1198,8 @@
 }
 .tt-v2page .uc-tx b {
   display: block;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 16px;
+  line-height: 22px;
   font-weight: 600;
   letter-spacing: -0.005em;
   transition: color 200ms var(--ease-out);
@@ -1217,8 +1217,8 @@
 }
 .tt-v2page .uc-more > span {
   overflow: hidden;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--tt-text-secondary);
 }
 .tt-v2page .uc-item[aria-selected="true"] .uc-more {
@@ -1229,13 +1229,24 @@
   padding-top: 4px;
 }
 
+/* The screen is drawn at 470px tall and shown at 70% of that, whole: window,
+   text and controls together. `scale` is separate from the swap animation's
+   transform, so the two never fight. */
 .tt-v2page .uc-stage {
+  --screen-scale: 0.7;
   position: relative;
-  min-height: 470px;
+  align-self: center;
+  width: 100%;
+  min-height: calc(470px * var(--screen-scale));
 }
 .tt-v2page .uc-swap {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 470px;
+  scale: var(--screen-scale);
+  transform-origin: 50% 0;
   animation: uc-swap 220ms var(--ease-out);
 }
 @keyframes uc-swap {
@@ -1243,17 +1254,20 @@
   to { opacity: 1; transform: none; }
 }
 
-/* The product screen. */
+/* The product screen, in light mode: a white window on the page's soft ground,
+   dark ink, grey chrome, and the brand orange only where it means something. */
 .tt-v2page .ucs {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   border-radius: 20px;
-  background: #131417;
-  color: #fff;
+  background: #fff;
+  color: #1c1b1b;
   overflow: hidden;
-  box-shadow: 0 30px 60px -24px rgb(23 24 28 / 0.45);
+  box-shadow:
+    0 0 0 1px #e9e6e0,
+    0 30px 60px -28px rgb(23 24 28 / 0.28);
 }
 .tt-v2page .ucs-bar {
   display: flex;
@@ -1261,9 +1275,10 @@
   gap: 7px;
   height: 38px;
   padding: 0 16px;
-  background: #1a1b1f;
+  background: #f4f2ee;
+  box-shadow: 0 1px 0 #e9e6e0;
   font-size: 12.5px;
-  color: #7c7f88;
+  color: #8a8782;
 }
 .tt-v2page .ucs-bar i {
   width: 10px;
@@ -1291,7 +1306,8 @@
 .tt-v2page .ucs-pill {
   padding: 5px 12px;
   border-radius: 999px;
-  background: #26272c;
+  background: #f1efea;
+  color: #55534d;
   font-size: 12.5px;
 }
 .tt-v2page .ucs-tile {
@@ -1302,8 +1318,6 @@
   width: 128px;
   height: 128px;
   margin-top: 4px;
-  border-radius: 22px;
-  background: #1f2025;
 }
 .tt-v2page .ucs-tile--sm {
   align-self: auto;
@@ -1314,24 +1328,31 @@
 .tt-v2page .ucs-orb {
   display: grid;
   place-items: center;
-  width: 78px;
-  height: 78px;
+  width: 64px;
+  height: 64px;
+  margin-top: -16px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 28%, #f7b1de 0%, #bd84f4 52%, #7d5cf0 100%);
-  box-shadow: 0 0 36px rgb(189 132 244 / 0.45);
+  box-shadow: 0 8px 24px rgb(125 92 240 / 0.28);
   color: #fff;
 }
-.tt-v2page .ucs-tile--sm .ucs-orb { width: 52px; height: 52px; margin-top: -12px; }
-.tt-v2page .ucs-tile--sm .ucs-tag { left: 50%; translate: -50% 0; bottom: 10px; font-size: 10.5px; white-space: nowrap; }
+.tt-v2page .ucs-tile--sm .ucs-orb { width: 50px; height: 50px; margin-top: -14px; }
+/* The label sits under the orb, centred and clear of it. */
 .tt-v2page .ucs-tag {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 3px 9px;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 0;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.12);
+  background: #fff;
+  box-shadow: 0 0 0 1px #e9e6e0;
+  color: #55534d;
   font-size: 11.5px;
+  line-height: 16px;
+  white-space: nowrap;
 }
+.tt-v2page .ucs-tile--sm .ucs-tag { bottom: 8px; font-size: 10.5px; line-height: 14px; padding: 2px 8px; }
 .tt-v2page .ucs-lines {
   display: flex;
   flex-direction: column;
@@ -1352,14 +1373,15 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
-.tt-v2page .ucs-ln--me { align-self: flex-end; background: #fff; color: #15161a; }
-.tt-v2page .ucs-ln--tw { align-self: flex-start; background: #26272c; color: #f2f2f4; }
-.tt-v2page .ucs-ln--sys { align-self: flex-start; padding: 2px 4px; color: #868992; }
+/* The learner's words are dark on the right, the twin's light on the left. */
+.tt-v2page .ucs-ln--me { align-self: flex-end; background: #1c1b1b; color: #fff; }
+.tt-v2page .ucs-ln--tw { align-self: flex-start; background: #f1efea; color: #1c1b1b; }
+.tt-v2page .ucs-ln--sys { align-self: flex-start; padding: 2px 4px; color: #8a8782; }
 .tt-v2page .ucs-ln--db {
   align-self: flex-start;
-  background: rgb(242 106 46 / 0.14);
-  box-shadow: inset 0 0 0 1px rgb(242 106 46 / 0.35);
-  color: #ffd9c6;
+  background: #fff3ec;
+  box-shadow: inset 0 0 0 1px #f6cdb6;
+  color: #7a3414;
 }
 .tt-v2page .ucs-ln--clip,
 .tt-v2page .ucs-ln--file {
@@ -1369,8 +1391,8 @@
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #26272c;
-  color: #c9cbd2;
+  background: #f1efea;
+  color: #55534d;
   font-size: 12.5px;
 }
 .tt-v2page .ucs-ln--clip svg { color: #f26a2e; }
@@ -1381,15 +1403,15 @@
   align-items: end;
   height: 14px;
 }
-.tt-v2page .ucs-thumb i { background: #868992; border-radius: 1px; height: 8px; }
+.tt-v2page .ucs-thumb i { background: #a9a69f; border-radius: 1px; height: 8px; }
 .tt-v2page .ucs-thumb i:nth-child(2) { height: 14px; }
 .tt-v2page .ucs-ln--pay {
   align-self: center;
   max-width: 100%;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgb(52 199 89 / 0.14);
-  color: #8fe0a8;
+  background: #e8f6ec;
+  color: #1f6b3a;
   font-size: 12.5px;
 }
 .tt-v2page .ucs-ctrl {
@@ -1406,10 +1428,11 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #2a2b30;
+  background: #f1efea;
+  color: #1c1b1b;
 }
-.tt-v2page .ucs-ctrl .on { background: #fff; color: #15161a; }
-.tt-v2page .ucs-ctrl .end { background: #e5484d; }
+.tt-v2page .ucs-ctrl .on { background: #1c1b1b; color: #fff; }
+.tt-v2page .ucs-ctrl .end { background: #e5484d; color: #fff; }
 
 /* Role-play */
 .tt-v2page .ucs-head {
@@ -1430,16 +1453,16 @@
   gap: 4px;
   padding: 12px;
   border-radius: 14px;
-  background: #1c1d21;
-  box-shadow: inset 0 0 0 1px #2c2d33;
+  background: #f7f5f2;
+  box-shadow: inset 0 0 0 1px #e9e6e0;
 }
 .tt-v2page .ucs-card.sel {
-  background: #241f1c;
+  background: #fff7f2;
   box-shadow: inset 0 0 0 1.5px #f26a2e;
 }
-.tt-v2page .ucs-card span { font-size: 11.5px; color: #868992; }
+.tt-v2page .ucs-card span { font-size: 11.5px; color: #8a8782; }
 .tt-v2page .ucs-card b { font-size: 13.5px; line-height: 1.25; }
-.tt-v2page .ucs-card small { font-size: 12px; line-height: 1.35; color: #9a9da6; }
+.tt-v2page .ucs-card small { font-size: 12px; line-height: 1.35; color: #6d6b66; }
 .tt-v2page .ucs--roleplay .ucs-lines { padding-bottom: 28px; }
 
 /* Embedded on a coach's own site */
@@ -1451,7 +1474,8 @@
   margin: 18px 20px 0;
   padding: 22px;
   border-radius: 14px;
-  background: #f4f2ee;
+  background: #f7f5f2;
+  box-shadow: inset 0 0 0 1px #e9e6e0;
   color: #1c1b1b;
 }
 .tt-v2page .ucs-embed-copy { display: flex; flex-direction: column; gap: 6px; }
@@ -1470,17 +1494,6 @@
   font-weight: 600;
 }
 .tt-v2page .ucs--embed .ucs-lines { padding-bottom: 28px; }
-
-.tt-v2page .ucs-note {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.08);
-  font-size: 11.5px;
-  color: #9a9da6;
-}
 
 /* The invitation at the foot of the section. */
 .tt-v2page .uc-idea {
@@ -1528,7 +1541,7 @@
 
 @media (max-width: 900px) {
   .tt-v2page .uc { grid-template-columns: minmax(0, 1fr); }
-  .tt-v2page .uc-stage { min-height: 500px; }
+  .tt-v2page .uc-stage { min-height: calc(470px * var(--screen-scale)); }
 }
 @media (max-width: 640px) {
   .tt-v2page .uc-item { padding: 14px 16px; }

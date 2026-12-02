@@ -269,7 +269,6 @@ function Screen({ item, shown }: { item: Case; shown: number }) {
         </>
       ) : null}
 
-      <span className="ucs-note">Example</span>
     </div>
   );
 }
