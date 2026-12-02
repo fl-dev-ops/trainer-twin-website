@@ -1955,6 +1955,12 @@
   background: transparent;
   cursor: pointer;
 }
+.tt-v2page .hero-lens {
+  position: absolute;
+  pointer-events: none;
+}
+/* Liquid glass: frosted and clear, with the video bending at its rim, a bright
+   edge on the light side, and a slow, soft wobble to its outline. */
 .tt-v2page .hero-play-icon {
   display: grid;
   place-items: center;
@@ -1962,24 +1968,45 @@
   height: 84px;
   padding-left: 5px;
   border-radius: 50%;
-  background: #fff;
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.7);
+  backdrop-filter: blur(10px) saturate(1.7);
+  backdrop-filter: blur(6px) saturate(1.7) url(#tt-liquid);
   color: var(--tt-primary);
   box-shadow:
-    0 4px 12px rgb(0 0 0 / 0.18),
-    0 18px 44px rgb(0 0 0 / 0.32);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    inset 0 1.5px 1px rgb(255 255 255 / 0.95),
+    inset 0 -1.5px 1px rgb(255 255 255 / 0.45),
+    inset 0 0 18px rgb(255 255 255 / 0.4),
+    0 0 0 1px rgb(255 255 255 / 0.55),
+    0 4px 12px rgb(0 0 0 / 0.14),
+    0 18px 44px rgb(0 0 0 / 0.24);
+  animation: hero-liquid 7s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.tt-v2page .hero-play-icon svg {
+  filter: drop-shadow(0 1px 1px rgb(255 255 255 / 0.6));
+}
+@keyframes hero-liquid {
+  0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+  25% { border-radius: 53% 47% 51% 49% / 48% 52% 48% 52%; }
+  50% { border-radius: 48% 52% 47% 53% / 52% 48% 53% 47%; }
+  75% { border-radius: 51% 49% 53% 47% / 49% 51% 49% 51%; }
 }
 @media (hover: hover) {
   .tt-v2page .hero-play:hover .hero-play-icon {
-    transform: scale(1.06);
-    box-shadow:
-      0 6px 16px rgb(0 0 0 / 0.2),
-      0 24px 56px rgb(0 0 0 / 0.38);
+    transform: scale(1.1);
   }
+}
+.tt-v2page .hero-play:active .hero-play-icon {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
 }
 .tt-v2page .hero-play:focus-visible .hero-play-icon {
   outline: 3px solid var(--tt-primary);
   outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .hero-play-icon { animation: none; transition: none; }
 }
 @media (max-width: 640px) {
   .tt-v2page .hero-play-icon {

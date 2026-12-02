@@ -19,8 +19,8 @@ const ease = (x: number) => {
  * The hero's video. A silent 20-second loop plays on its own with a play button
  * in the middle. As the page scrolls past the hero the card shrinks and glides
  * to the bottom-right corner, where it stays as a small widget for the rest of
- * the page. Pressing play up in the hero plays the video in place, with sound;
- * pressing play on the small widget opens the full video in a popup.
+ * the page. Pressing play, up in the hero or on the small widget, opens the
+ * full video in a popup, with sound.
  *
  * The card is drawn once, fixed to the screen. Where it sits and how big it is
  * come from where its slot in the hero is, and how far that slot has scrolled
@@ -120,6 +120,37 @@ export function HeroVideo() {
     return () => document.removeEventListener("visibilitychange", sync);
   }, [root, open]);
 
+  /* The play button is liquid glass: its backdrop bends at the rim like a lens.
+     The bend is a displacement map drawn once here: neutral grey in the middle,
+     pushing inward more and more towards the edge. */
+  const lens = useRef<SVGFEImageElement>(null);
+  useEffect(() => {
+    const el = lens.current;
+    if (!root || !el) return;
+    const n = 128;
+    const c = document.createElement("canvas");
+    c.width = c.height = n;
+    const g = c.getContext("2d");
+    if (!g) return;
+    const img = g.createImageData(n, n);
+    const r0 = n / 2;
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const dx = (x + 0.5 - r0) / r0;
+        const dy = (y + 0.5 - r0) / r0;
+        const d = Math.hypot(dx, dy);
+        const k = d >= 1 ? 0 : Math.pow(d, 5); // nothing in the middle, most at the rim
+        const i = (y * n + x) * 4;
+        img.data[i] = 128 - 127 * (d ? dx / d : 0) * k;
+        img.data[i + 1] = 128 - 127 * (d ? dy / d : 0) * k;
+        img.data[i + 2] = 128;
+        img.data[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    el.setAttribute("href", c.toDataURL());
+  }, [root]);
+
   const close = useCallback(() => {
     setOpen(false);
     trigger.current?.focus();
@@ -139,6 +170,21 @@ export function HeroVideo() {
                 data-docked="false"
                 style={{ opacity: 0 }}
               >
+                <svg className="hero-lens" width="0" height="0" aria-hidden="true" focusable="false">
+                  <filter
+                    id="tt-liquid"
+                    x="0"
+                    y="0"
+                    width="1"
+                    height="1"
+                    filterUnits="objectBoundingBox"
+                    primitiveUnits="objectBoundingBox"
+                    colorInterpolationFilters="sRGB"
+                  >
+                    <feImage ref={lens} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+                    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.3" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                </svg>
                 <>
                   <video
                     ref={clip}
