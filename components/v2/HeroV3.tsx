@@ -31,7 +31,7 @@ export function HeroV3({
   /** Replaces the Microsoft / AWS trust line: a label and the names after it. */
   partnersLabel?: string;
   partners?: Array<{ name: string; src?: string; width?: number; height?: number }>;
-  /** Sits under the button and ticks, above the partners: the hero video. */
+  /** Sits last in the hero copy, under the partners: the hero video. */
   media?: ReactNode;
 } = {}) {
   return (
@@ -89,8 +89,6 @@ export function HeroV3({
             </ul>
           ) : null}
 
-          {media ? <div className="hero-v3-media">{media}</div> : null}
-
           {partners ? (
             <div className="hero-v3-trust">
               <p>{partnersLabel ?? "Part of"}</p>
@@ -135,6 +133,8 @@ export function HeroV3({
             </div>
           </div>
           )}
+
+          {media ? <div className="hero-v3-media">{media}</div> : null}
         </div>
 
         {centered ? null : (
