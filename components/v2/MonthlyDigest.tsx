@@ -367,8 +367,8 @@ export function MonthlyDigestStories({
             <div className="headrow">
               <div className="big">20+</div>
               <p>
-                coaches in our first 50 days, each with an AI twin trained on
-                their methods, voice and style.
+                coaches in 50 days, each with an AI twin of their methods, voice
+                and style.
               </p>
             </div>
             <div
