@@ -3,6 +3,7 @@
 import { Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Logo } from "@/components/Logo";
 
 /** The TrainerTwin video on YouTube. Change this one line to swap it. */
 const VIDEO_ID = "QMwjNj_gf3M";
@@ -29,6 +30,8 @@ const ease = (x: number) => {
 export function HeroVideo() {
   const slot = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const widget = useRef<HTMLDivElement>(null);
+  const widgetClip = useRef<HTMLVideoElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [root, setRoot] = useState<Element | null>(null);
@@ -87,7 +90,19 @@ export function HeroVideo() {
       el.style.borderRadius = `${16 * (1 + e)}px`;
       el.dataset.docked = e > 0.98 ? "true" : "false";
       docked.current = e > 0.6;
-      el.style.opacity = "1";
+      /* On the way to the corner the wide card gives way to the portrait
+         widget: the card fades out as it lands, the widget fades in and settles. */
+      const gone = ease((e - 0.6) / 0.38);
+      const wd = widget.current;
+      el.style.opacity = String(1 - gone);
+      el.style.pointerEvents = gone > 0.5 ? "none" : "";
+      if (wd) {
+        const into = ease((e - 0.72) / 0.28);
+        wd.style.opacity = String(into);
+        wd.style.translate = `0 ${(1 - into) * 14}px`;
+        wd.style.pointerEvents = into > 0.6 ? "auto" : "none";
+        wd.dataset.on = into > 0.6 ? "true" : "false";
+      }
     };
     const kick = () => {
       if (!frame) frame = requestAnimationFrame(place);
@@ -114,9 +129,16 @@ export function HeroVideo() {
     if (!root || !video) return;
     video.muted = true; // React does not always write the attribute, and autoplay needs it
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wv = widgetClip.current;
+    wv && (wv.muted = true);
     const sync = () => {
-      if (!document.hidden && !open) void video.play().catch(() => {});
-      else video.pause();
+      if (!document.hidden && !open) {
+        void video.play().catch(() => {});
+        void wv?.play().catch(() => {});
+      } else {
+        video.pause();
+        wv?.pause();
+      }
     };
     sync();
     document.addEventListener("visibilitychange", sync);
@@ -173,7 +195,13 @@ export function HeroVideo() {
                 data-docked="false"
                 style={{ opacity: 0 }}
               >
-                <svg className="hero-lens" width="0" height="0" aria-hidden="true" focusable="false">
+                <svg
+                  className="hero-lens"
+                  width="0"
+                  height="0"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <filter
                     id="tt-liquid"
                     x="0"
@@ -184,8 +212,22 @@ export function HeroVideo() {
                     primitiveUnits="objectBoundingBox"
                     colorInterpolationFilters="sRGB"
                   >
-                    <feImage ref={lens} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
-                    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.3" xChannelSelector="R" yChannelSelector="G" />
+                    <feImage
+                      ref={lens}
+                      x="0"
+                      y="0"
+                      width="1"
+                      height="1"
+                      preserveAspectRatio="none"
+                      result="map"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="map"
+                      scale="0.3"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
                   </filter>
                 </svg>
                 <>
@@ -213,6 +255,44 @@ export function HeroVideo() {
                     </span>
                   </button>
                 </>
+              </div>
+              {/* The small widget the video becomes: a portrait loop with a play
+                  pill in the middle and the logo under a shade at the bottom. */}
+              <div
+                ref={widget}
+                className="hero-widget"
+                data-on="false"
+                style={{ opacity: 0 }}
+              >
+                <video
+                  ref={widgetClip}
+                  className="hero-widget-clip"
+                  src="/v2/widget-demo.mp4"
+                  poster="/v2/widget-demo-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                />
+                <span className="hero-widget-shade" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="hero-widget-play"
+                  aria-haspopup="dialog"
+                  onClick={() => setOpen(true)}
+                >
+                  <Play
+                    size={14}
+                    strokeWidth={0}
+                    fill="currentColor"
+                    aria-hidden="true"
+                  />
+                  Watch 2min demo
+                </button>
+                <span className="hero-widget-logo" aria-hidden="true">
+                  <Logo size={22} color="#fff" />
+                </span>
               </div>
               {open ? <VideoPopup onClose={close} /> : null}
             </>,

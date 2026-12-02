@@ -36,9 +36,7 @@ export const DEFAULT_COLUMNS: FooterColumn[] = [
          { label: "Updates", href: "#top" },
          { label: "Build in public", href: "#top" },
     */
-    links: [
-      { label: "Equity program", href: "/invite" },
-    ],
+    links: [{ label: "Equity program", href: "/invite" }],
   },
   {
     heading: "Legals",
@@ -91,8 +89,12 @@ export function SiteFooter({
   pointsNote,
   layout = "default",
   logoSize,
+  inlineMenu = false,
 }: {
   columns?: FooterColumn[];
+  /** Shows every link as one row of menu items, like the header's nav, with
+      no column headings and no lists. */
+  inlineMenu?: boolean;
   /**
    * Replaces the stacked invite form. Copy stays on the left; `cta` sits on
    * the right, stacking under the copy below `md`.
@@ -218,33 +220,49 @@ export function SiteFooter({
 
   const chrome = (
     <>
-        {/* ----------------------------------------------------- link grid */}
-        <div className="grid gap-12 py-12 md:grid-cols-12 md:gap-8">
-          <div className="flex flex-col items-start gap-6 md:col-span-4">
-            {/* 28, down from 40 — the lockup was reading as a second
+      {/* ----------------------------------------------------- link grid */}
+      <div className="grid gap-12 py-12 md:grid-cols-12 md:gap-8">
+        <div className="flex flex-col items-start gap-6 md:col-span-4">
+          {/* 28, down from 40 — the lockup was reading as a second
                 headline above the strapline rather than as a mark. v3 goes
                 further, to 22, matching its own header's `<Logo size={22} />`
                 — the other two pages' headers draw their own bespoke lockup,
                 so 28 stays their footer's own size rather than a mismatch. */}
-            <Logo
-              size={logoSize ?? (layout === "v3" ? 22 : 28)}
-              className={
-                layout === "v3"
-                  ? "l-footer-logo"
-                  : "l-footer-logo text-white!"
-              }
-            />
-            <p className="l-footer-type text-[14px] leading-[20px] text-[var(--tt-neutral-500)]">
-              Trainer&rsquo;s AI twin that scales their reach and 1:1 impact.
-            </p>
-          </div>
+          <Logo
+            size={logoSize ?? (layout === "v3" ? 22 : 28)}
+            className={
+              layout === "v3" ? "l-footer-logo" : "l-footer-logo text-white!"
+            }
+          />
+          <p className="l-footer-type text-[14px] leading-[20px] text-[var(--tt-neutral-500)]">
+            Trainer&rsquo;s AI twin that scales their reach and 1:1 impact.
+          </p>
+        </div>
 
-          {/* The columns share what is left of the grid evenly rather than
+        {/* The columns share what is left of the grid evenly rather than
               being placed one by one, so a page can pass three or five without
               the layout having to be told about it. v3 is the exception:
               dropping Legals left three columns spread thin across the same
               8-span width, so v3 clusters them tighter and to the right
               instead of stretching each to fill the leftover space. */}
+        {inlineMenu ? (
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-start gap-x-8 gap-y-3 md:col-span-8 md:justify-end"
+          >
+            {columns
+              .flatMap((column) => column.links)
+              .map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="font-ui text-[15px] leading-[22px] text-[var(--tt-neutral-400)] transition-colors duration-150 ease-standard hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+          </nav>
+        ) : (
           <div
             className={
               layout === "v3"
@@ -287,9 +305,10 @@ export function SiteFooter({
               </nav>
             ))}
           </div>
-        </div>
+        )}
+      </div>
 
-        <div className="l-footer-end">
+      <div className="l-footer-end">
         {/* ------------------------------------------------- watermark
             The wordmark alone now. The design stacked two full-bleed ridges
             around it — one behind, one crossing its lower half — and both are
@@ -313,8 +332,20 @@ export function SiteFooter({
         <div className="l-footer-bar relative flex flex-col items-start justify-between gap-6 border-t border-[var(--l-line-footer)] pt-[32px] sm:flex-row sm:items-center">
           <div className="l-footer-type flex flex-wrap items-center gap-4 text-[14px] leading-[20px] text-[var(--tt-neutral-600)]">
             <span>© 2026 TrainerTwin.com</span>
-            <a href="https://wa.me/919840717917" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[var(--tt-neutral-400)]">WhatsApp us</a>
-            <a href="/privacy" className="transition-colors hover:text-[var(--tt-neutral-400)]">Privacy policy</a>
+            <a
+              href="https://wa.me/919840717917"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[var(--tt-neutral-400)]"
+            >
+              WhatsApp us
+            </a>
+            <a
+              href="/privacy"
+              className="transition-colors hover:text-[var(--tt-neutral-400)]"
+            >
+              Privacy policy
+            </a>
           </div>
 
           <div className="flex items-center gap-6">
@@ -339,7 +370,7 @@ export function SiteFooter({
             ))}
           </div>
         </div>
-        </div>
+      </div>
     </>
   );
 
@@ -347,13 +378,13 @@ export function SiteFooter({
     return (
       <footer id="early-access" className="l-footer-v3 relative">
         {ctaRow ? (
-          <section
-            id="build"
-            className="l-footer-v3-cta relative"
-          >
+          <section id="build" className="l-footer-v3-cta relative">
             {/* Only the glows are clipped, not the band: the form's open
                 dropdowns have to be able to hang past its bottom edge. */}
-            <div className="pointer-events-none absolute inset-0 overflow-clip" aria-hidden="true">
+            <div
+              className="pointer-events-none absolute inset-0 overflow-clip"
+              aria-hidden="true"
+            >
               <div className="absolute -top-[280px] -left-[280px] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(255,102,0,0.22)_0%,rgba(255,150,80,0.08)_35%,rgba(255,197,178,0)_70%)] blur-[120px]" />
               <div className="absolute -right-[280px] -bottom-[200px] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(255,102,0,0.22)_0%,rgba(255,150,80,0.08)_35%,rgba(255,197,178,0)_70%)] blur-[120px]" />
             </div>

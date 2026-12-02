@@ -66,7 +66,10 @@ export function PageFooter({
   layout = "default",
   columns: columnsOverride,
   logoSize,
+  inlineMenu,
 }: {
+  /** Shows the links as one row of menu items. See `SiteFooter`. */
+  inlineMenu?: boolean;
   cta?: ReactNode;
   /** See `SiteFooter` — drops the intro-copy-plus-form row entirely. */
   hideCta?: boolean;
@@ -109,6 +112,7 @@ export function PageFooter({
         pointsNote={pointsNote}
         layout={layout}
         logoSize={logoSize}
+        inlineMenu={inlineMenu}
       />
     </div>
   );

@@ -30,27 +30,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: "Product",
     links: NAV_HOME.map((item) => ({ label: item.label, href: item.href })),
   },
-  {
-    heading: "Domains",
-    links: [
-      { label: "Sales", href: "#modes" },
-      { label: "Communication", href: "#modes" },
-      { label: "Career & leadership", href: "#modes" },
-      { label: "Technical education", href: "#modes" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "Careers", href: "/careers" },
-      { label: "Equity program", href: "/invite" },
-      { label: "Privacy policy", href: "/privacy" },
-      {
-        label: "LinkedIn",
-        href: "https://linkedin.com/company/trainertwin",
-      },
-    ],
-  },
 ];
 
 export default function Home() {
@@ -89,6 +68,7 @@ export default function Home() {
         <Vision />
       </main>
       <PageFooter
+        inlineMenu
         cta={<EarlyAccessSteps />}
         nav={NAV_HOME}
         columns={FOOTER_COLUMNS}
