@@ -3790,3 +3790,33 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.2 6.2 11.4 6.9 12.1a.9.9 0 0 0 1.2 0c.7-.7 6.9-6.9 6.9-12.1A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.2 6.2 11.4 6.9 12.1a.9.9 0 0 0 1.2 0c.7-.7 6.9-6.9 6.9-12.1A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* ===================================================== steadier on iPhone
+   Safari can flicker when big blurred layers sit under a frosted bar while the
+   page scrolls. The two soft orange glows behind the early-access band are
+   already radial fades, so the extra 120px blur on top of them is dropped (they
+   look the same, and cost far less to draw). While the frosted bar is showing,
+   the older blur strip under it is switched off completely, so only one
+   backdrop blur is at work. */
+.tt-v2page .l-footer-v3-cta > div[aria-hidden="true"] > div {
+  filter: none !important;
+}
+.tt-v2page .hdr.is-floating::before {
+  display: none;
+}
+/* iPhone and iPad only: the badge's own soft glow and shadow are drawn as flat
+   shapes instead of filters, and the bar's glass is a little more solid. */
+@supports (-webkit-touch-callout: none) {
+  .tt-v2page .ea-badge-glow {
+    display: none;
+  }
+  .tt-v2page .ea-badge-mark {
+    filter: none;
+  }
+  .tt-v2page .hdr .hdr-in::before {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.94) 0%, rgb(255 255 255 / 0.86) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-transform: translateZ(0);
+  }
+}
