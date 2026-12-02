@@ -1870,6 +1870,7 @@
   margin-top: 2px;
   font-size: 14px;
   line-height: 20px;
+  font-weight: 400;
   color: var(--tt-text-secondary);
 }
 
