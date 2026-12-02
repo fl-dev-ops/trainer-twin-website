@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CursorGrid } from "@/components/CursorGrid";
 import { CtaLink } from "./CtaLink";
+import { SpecularButton } from "./SpecularButton";
 import { HeroV3Pills } from "./HeroV3Pills";
 import { ShinyText } from "./ShinyText";
 import { WantToTwin } from "./WantToTwin";
@@ -72,9 +73,24 @@ export function HeroV3({
             </div>
           </div>
 
-          <CtaLink href="#early-access" className="hero-v3-cta">
+          <SpecularButton
+            href="#early-access"
+            size="md"
+            className="hero-v3-specular"
+            radius={999}
+            tint="#ffffff"
+            tintOpacity={0.06}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#6b6b6b"
+            idleIntensity={0.45}
+            shineSize={14}
+            shineFade={40}
+            thickness={1.4}
+            proximity={300}
+          >
             {ctaLabel}
-          </CtaLink>
+          </SpecularButton>
 
           {assurances?.length ? (
             <ul className="hero-assure">

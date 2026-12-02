@@ -1615,3 +1615,15 @@
   min-height: 0;
   white-space: nowrap;
 }
+
+/* The hero button: the glass "specular" button, same 46px pill and 16px label
+   as the white one it replaces, with the same 38px of air above it. */
+.tt-v2page a.hero-v3-specular {
+  height: 46px;
+  margin-top: 38px;
+  padding: 0 28px;
+  font-family: var(--tt-font-ui);
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: var(--tt-weight-cta, 600);
+}
