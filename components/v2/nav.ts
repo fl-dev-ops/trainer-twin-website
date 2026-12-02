@@ -45,7 +45,7 @@ export const NAV_V3 = [
  */
 export const NAV_HOME = [
   { href: "#twin", label: "What’s a twin?" },
-  { href: "#modes", label: "Use cases" },
   { href: "#countries", label: "Who’s exploring" },
+  { href: "#modes", label: "Use cases" },
   { href: "#team", label: "Team" },
 ];
