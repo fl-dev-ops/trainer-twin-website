@@ -484,7 +484,7 @@ export function MonthlyDigestStories({
               <div className="tstat2">
                 <span className="tn">30+</span>
                 <span>
-                  screenshots uploaded in under 48 hours, asking her twin how to{" "}
+                  screenshots in 48 hours, asking how to{" "}
                   <b>handle objections</b>
                 </span>
               </div>
@@ -493,8 +493,7 @@ export function MonthlyDigestStories({
                   +60<small>min</small>
                 </span>
                 <span>
-                  One learner <b>used up all her minutes</b> and wanted more, so
-                  Olga topped her up
+                  One learner <b>used all her minutes</b>, so Olga topped her up
                 </span>
               </div>
             </div>
