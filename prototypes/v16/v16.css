@@ -162,3 +162,7 @@ h2{font:500 clamp(2.1rem,4.4vw,3.7rem)/1.04 var(--f);letter-spacing:-.045em;colo
 .mq .fcd.you{width:236px;margin-right:var(--px)}
 @media(prefers-reduced-motion:reduce){.mqt{animation:none}.mqv{overflow-x:auto}}
 @media(max-width:700px){.mq{flex-direction:column;margin-inline:0}.mq .fcd.you{width:auto;margin:0}.mqv{margin-inline:calc(-1*var(--px))}}
+/* v16.5: map animation as in v15 — land ripples out from India, then pins pop in one by one */
+.proof{--dot:#d6cabf}.map{width:100%}.map span{background:var(--tw)}
+.wd.anim .map span{transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform .5s var(--eo),opacity .25s}
+.wd.anim .map .on{transform:translate(-50%,-50%);opacity:1}
