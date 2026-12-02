@@ -184,7 +184,6 @@ export function WorldMap() {
         <div className="head" data-reveal>
           <span className="eyebrow">Who’s exploring</span>
           <h2 id="countries-h">Coaches around the world are exploring their twins.</h2>
-          <p>Two are live with their clients. The rest have their demo twin built and are trying it now.</p>
         </div>
 
         <div
