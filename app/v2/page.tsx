@@ -66,10 +66,10 @@ export default function Home() {
         <UseCases />
         <Team />
         <Faq />
-        <Vision />
       </main>
       <PageFooter
         inlineMenu
+        afterCta={<Vision />}
         cta={<EarlyAccessSteps />}
         nav={NAV_HOME}
         columns={FOOTER_COLUMNS}

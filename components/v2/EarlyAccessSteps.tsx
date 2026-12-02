@@ -92,7 +92,6 @@ export function EarlyAccessSteps() {
               </button>
             ))}
           </div>
-          <p className="ea-hint">Pick all that apply.</p>
         </fieldset>
 
         <fieldset className="ea-q">

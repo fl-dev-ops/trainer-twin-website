@@ -90,11 +90,14 @@ export function SiteFooter({
   layout = "default",
   logoSize,
   inlineMenu = false,
+  afterCta,
 }: {
   columns?: FooterColumn[];
   /** Shows every link as one row of menu items, like the header's nav, with
       no column headings and no lists. */
   inlineMenu?: boolean;
+  /** A band that sits between the form and the dark link area (v3 layout). */
+  afterCta?: ReactNode;
   /**
    * Replaces the stacked invite form. Copy stays on the left; `cta` sits on
    * the right, stacking under the copy below `md`.
@@ -393,6 +396,7 @@ export function SiteFooter({
             </div>
           </section>
         ) : null}
+        {afterCta}
         {/* The dark end of the page. `tt-night` sits on a full-bleed wrapper
             rather than on the measure itself, so the ground and the lit seam
             across its top run the whole width. */}

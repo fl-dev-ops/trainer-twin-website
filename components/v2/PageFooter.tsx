@@ -46,10 +46,7 @@ const COLUMNS = [
   },
   {
     heading: "Resources",
-    links: [
-      ...shared("Resources"),
-      { label: "Careers", href: "/careers" },
-    ],
+    links: [...shared("Resources"), { label: "Careers", href: "/careers" }],
   },
   { heading: "Legals", links: shared("Legals") },
 ];
@@ -67,9 +64,12 @@ export function PageFooter({
   columns: columnsOverride,
   logoSize,
   inlineMenu,
+  afterCta,
 }: {
   /** Shows the links as one row of menu items. See `SiteFooter`. */
   inlineMenu?: boolean;
+  /** A band between the form and the dark link area. See `SiteFooter`. */
+  afterCta?: ReactNode;
   cta?: ReactNode;
   /** See `SiteFooter` — drops the intro-copy-plus-form row entirely. */
   hideCta?: boolean;
@@ -113,6 +113,7 @@ export function PageFooter({
         layout={layout}
         logoSize={logoSize}
         inlineMenu={inlineMenu}
+        afterCta={afterCta}
       />
     </div>
   );
