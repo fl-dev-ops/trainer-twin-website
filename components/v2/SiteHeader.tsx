@@ -30,7 +30,7 @@ const WATCHED = [
   "#who",
   "#build",
   "#training-dna",
-  "#founders",
+  "#countries",
   "#team",
   "#how-it-differs",
   "#early-access",

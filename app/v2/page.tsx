@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { EarlyAccessSteps } from "@/components/v2/EarlyAccessSteps";
-import { FoundingTrainers } from "@/components/v2/FoundingTrainers";
 import { HeroV3 } from "@/components/v2/HeroV3";
 import { HeroVideo } from "@/components/v2/HeroVideo";
 import { PageFooter } from "@/components/v2/PageFooter";
@@ -89,7 +88,6 @@ export default function Home() {
         <Testimonials />
         <UseCases />
         <SetupSteps />
-        <FoundingTrainers eyebrow="Who’s exploring" headClassName="home-how-head" />
         <Team />
         <Faq />
         <Vision />

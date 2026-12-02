@@ -34,7 +34,7 @@ export const NAV_V3 = [
   { href: "#can-do", label: "Twin capabilities" },
   { href: "#who", label: "Who it’s for" },
   { href: "#training-dna", label: "Why TrainerTwin" },
-  { href: "#founders", label: "Early Interest" },
+  { href: "#countries", label: "Early Interest" },
 ];
 
 /**
@@ -47,7 +47,7 @@ export const NAV_HOME = [
   { href: "#twin", label: "What’s a twin?" },
   { href: "#modes", label: "Use cases" },
   { href: "#how", label: "How it works" },
-  { href: "#founders", label: "Who’s exploring" },
+  { href: "#countries", label: "Who’s exploring" },
   { href: "#team", label: "Team" },
   { href: "#faq", label: "FAQ" },
 ];
