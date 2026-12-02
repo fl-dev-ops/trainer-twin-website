@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v18</title>
+<link rel="icon" href="img/tt-mark.png">
+<link rel="preload" href="schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v18.css?v=2">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tw" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-rp" viewBox="0 0 24 24"><path d="M10.5 5.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/><path d="M13.5 5.5a6.5 6.5 0 0 1 0 13z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="mk" href="#top"><img src="img/tt-mark.png" alt="" width="20" height="20"><span>TrainerTwin</span></a>
+  <div class="mode" role="tablist" aria-label="Product">
+    <button type="button" role="tab" data-m="tw" aria-selected="true"><svg class="ico"><use href="#i-tw"/></svg>AI twin</button>
+    <button type="button" role="tab" data-m="rp" aria-selected="false"><svg class="ico"><use href="#i-rp"/></svg>Role-play</button>
+  </div>
+  <button type="button" class="b sm" data-go="book">Book a call</button>
+</header>
+
+<main id="top">
+
+<section class="stage">
+  <div class="intro">
+    <h1>Your AI twin and role&#8209;plays, ready in 7&nbsp;days.</h1>
+    <p>This is TrainerTwin, with an example coach’s work. Watch it build a twin, or click to try it yourself.</p>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="side" aria-label="Steps">
+      <div class="ws"><span class="ws-i">S</span><span><b>Sales coaching</b><small>Example workspace</small></span></div>
+      <nav id="steps"></nav>
+      <div class="side-f"><span class="dot"></span>Prototype</div>
+    </aside>
+    <div class="main">
+      <div class="mh"><span class="crumb" id="crumb"></span><span class="cnt" id="cnt"></span></div>
+      <div class="screen" id="screen" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="guide" id="guide" aria-live="polite">
+    <span class="g-k" id="gK"></span>
+    <h2 id="gH"></h2>
+    <p id="gP"></p>
+    <div class="g-n" id="gN"></div>
+    <div class="g-auto"><button type="button" id="auto"><span class="pl"></span><span class="tx">Playing by itself</span></button></div>
+  </aside>
+</section>
+
+<section class="dock" id="dock">
+  <div class="dock-h">
+    <h2>Everything else you’d want to know</h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" data-t="week" aria-selected="true">Ready in 7 days</button>
+      <button type="button" role="tab" data-t="olga" aria-selected="false">Olga’s first week</button>
+      <button type="button" role="tab" data-t="fields" aria-selected="false">Fields</button>
+      <button type="button" role="tab" data-t="coaches" aria-selected="false">Coaches</button>
+      <button type="button" role="tab" data-t="faq" aria-selected="false">Questions</button>
+      <button type="button" role="tab" data-t="team" aria-selected="false">The team</button>
+      <button type="button" role="tab" data-t="book" aria-selected="false" class="bk">Book a call</button>
+    </div>
+  </div>
+
+  <div class="panel" data-p="week">
+    <div class="wk">
+      <div><span class="dayl">Days 1–3</span><b>We learn how you coach</b><p>Your beliefs, the topics you teach, the situations your clients face, and what you tell them to do.</p></div>
+      <div><span class="dayl">Days 4–6</span><b>You check it sounds like you</b><p>You talk to it and mark each answer. We fix anything that feels off.</p></div>
+      <div><span class="dayl">Day 7</span><b>You share it</b><p>One link, or on your own website. You see every conversation, and what they ask most.</p></div>
+    </div>
+    <ul class="vows">
+      <li><b>Nothing goes live until you approve it.</b>Three independent AI judges score sample conversations first.</li>
+      <li><b>Answers only from your material.</b>Anything outside it is sent back to you.</li>
+      <li><b>Your own voice.</b>20–30 seconds of your recording is enough.</li>
+      <li><b>It stays yours.</b>Your ideas and material belong to you.</li>
+    </ul>
+  </div>
+
+  <div class="panel" data-p="olga" hidden>
+    <div class="og">
+      <div class="og-l">
+        <p class="og-who">Olga Sinenko coaches real-estate salespeople in Dubai. In her own messages:</p>
+        <blockquote>“I finished 2 sessions. Feels good enough to be honest.”</blockquote>
+        <dl class="og-s"><div><dt>1 hour</dt><dd>of checking her twin before she said that</dd></div><div><dt>30+</dt><dd>buyer-chat screenshots sent to the twin by her learners in 48 hours</dd></div><div><dt>+60 min</dt><dd>one learner used up her minutes and kept going</dd></div></dl>
+      </div>
+      <div class="og-r">
+        <figure class="wa"><figcaption>Olga and our team, on WhatsApp</figcaption><p class="i">A learner has used all her minutes but is still using the twin. Add more?</p><p class="o">Let’s give her more</p><p class="i">Added 60 more mins ✅</p><p class="o">I’ll even ask her to record a voice note</p></figure>
+        <figure class="vq"><blockquote>“So I usually work with a twin… just send a screenshot of the chat with the buyer, and then the twin is replying what should be next.”</blockquote><figcaption><b>E.</b> A learner using Olga’s twin</figcaption></figure>
+      </div>
+    </div>
+    <div class="vq2"><figure><blockquote>“The analysis is very good.”</blockquote><figcaption><b>Prathosh A P</b> Assoc. Prof., IISc, on our coaching method</figcaption></figure><figure><blockquote>“You have created an interesting product…”</blockquote><figcaption><b>Gopal RajGuru</b> Sales, leadership and negotiation coach</figcaption></figure></div>
+  </div>
+
+  <div class="panel" data-p="fields" hidden><ul class="fl" id="fl"></ul><p class="more">Teach something else? If people practise it by talking, they can practise it with your twin. <button type="button" class="lnk" data-go="book">Book a call</button>.</p></div>
+  <div class="panel" data-p="coaches" hidden><p class="lead">20+ coaches in 50 days, across 11 countries. Two are live with their clients; the rest have their demo twin and are trying it now.</p><div class="ctry" id="ctry"></div></div>
+  <div class="panel" data-p="faq" hidden><div class="qa" id="qa"></div></div>
+  <div class="panel" data-p="team" hidden><p class="lead">From Freshworks, PayPal and the British Council.</p><ul class="crew" id="crew"></ul></div>
+  <div class="panel" data-p="book" hidden>
+    <div class="sched">
+      <aside class="meta">
+        <span class="org"><img src="img/tt-mark.png" alt="" width="18" height="18">TrainerTwin</span>
+        <h3>A 30-minute call</h3>
+        <p class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>30 min</p>
+        <p class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Video call</p>
+        <p class="ds">You tell us what you do, and who you help. We show you what your twin and role-plays could look like. Nothing to prepare: one link to your work is enough.</p>
+      </aside>
+      <div class="pick" id="pick"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <a class="mk" href="#top"><img src="img/tt-mark.png" alt="" width="18" height="18"><span>TrainerTwin</span></a>
+  <span class="lk"><a href="https://www.linkedin.com/company/trainertwin-by-forever-learning/">LinkedIn</a><a href="https://www.youtube.com/@TrainerTwin">YouTube</a><a href="https://wa.me/919840717917">WhatsApp</a><a href="https://trainertwin.com/privacy">Privacy</a></span>
+  <small>Prototype. The app above uses example content; quotes, numbers and coaches are real. Booking doesn’t send anything yet.</small>
+</footer>
+
+</main>
+
+<script src="data.js"></script>
+<script src="v18.js?v=2"></script>
+</body>
+</html>
