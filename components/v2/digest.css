@@ -1098,3 +1098,35 @@
     padding: 12px 16px;
   }
 }
+
+/* On a wide screen the stories phone is shown at 75% of its size and sits at the
+   bottom of the screen. It is scaled from its bottom centre, so it stays put on
+   the bottom edge, and its box is pulled in by the amount it shrank so the
+   arrows stay beside it. (On a phone it still fills the screen.) */
+@keyframes v2d-popInSmall {
+  from { opacity: 0; transform: scale(0.72); }
+  to { opacity: 1; transform: scale(0.75); }
+}
+@media (min-width: 520px) {
+  .v2d-backdrop {
+    /* So the arrows can size themselves from the overlay's own height (it
+       follows the page's zoom, which a viewport unit would not). */
+    container-type: size;
+  }
+  .v2d-shell {
+    align-items: flex-end;
+    padding-bottom: var(--d-frame-gutter);
+  }
+  .v2d-phone {
+    transform: scale(0.75);
+    transform-origin: 50% 100%;
+    margin-inline: -55px;
+    animation-name: v2d-popInSmall;
+  }
+  .v2d-arrow {
+    align-self: flex-end;
+    /* Half of the shrunk phone's height, less half the button, to sit level
+       with the middle of the phone. */
+    margin-bottom: calc(min(880px, 100cqh - 60px) * 0.375 - 22px);
+  }
+}
