@@ -2178,7 +2178,7 @@
 .tt-v2page .gt-gls {
   position: absolute;
   inset: 0;
-  clip-path: inset(96px 24px 24px round 28px);
+  clip-path: inset(0 24px 24px round 0 0 28px 28px);
 }
 .tt-v2page .gt-gls canvas {
   position: absolute;

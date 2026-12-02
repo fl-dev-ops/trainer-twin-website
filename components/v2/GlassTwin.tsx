@@ -40,9 +40,21 @@ const COLUMNS: Column[] = [
     tag: "Our difference",
     featured: true,
     rows: [
-      { ok: true, label: "Your presence", note: "Your face and your voice, with your pace, tone and pauses." },
-      { ok: true, label: "Your intelligence", note: "Your courses, books, notes and sessions, so it answers from what you actually teach." },
-      { ok: true, label: "Your training DNA", note: "How you explain, question, coach and debrief." },
+      {
+        ok: true,
+        label: "Your presence",
+        note: "Your face and your voice, with your pace, tone and pauses.",
+      },
+      {
+        ok: true,
+        label: "Your intelligence",
+        note: "Your courses, books, notes and sessions, so it answers from what you actually teach.",
+      },
+      {
+        ok: true,
+        label: "Your training DNA",
+        note: "How you explain, question, coach and debrief.",
+      },
     ],
     foot: "Thinks, coaches and debriefs like you.",
     footIcon: <BulbIcon />,
@@ -86,7 +98,9 @@ export function GlassTwin() {
     const part = partRef.current;
     if (!sec || !box || !cv || !head || !cards || !part) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     /* The site sets `zoom` on <body>: layout px are zoomed px, while scroll and
        getBoundingClientRect are screen px. Everything is converted through it. */
     const zoom = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
@@ -124,24 +138,36 @@ export function GlassTwin() {
       const column = document.querySelector<HTMLElement>(".tt-v2page .wrap");
       if (column) {
         const box = column.getBoundingClientRect();
-        const left = box.left / z + (parseFloat(getComputedStyle(column).paddingLeft) || 0);
+        const left =
+          box.left / z +
+          (parseFloat(getComputedStyle(column).paddingLeft) || 0);
         edge = Math.max(edge, left);
       }
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
         if (!el) return;
-        el.style.setProperty("--gt-open", `${el.firstElementChild?.scrollHeight ?? 0}px`);
+        el.style.setProperty(
+          "--gt-open",
+          `${el.firstElementChild?.scrollHeight ?? 0}px`,
+        );
       });
       /* The partners card opens out below the two cards, so it needs its own
          natural height too. */
-      sec.style.setProperty("--gt-part-h", `${(part.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0}px`);
+      sec.style.setProperty(
+        "--gt-part-h",
+        `${(part.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0}px`,
+      );
       /* The panel starts only as tall as what is on it, closed up, with
          breathing room, and sits in the middle of the screen. */
       const opened = sec.style.getPropertyValue("--gt-open-p");
       sec.style.setProperty("--gt-open-p", "0");
-      const gap = parseFloat(getComputedStyle(head.parentElement as HTMLElement).rowGap) || 32;
+      const gap =
+        parseFloat(
+          getComputedStyle(head.parentElement as HTMLElement).rowGap,
+        ) || 32;
       const small = window.innerWidth / z <= 860;
-      const panel = head.offsetHeight + gap + cards.offsetHeight + (small ? 64 : 112);
+      const panel =
+        head.offsetHeight + gap + cards.offsetHeight + (small ? 64 : 112);
       sec.style.setProperty("--gt-open-p", opened || "0");
       top = Math.max(small ? 72 : 90, Math.round((vh - panel) / 2));
       /* A little below centre, so the hero's video, which hangs over the top of
@@ -162,14 +188,16 @@ export function GlassTwin() {
       /* Nothing follows inside this fold, so the glass clears only as the
          section is leaving, straight into the page behind it. */
       const out = ease((q - 0.72) / 0.28);
-      melt = reduced ? Math.max(SOFT, grow) : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
+      melt = reduced
+        ? Math.max(SOFT, grow)
+        : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
       glass?.draw();
 
       /* Closed, the panel reaches right up to the top of the section, so the
          hero's video card hangs over its upper part and there is no empty band
-         between the hero and the panel. Its bottom still sits just under the
-         cards. Scrolling grows the sides and bottom out to the screen. */
-      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round ${28 * c}px)`;
+         between the hero and the panel. Its top corners are square, flush with the
+         hero's edge; its bottom still sits just under the cards. Scrolling grows the sides and bottom out to the screen. */
+      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round 0 0 ${28 * c}px ${28 * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
@@ -205,16 +233,26 @@ export function GlassTwin() {
           <div ref={headRef} className="head gt-head">
             <span className="eyebrow">Our difference</span>
             <h2 id="compare-h">What’s a twin?</h2>
-            <p>A version of you that your learners, audience and coachees can reach anytime.</p>
+            <p>
+              A version of you that your learners, audience and coachees can
+              reach anytime.
+            </p>
           </div>
 
           <div ref={cardsRef} className="gt-cards">
             {COLUMNS.map((col, n) => (
-              <article key={col.key} className={col.featured ? "gt-card gt-card--twin" : "gt-card"}>
+              <article
+                key={col.key}
+                className={col.featured ? "gt-card gt-card--twin" : "gt-card"}
+              >
                 <header className="gt-card-head">
                   <span className="gt-card-name">
                     <span className="gt-card-icon">
-                      {col.featured ? <LogoSymbol size={16} /> : <Icon name="video" />}
+                      {col.featured ? (
+                        <LogoSymbol size={16} />
+                      ) : (
+                        <Icon name="video" />
+                      )}
                     </span>
                     <h3>{col.title}</h3>
                   </span>
@@ -229,7 +267,10 @@ export function GlassTwin() {
                 >
                   <ul className="gt-can">
                     {col.rows.map((row) => (
-                      <li key={row.label} className={row.ok ? undefined : "is-miss"}>
+                      <li
+                        key={row.label}
+                        className={row.ok ? undefined : "is-miss"}
+                      >
                         <Icon name={row.ok ? "check" : "x"} />
                         <span>
                           {row.label}
