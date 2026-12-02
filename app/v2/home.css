@@ -3741,11 +3741,23 @@
    1200px to 960px as it floats, so the logo, the menu and the button glide
    toward the middle together with the glass behind them. */
 .tt-v2page .hdr .hdr-in {
-  transition: max-width 360ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    max-width 360ms cubic-bezier(0.4, 0, 0.2, 1),
+    padding 360ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .tt-v2page .hdr.is-floating .hdr-in {
   max-width: 960px;
-  transition: max-width 760ms cubic-bezier(0.34, 1.2, 0.5, 1);
+  /* More room inside the rounded ends, so the logo and the button do not sit
+     against the curve. */
+  padding-inline: 40px;
+  transition:
+    max-width 760ms cubic-bezier(0.34, 1.2, 0.5, 1),
+    padding 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 768px) {
+  .tt-v2page .hdr.is-floating .hdr-in {
+    padding-inline: 28px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-v2page .hdr .hdr-in,
