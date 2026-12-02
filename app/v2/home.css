@@ -3559,3 +3559,130 @@
     padding: 24px 20px;
   }
 }
+
+
+/* ================================================== the phone menu: card nav
+   The menu is a frosted card that springs open under the bar, and each item
+   arrives as its own card, one after another, rising into place. Pressing an
+   item nudges its arrow. Transform and opacity only. */
+@media (max-width: 768px) {
+  .tt-v2page .hdr .hdr-menu {
+    left: 8px;
+    right: 8px;
+    top: 100%;
+    padding: 8px;
+    border: 0;
+    border-radius: 22px;
+    background: rgb(250 250 252 / 0.88);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow:
+      inset 0 0 0 1px rgb(23 24 28 / 0.06),
+      inset 0 1px 0 #fff,
+      0 24px 48px -20px rgb(23 24 28 / 0.38),
+      0 6px 16px -8px rgb(23 24 28 / 0.2);
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+    transform-origin: top center;
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 0s linear 200ms;
+  }
+  .tt-v2page .hdr .hdr-menu.is-open {
+    opacity: 1;
+    transform: none;
+    /* A little overshoot as it opens, then it settles. */
+    transition:
+      opacity 220ms ease,
+      transform 640ms cubic-bezier(0.34, 1.45, 0.5, 1),
+      visibility 0s;
+  }
+  .tt-v2page .hdr .hdr-menu-nav {
+    gap: 6px;
+  }
+  .tt-v2page .hdr .hdr-menu-nav > a,
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff 0%, #f8f8fa 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(23 24 28 / 0.07),
+      inset 0 1px 0 #fff,
+      0 4px 10px -5px rgb(23 24 28 / 0.22);
+    font: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--tt-text-primary);
+    cursor: pointer;
+    /* Waiting below, to rise into place. */
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+  .tt-v2page .hdr .hdr-menu.is-open .hdr-menu-nav > a,
+  .tt-v2page .hdr .hdr-menu.is-open .hdr-menu-nav > .nav-digest--menu {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 340ms ease-out,
+      transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(80ms + var(--i, 0) * 70ms);
+  }
+  .tt-v2page .hdr .hdr-menu-nav > a[aria-current="true"] {
+    color: var(--tt-primary);
+  }
+  .tt-v2page .hdr .hdr-menu-nav > a:last-child {
+    border-bottom: 0;
+  }
+  /* The arrow at the end of each card. */
+  .tt-v2page .hdr .hdr-menu-nav > a::after,
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu::after {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    background: currentColor;
+    opacity: 0.5;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+  }
+  .tt-v2page .hdr .hdr-menu-nav > a:active::after,
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu:active::after,
+  .tt-v2page .hdr .hdr-menu-nav > a:focus-visible::after {
+    transform: translate(4px, -4px);
+    opacity: 1;
+  }
+  .tt-v2page .hdr .hdr-menu-nav > a:active,
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu:active {
+    transform: scale(0.985);
+  }
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu .nav-digest-icon {
+    order: -1;
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .tt-v2page .hdr .hdr-menu,
+  .tt-v2page .hdr .hdr-menu.is-open,
+  .tt-v2page .hdr .hdr-menu-nav > a,
+  .tt-v2page .hdr .hdr-menu-nav > .nav-digest--menu {
+    transition: none !important;
+    transform: none !important;
+  }
+}

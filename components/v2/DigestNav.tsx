@@ -11,10 +11,13 @@ import { MonthlyDigestStories } from "./MonthlyDigest";
  */
 export function DigestNav({
   menu = false,
+  index = 0,
   onOpen,
 }: {
   /** The same item inside the phone menu. */
   menu?: boolean;
+  /** Its place in the phone menu, so it arrives after the items above it. */
+  index?: number;
   onOpen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -32,6 +35,7 @@ export function DigestNav({
         type="button"
         className={menu ? "nav-digest nav-digest--menu" : "nav-digest"}
         aria-haspopup="dialog"
+        style={menu ? ({ "--i": index } as React.CSSProperties) : undefined}
         onClick={() => {
           onOpen?.();
           setOpen(true);

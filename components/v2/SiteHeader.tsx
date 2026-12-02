@@ -255,7 +255,7 @@ export function SiteHeader({
                   {item.label}
                 </a>
               ))}
-              <DigestNav menu onOpen={closeMenu} />
+              <DigestNav menu index={nav.length} onOpen={closeMenu} />
             </nav>
           </div>
         </>
