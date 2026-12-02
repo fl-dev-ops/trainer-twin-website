@@ -1,7 +1,11 @@
-import { Aurora } from "@/components/Aurora";
-import { CtaLink } from "./CtaLink";
+"use client";
 
-/** Line glyphs on a 24 grid, one per use case. */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Aurora } from "@/components/Aurora";
+import { LogoSymbol } from "@/components/Logo";
+
+/* ----------------------------------------------------------------- the five */
+
 const stroke = {
   fill: "none",
   stroke: "currentColor",
@@ -10,72 +14,329 @@ const stroke = {
   strokeLinejoin: "round",
 } as const;
 
-const svg = (children: React.ReactNode) => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" {...stroke}>
+const glyph = (children: ReactNode, size = 22) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} {...stroke}>
     {children}
   </svg>
 );
 
-const CASES = [
+const ICONS = {
+  qa: glyph(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" />
+    </>,
+  ),
+  live: glyph(
+    <>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+    </>,
+  ),
+  role: glyph(
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="9" r="2.4" />
+      <path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" />
+    </>,
+  ),
+  deal: glyph(<path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8" />),
+  money: glyph(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8 1 2.8 2.2-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6.3v1.5M12 16.2v1.5" />
+    </>,
+  ),
+};
+
+type Line = { kind: "me" | "tw" | "sys" | "db" | "clip" | "file" | "pay"; text: string };
+type Screen = "call" | "roleplay" | "embed";
+
+type Case = {
+  id: string;
+  title: string;
+  body: string;
+  icon: ReactNode;
+  url: string;
+  screen: Screen;
+  /** Which control is lit on the call screen. */
+  on?: "mic" | "clip";
+  left?: string;
+  lines: Line[];
+};
+
+const CASES: Case[] = [
   {
+    id: "qa",
     title: "Course Q&A",
     body: "Learners ask about your course and get answers in your words, any time.",
-    icon: svg(
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" />
-      </>,
-    ),
+    icon: ICONS.qa,
+    url: "yourcourse.com/ask",
+    screen: "call",
+    on: "mic",
+    left: "20 min left",
+    lines: [
+      { kind: "me", text: "Why do you open with a question instead of the pitch?" },
+      { kind: "sys", text: "Thinking…" },
+      { kind: "tw", text: "Because people listen better once they’ve said their problem out loud. That’s step one of the method in module 3." },
+    ],
   },
   {
+    id: "live",
     title: "After a live class or masterclass",
     body: "Learners clear their doubts that evening, with your recordings and material behind every answer.",
-    icon: svg(
-      <>
-        <rect x="9" y="3" width="6" height="11" rx="3" />
-        <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-      </>,
-    ),
+    icon: ICONS.live,
+    url: "yourcourse.com/masterclass",
+    screen: "call",
+    on: "mic",
+    left: "18 min left",
+    lines: [
+      { kind: "me", text: "From Saturday’s masterclass: what do I do if there’s silence after the price?" },
+      { kind: "tw", text: "Let the silence sit, then ask one open question." },
+      { kind: "clip", text: "Masterclass recording · from 42:10" },
+    ],
   },
   {
+    id: "role",
     title: "Role-play practice",
     body: "Learners choose a role-play, practise the conversation, then the twin debriefs them using your methodology.",
-    icon: svg(
-      <>
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-        <circle cx="17" cy="9" r="2.4" />
-        <path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" />
-      </>,
-    ),
+    icon: ICONS.role,
+    url: "yourcourse.com/role-play",
+    screen: "roleplay",
+    lines: [
+      { kind: "tw", text: "As your buyer: “Honestly, your price is higher than the other quote.”" },
+      { kind: "me", text: "I understand. Can I ask what’s included in theirs?" },
+      { kind: "db", text: "Debrief: good question. Next time, acknowledge the concern first, then ask." },
+    ],
   },
   {
+    id: "deal",
     title: "Deal support",
     body: "Learners share a screenshot of a real conversation with a client or buyer and get their next move.",
-    icon: svg(
-      <path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8" />,
-    ),
+    icon: ICONS.deal,
+    url: "yourcourse.com/deals",
+    screen: "call",
+    on: "clip",
+    left: "16 min left",
+    lines: [
+      { kind: "file", text: "chat-with-client.png" },
+      { kind: "me", text: "They went quiet after my proposal. What should I send?" },
+      { kind: "tw", text: "Check in on their timeline, not the decision: “When are you hoping to have this in place?”" },
+    ],
   },
   {
+    id: "money",
     title: "A new income stream",
     body: "Embed your twin on your own website. Learners pay as they go, topping up minutes when they need them, and payments come straight to your account.",
-    icon: svg(
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8 1 2.8 2.2-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6.3v1.5M12 16.2v1.5" />
-      </>,
-    ),
+    icon: ICONS.money,
+    url: "yourwebsite.com/practice",
+    screen: "embed",
+    lines: [
+      { kind: "pay", text: "30-minute top-up received · paid straight to your account" },
+      { kind: "me", text: "Hi! I’ve topped up 30 minutes. Can we practise my pricing conversation?" },
+      { kind: "tw", text: "Great, let’s start. I’ll play your buyer." },
+    ],
   },
 ];
 
+const SCENARIOS = [
+  { who: "Buyer", title: "Price objection", text: "The buyer says your quote is too high." },
+  { who: "Buyer", title: "Hesitant client", text: "They like it but keep delaying the decision." },
+  { who: "Team member", title: "Difficult team member", text: "Give feedback without losing them." },
+];
+
+/** How long each use case stays up before the next one takes over. */
+const ROTATE_MS = 8000;
+/** After a visitor picks one, stay on it this long. */
+const HOLD_MS = 16000;
+/** Gap before the first message, and between messages. */
+const FIRST_MS = 500;
+const GAP_MS = 1200;
+
+/* --------------------------------------------------------------- the screens */
+
+function Twin({ small = false }: { small?: boolean }) {
+  return (
+    <div className={small ? "ucs-tile ucs-tile--sm" : "ucs-tile"}>
+      <span className="ucs-orb" aria-hidden="true">
+        <LogoSymbol size={small ? 22 : 34} />
+      </span>
+      <span className="ucs-tag">Your twin</span>
+    </div>
+  );
+}
+
+function Controls({ on }: { on?: "mic" | "clip" }) {
+  const c = (children: ReactNode, key: string) => (
+    <span key={key} className={on === key ? "on" : undefined}>
+      {children}
+    </span>
+  );
+  return (
+    <div className="ucs-ctrl" aria-hidden="true">
+      {c(glyph(<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>, 18), "mic")}
+      {c(glyph(<path d="M4 5h16v11H9l-5 4z" />, 18), "chat")}
+      {c(glyph(<path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8" />, 18), "clip")}
+      {c(glyph(<path d="M5 21V4h11l-2 4 2 4H5" />, 18), "flag")}
+      <span className="end">{glyph(<path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a10 10 0 0 0-5 0V15l-3 1.5z" />, 20)}</span>
+    </div>
+  );
+}
+
+function Message({ line }: { line: Line }) {
+  switch (line.kind) {
+    case "clip":
+      return (
+        <p className="ucs-ln ucs-ln--clip">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          {line.text}
+        </p>
+      );
+    case "file":
+      return (
+        <p className="ucs-ln ucs-ln--file">
+          <span className="ucs-thumb" aria-hidden="true"><i /><i /><i /></span>
+          {line.text}
+        </p>
+      );
+    case "pay":
+      return <p className="ucs-ln ucs-ln--pay">{line.text}</p>;
+    default:
+      return <p className={`ucs-ln ucs-ln--${line.kind}`}>{line.text}</p>;
+  }
+}
+
+/** One use case, shown the way learners see it. Messages arrive one by one. */
+function Screen({ item, shown }: { item: Case; shown: number }) {
+  /* "Thinking…" gives way to the answer rather than stacking with it. */
+  const visible = item.lines.filter((l, i) => i < shown && !(l.kind === "sys" && i < shown - 1));
+  const lines = (
+    <div className="ucs-lines" aria-live="polite">
+      {visible.map((line) => (
+        <Message key={line.text} line={line} />
+      ))}
+    </div>
+  );
+
+  return (
+    <div className={`ucs ucs--${item.screen}`}>
+      <div className="ucs-bar">
+        <i /><i /><i />
+        <span>{item.url}</span>
+      </div>
+
+      {item.screen === "call" ? (
+        <>
+          <div className="ucs-top">
+            <span className="ucs-brand"><LogoSymbol size={15} />TrainerTwin</span>
+            <span className="ucs-pill">{item.left}</span>
+          </div>
+          <Twin />
+          {lines}
+          <Controls on={item.on} />
+        </>
+      ) : null}
+
+      {item.screen === "roleplay" ? (
+        <>
+          <p className="ucs-head">Choose a role-play</p>
+          <div className="ucs-grid">
+            {SCENARIOS.map((s, k) => (
+              <div key={s.title} className={k === 0 ? "ucs-card sel" : "ucs-card"}>
+                <span>{s.who}</span>
+                <b>{s.title}</b>
+                <small>{s.text}</small>
+              </div>
+            ))}
+          </div>
+          {lines}
+        </>
+      ) : null}
+
+      {item.screen === "embed" ? (
+        <>
+          <div className="ucs-embed">
+            <div className="ucs-embed-copy">
+              <b>Practise with my twin</b>
+              <small>Ask questions and role-play any time, in my voice and style.</small>
+              <em>Pay as you go <span>· top up any time</span></em>
+              <span className="ucs-buy">Top up 30 minutes</span>
+            </div>
+            <Twin small />
+          </div>
+          {lines}
+        </>
+      ) : null}
+
+      <span className="ucs-note">Example</span>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------- the section */
+
 /**
- * "What coaches are exploring with their twins" — five ways coaches use a twin,
- * and a sixth card inviting a different idea. Keeps the `modes` id the page's
- * navigation and the section's gradient already hang on.
+ * "What coaches are exploring with their twins": five ways in, and the product
+ * screen for whichever one is chosen. They take turns on their own, a click
+ * picks one, and each screen plays out in a few short messages.
  */
 export function UseCases() {
+  const section = useRef<HTMLElement>(null);
+  const [cur, setCur] = useState(0);
+  const [shown, setShown] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const holdUntil = useRef(0);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  /* Only runs while the section is on screen. */
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  /* The messages of the open use case arrive one after another. A new choice
+     cancels the old ones, so switching mid-way never mixes the two. */
+  useEffect(() => {
+    const total = CASES[cur].lines.length;
+    if (still) {
+      setShown(total);
+      return;
+    }
+    setShown(0);
+    const timers: number[] = [];
+    for (let k = 1; k <= total; k++) {
+      timers.push(window.setTimeout(() => setShown(k), FIRST_MS + (k - 1) * GAP_MS));
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [cur, still]);
+
+  /* Then the next use case takes over, unless someone has just picked one. */
+  useEffect(() => {
+    if (still || !visible) return;
+    const id = window.setInterval(() => {
+      if (Date.now() < holdUntil.current) return;
+      setCur((c) => (c + 1) % CASES.length);
+    }, ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, [still, visible]);
+
+  const pick = (i: number) => {
+    holdUntil.current = Date.now() + HOLD_MS;
+    setCur(i);
+  };
+
+  const item = CASES[cur];
+
   return (
-    <section className="sec sec--aurora" id="modes" aria-labelledby="modes-h">
+    <section ref={section} className="sec sec--aurora" id="modes" aria-labelledby="modes-h">
       <Aurora
         className="sec-aurora"
         colorStops={["--tt-blue-300", "--tt-primary-subtle", "--tt-primary"]}
@@ -88,38 +349,59 @@ export function UseCases() {
         <div className="head" data-reveal>
           <span className="eyebrow">Use cases</span>
           <h2 id="modes-h">What coaches are exploring with their twins</h2>
-          <p>
-            These are the ways coaches, trainers and professors are exploring
-            their twins with us.
-          </p>
+          <p>These are the ways coaches, trainers and professors are exploring their twins with us.</p>
         </div>
 
-        <div className="uc-grid" data-reveal data-reveal-delay="100">
-          {CASES.map((item) => (
-            <article key={item.title} className="uc-card">
-              <span className="uc-icon">{item.icon}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-          <article className="uc-card uc-card--idea">
-            <span className="uc-icon">
-              {svg(
-                <>
-                  <path d="M4 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-                  <path d="M15 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z" />
-                  <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
-                </>,
-              )}
-            </span>
-            <h3>Have a different idea for your twin?</h3>
-            <p>We’d be happy to explore it with you.</p>
-            <div className="uc-cta">
-              <CtaLink size="md" href="#early-access" className="hdr-cta">
-                Tell us your idea
-              </CtaLink>
+        <div className="uc" data-reveal data-reveal-delay="100">
+          <div className="uc-list" role="tablist" aria-label="Ways coaches use their twins">
+            {CASES.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                id={`uc-tab-${c.id}`}
+                aria-selected={i === cur}
+                aria-controls="uc-screen"
+                className="uc-item"
+                onClick={() => pick(i)}
+              >
+                <span className="uc-ic">{c.icon}</span>
+                <span className="uc-tx">
+                  <b>{c.title}</b>
+                  <span className="uc-more">
+                    <span>{c.body}</span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="uc-stage" id="uc-screen" role="tabpanel" aria-labelledby={`uc-tab-${item.id}`}>
+            {/* key: a new use case replaces the screen instead of editing it */}
+            <div className="uc-swap" key={item.id}>
+              <Screen item={item} shown={shown} />
             </div>
-          </article>
+          </div>
+        </div>
+
+        <div className="uc-idea" data-reveal data-reveal-delay="150">
+          <span className="uc-idea-ic" aria-hidden="true">
+            {glyph(
+              <>
+                <path d="M4 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+                <path d="M15 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z" />
+                <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+              </>,
+              22,
+            )}
+          </span>
+          <div className="uc-idea-tx">
+            <b>Have a different idea for your twin?</b>
+            <span>We’d be happy to explore it with you.</span>
+          </div>
+          <a className="uc-idea-go" href="#early-access">
+            Tell us your idea
+          </a>
         </div>
       </div>
     </section>
