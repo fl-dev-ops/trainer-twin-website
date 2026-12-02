@@ -3485,3 +3485,46 @@
     0 4px 10px rgb(19 20 23 / 0.06),
     0 24px 56px -12px rgb(19 20 23 / 0.28);
 }
+
+/* The party popper in the "Monthly digest" item: the cone gives a small pop and
+   the confetti bursts out and settles, then rests for a moment before doing it
+   again. Transform and opacity only. */
+.tt-v2page .nav-digest-icon {
+  flex: none;
+  overflow: visible;
+}
+.tt-v2page .nd-cone {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: nd-pop 3.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+.tt-v2page .nd-bit {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  opacity: 0;
+  animation: nd-burst 3.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+.tt-v2page .nd-s2 { animation-delay: 0.04s; }
+.tt-v2page .nd-c1 { animation-delay: 0.06s; }
+.tt-v2page .nd-c2 { animation-delay: 0.1s; }
+.tt-v2page .nd-c3 { animation-delay: 0.08s; }
+.tt-v2page .nd-c4 { animation-delay: 0.14s; }
+.tt-v2page .nd-c5 { animation-delay: 0.12s; }
+@keyframes nd-pop {
+  0% { transform: rotate(0) scale(1); }
+  6% { transform: rotate(-9deg) scale(0.92); }
+  14% { transform: rotate(5deg) scale(1.06); }
+  24%, 100% { transform: rotate(0) scale(1); }
+}
+@keyframes nd-burst {
+  0% { opacity: 0; transform: translate(-5px, 6px) scale(0.2); }
+  9% { opacity: 1; transform: translate(0, 0) scale(1.15); }
+  20% { opacity: 1; transform: translate(0, 0) scale(1); }
+  70% { opacity: 1; transform: translate(0, 1.5px) scale(1); }
+  88%, 100% { opacity: 0; transform: translate(0, 4px) scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .nd-cone,
+  .tt-v2page .nd-bit { animation: none; }
+  .tt-v2page .nd-bit { opacity: 1; }
+}
