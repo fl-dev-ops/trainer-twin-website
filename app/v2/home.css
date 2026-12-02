@@ -1635,3 +1635,8 @@
     padding-top: 91px;
   }
 }
+
+/* 16px more room under the partner row, above the video. */
+.tt-v2page .hero--centered .hero-v3-trust {
+  padding-bottom: 16px;
+}
