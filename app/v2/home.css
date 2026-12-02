@@ -2031,8 +2031,8 @@
 }
 
 /* ============================================================ world map
-   Below the coach spotlight: a dotted world map that fills in from India, a
-   pulsing pin on every country, and the coaches listed under their country. */
+   A dotted world map that fills in from India, with each coach's face where they
+   are; one face opens into a card at a time. */
 .tt-v2page .wm {
   padding: 72px 0 40px;
   background: #f7f7f7;
@@ -2161,44 +2161,8 @@
 .tt-v2page .wm-cap {
   display: none;
 }
-.tt-v2page .wm-list {
-  columns: 6;
-  column-gap: 22px;
-  width: min(100%, 1040px);
-  margin: 26px auto 0;
-  padding: 0;
-  list-style: none;
-  font-size: 15px;
-  line-height: 1.35;
-}
-.tt-v2page .wm-cell {
-  break-inside: avoid;
-  padding-bottom: 14px;
-}
-.tt-v2page .wm-cell b {
-  display: block;
-  font-weight: 600;
-  color: var(--tt-text-primary);
-}
-.tt-v2page .wm-cell span {
-  display: block;
-  color: var(--tt-text-secondary);
-}
-.tt-v2page .wm.anim .wm-cell {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.tt-v2page .wm.anim .wm-cell.on {
-  opacity: 1;
-  transform: none;
-}
-@media (max-width: 1000px) {
-  .tt-v2page .wm-list { columns: 3; }
-}
 @media (max-width: 640px) {
   .tt-v2page .wm { padding-top: 48px; }
-  .tt-v2page .wm-list { columns: 2; }
   /* Faces too small to open: a ring marks the open one and a caption under the
      map carries the details. */
   .tt-v2page .wm-coach { --c: 9px; width: 18px; height: 18px; box-shadow: 0 0 0 1.5px #fff, 0 2px 6px rgb(23 24 28 / 0.22); }

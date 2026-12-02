@@ -27,21 +27,6 @@ const AT: Record<string, [number, number]> = {
   "Seán Weafer": [52.6, 9.0],
 };
 
-/** Country, then the coaches in it, for the list under the map. */
-const COUNTRIES: Array<[string, string[]]> = [
-  ["Australia", ["Darren Mitchell"]],
-  ["Canada", ["Jameel", "Natalie Serebrennik"]],
-  ["India", ["Vasanth Bhat", "Prathosh A P"]],
-  ["Ireland", ["Seán Weafer"]],
-  ["Italy", ["Daniele Ponzo"]],
-  ["Singapore", ["Tony Latimer"]],
-  ["Sweden", ["Antoni Lacinai"]],
-  ["Switzerland", ["Gopal RajGuru"]],
-  ["UAE", ["Olga Sinenko", "Flo Akinbiyi", "Shehzad Mukadam"]],
-  ["UK", ["Marcus Cauchi", "Bevan Broadbent", "Clive Miller"]],
-  ["US", ["Aishwarya Naresh Reganti"]],
-];
-
 /** How long each coach stays open before the next one opens. */
 const ROTATE_MS = 4200;
 /** After a visitor picks a coach, stay on that one this long. */
@@ -77,7 +62,6 @@ export function WorldMap() {
     const box = mapBox.current;
     const cv = canvas.current;
     if (!sec || !box || !cv) return;
-    const cells = [...sec.querySelectorAll<HTMLElement>(".wm-cell")];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let t = reduced ? 99 : 0;
@@ -112,7 +96,6 @@ export function WorldMap() {
       }
       x.globalAlpha = 1;
       setArrived(t < 1.95 ? 0 : Math.min(COACHES.length, Math.floor((t - 1.95) / 0.1) + 1));
-      cells.forEach((el, i) => el.classList.toggle("on", t > 1.95 + i * 0.13));
       if (!shown && t > 1.95 + COACHES.length * 0.1 + 0.6) {
         shown = true;
         setReady(true);
@@ -228,17 +211,6 @@ export function WorldMap() {
             {open.uses.length > 0 ? <em>{open.uses.join(" · ")}</em> : null}
           </div>
         </div>
-
-        <ul className="wm-list">
-          {COUNTRIES.map(([name, coaches]) => (
-            <li key={name} className="wm-cell">
-              <b>{name}</b>
-              {coaches.map((c) => (
-                <span key={c}>{c}</span>
-              ))}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
