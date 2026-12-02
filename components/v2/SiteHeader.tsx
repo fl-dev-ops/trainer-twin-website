@@ -24,7 +24,6 @@ const WATCHED = [
   "#can-do",
   "#twin",
   "#modes",
-  "#how",
   "#faq",
   "#compare",
   "#who",

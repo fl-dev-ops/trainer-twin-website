@@ -13,7 +13,6 @@ import { GlassTwin } from "@/components/v2/GlassTwin";
 import { UseCases } from "@/components/v2/UseCases";
 import { Team } from "@/components/v2/Team";
 import { Vision } from "@/components/v2/Vision";
-import { SetupSteps } from "@/components/v2/SetupSteps";
 import { ScrollEffects } from "@/components/landing2/ScrollEffects";
 import type { FooterColumn } from "@/components/landing2/SiteFooter";
 
@@ -85,7 +84,6 @@ export default function Home() {
         <WorldMap />
         <Testimonials />
         <UseCases />
-        <SetupSteps />
         <Team />
         <Faq />
         <Vision />
