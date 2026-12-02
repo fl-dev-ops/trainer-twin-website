@@ -270,7 +270,7 @@ export function HeroVideo() {
                   <video
                     ref={widgetClip}
                     className="hero-widget-clip"
-                    src="/v2/widget-demo.mp4"
+                    src="/v2/widget-demo.mp4?v=18s"
                     poster="/v2/widget-demo-poster.jpg"
                     muted
                     loop
