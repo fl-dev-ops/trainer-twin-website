@@ -35,8 +35,14 @@ const HOLD_MS = 12000;
 /** The coastline: one solid, light grey line. */
 const LINE = "#d3d1cc";
 
-/** How long the map and the faces take to come in, together. */
-const FADE = 0.5;
+/* The reveal, in seconds, and quick: the coastline spreads out from India in
+   under a second, and the faces follow one by one almost at once, overlapping
+   the end of it, so the whole thing is done in about a second. */
+const SPREAD = 160; // grid cells of coastline revealed per second
+const FACES_START = 0.2;
+const FACE_EVERY = 0.04;
+/** Where the line starts spreading from: India. */
+const ORIGIN = [(80.2 + 128) / 2.2, (72 - 13) / 2.2] as const;
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -44,8 +50,8 @@ const COACHES = FOUNDERS.filter((c) => AT[c.name]);
 
 /**
  * "Coaches around the world are exploring their twins." The outline of the
- * world, as one solid line, and each coach's face where they are, fading in
- * together. One face opens at a time into a small card with their details,
+ * world, as one solid line, drawn quickly from India outwards, then each
+ * coach's face where they are, one after another. One face opens at a time into a small card with their details,
  * then closes as the next opens.
  */
 export function WorldMap() {
@@ -102,22 +108,29 @@ export function WorldMap() {
       x.setTransform(k, 0, 0, k, 0, 0);
       x.clearRect(0, 0, w, h);
       const u = w / 131;
-      /* The whole coastline fades in at once, together with the faces. */
+      const reach = t * SPREAD;
+      /* The coastline, drawn a short piece at a time so it fades in as the
+         reveal spreads out from India. */
       x.strokeStyle = LINE;
       x.lineWidth = 1.5;
       x.lineCap = "round";
       x.lineJoin = "round";
-      x.globalAlpha = clamp(t / FADE);
-      x.beginPath();
       for (const line of lines) {
-        x.moveTo((line[0] + 0.5) * u, (line[1] + 0.5) * u);
-        for (let i = 2; i < line.length; i += 2) x.lineTo((line[i] + 0.5) * u, (line[i + 1] + 0.5) * u);
+        for (let i = 0; i < line.length - 2; i += 2) {
+          const mx = (line[i] + line[i + 2]) / 2;
+          const my = (line[i + 1] + line[i + 3]) / 2;
+          const g = clamp((reach - Math.hypot(mx - ORIGIN[0], my - ORIGIN[1])) / 12);
+          if (!g) continue;
+          x.globalAlpha = g;
+          x.beginPath();
+          x.moveTo((line[i] + 0.5) * u, (line[i + 1] + 0.5) * u);
+          x.lineTo((line[i + 2] + 0.5) * u, (line[i + 3] + 0.5) * u);
+          x.stroke();
+        }
       }
-      x.stroke();
       x.globalAlpha = 1;
-      /* Every face arrives with the map, not after it. */
-      setArrived(t > 0 ? COACHES.length : 0);
-      if (!shown && t > FADE + 0.4) {
+      setArrived(t < FACES_START ? 0 : Math.min(COACHES.length, Math.floor((t - FACES_START) / FACE_EVERY) + 1));
+      if (!shown && t > FACES_START + COACHES.length * FACE_EVERY + 0.3) {
         shown = true;
         setReady(true);
       }
@@ -127,7 +140,7 @@ export function WorldMap() {
       t += Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       draw();
-      raf = t < FADE + 0.6 ? requestAnimationFrame(step) : 0;
+      raf = t < 1.6 ? requestAnimationFrame(step) : 0;
     };
 
     if (!reduced) sec.classList.add("anim");
