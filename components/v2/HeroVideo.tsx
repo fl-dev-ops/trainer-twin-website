@@ -82,6 +82,9 @@ export function HeroVideo() {
       el.style.width = `${w0}px`;
       el.style.height = `${h0}px`;
       el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+      /* The corners are drawn before the card is shrunk, so they shrink with it;
+         doubling them as it docks keeps the small widget's corners twice as round. */
+      el.style.borderRadius = `${16 * (1 + e)}px`;
       el.dataset.docked = e > 0.98 ? "true" : "false";
       docked.current = e > 0.6;
       el.style.opacity = "1";
