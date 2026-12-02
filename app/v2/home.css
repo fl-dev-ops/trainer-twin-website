@@ -2271,15 +2271,12 @@
   white-space: nowrap;
   color: var(--tt-text-muted);
 }
-/* A learner's words, which have no screenshot. */
+/* A learner's words, which have no screenshot: plain text on the white card. */
 .tt-v2page .ts-quote {
   margin: 0;
-  padding: 18px;
-  border-radius: 14px;
-  background: #1a1c20;
-  color: #fff;
   font-size: 16px;
   line-height: 1.5;
+  color: var(--tt-text-primary);
 }
 .tt-v2page .ts-nt figcaption {
   display: flex;
@@ -2314,10 +2311,10 @@
 .tt-v2page .ts-initial {
   display: grid;
   place-items: center;
-  background: #1a1c20;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
+  background: #ecebe6;
+  color: #55534d;
+  font-size: 14px;
+  font-weight: 500;
 }
 @media (max-width: 1000px) {
   .tt-v2page .ts-notes { grid-template-columns: repeat(2, 1fr); }
