@@ -1954,22 +1954,22 @@
    grey. It sits on the glass under the two cards and opens out with them. */
 .tt-v2page .ps-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px 40px;
-  max-width: 100%;
-  padding: 26px 44px;
+  gap: 14px;
+  width: 100%;
+  padding: 20px 32px 24px;
   border-radius: 20px;
   background: #fff;
   box-shadow:
-    0 2px 6px rgb(23 24 28 / 0.04),
-    0 24px 60px -12px rgb(23 24 28 / 0.14);
+    0 2px 6px rgb(30 28 25 / 0.04),
+    0 16px 40px rgb(30 28 25 / 0.06);
 }
 .tt-v2page .ps-label {
   margin: 0;
-  font-size: 16px;
-  line-height: 24px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 22px;
   color: var(--tt-text-secondary);
 }
 .tt-v2page .ps-list {
@@ -2017,6 +2017,8 @@
    share of the column gap taken back, so the closed panel is exactly what it was.
    It opens with the points, then fades in behind them. */
 .tt-v2page .gt-part {
+  /* The same measure as the two cards above it. */
+  width: min(100%, 858px);
   height: calc(var(--gt-part-h, 0px) * var(--gt-open-p));
   margin-top: calc(var(--gt-gap) * (var(--gt-open-p) - 1));
   opacity: calc(var(--gt-open-p) * var(--gt-open-p));
