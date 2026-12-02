@@ -1709,7 +1709,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(24px, 4.5vh, 44px);
-  padding: 96px var(--tt-space-6, 24px) 36px;
+  padding: 36px var(--tt-space-6, 24px);
 }
 .tt-v2page .gt-head {
   max-width: 760px;
@@ -1857,6 +1857,5 @@
   }
   .tt-v2page .gt-content {
     gap: 18px;
-    padding-top: 76px;
   }
 }

@@ -68,12 +68,16 @@ export function GlassTwin() {
   const glassBox = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const lists = useRef<Array<HTMLDivElement | null>>([]);
+  const headRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sec = section.current;
     const box = glassBox.current;
     const cv = canvas.current;
-    if (!sec || !box || !cv) return;
+    const head = headRef.current;
+    const cards = cardsRef.current;
+    if (!sec || !box || !cv || !head || !cards) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* The site sets `zoom` on <body>: layout px are zoomed px, while scroll and
@@ -102,12 +106,20 @@ export function GlassTwin() {
       sec.style.setProperty("--gt-vh", `${vh}px`);
       sec.style.setProperty("--gt-h", `${vh * 3}px`);
       edge = window.innerWidth / z <= 860 ? 12 : 24;
-      top = window.innerWidth / z <= 860 ? 72 : 96;
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
         if (!el) return;
         el.style.setProperty("--gt-open", `${el.firstElementChild?.scrollHeight ?? 0}px`);
       });
+      /* The panel starts only as tall as what is on it, closed up, with
+         breathing room, and sits in the middle of the screen. */
+      const opened = sec.style.getPropertyValue("--gt-open-p");
+      sec.style.setProperty("--gt-open-p", "0");
+      const gap = parseFloat(getComputedStyle(head.parentElement as HTMLElement).rowGap) || 32;
+      const small = window.innerWidth / z <= 860;
+      const panel = head.offsetHeight + gap + cards.offsetHeight + (small ? 64 : 112);
+      sec.style.setProperty("--gt-open-p", opened || "0");
+      top = Math.max(small ? 72 : 90, Math.round((vh - panel) / 2));
     };
 
     const paint = () => {
@@ -128,7 +140,7 @@ export function GlassTwin() {
       mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
       glass?.draw();
 
-      box.style.clipPath = `inset(${top * c}px ${edge * c}px ${edge * c}px round ${28 * c}px)`;
+      box.style.clipPath = `inset(${top * c}px ${edge * c}px ${top * c}px round ${28 * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
@@ -161,13 +173,13 @@ export function GlassTwin() {
         </div>
 
         <div className="gt-content">
-          <div className="head gt-head">
+          <div ref={headRef} className="head gt-head">
             <span className="eyebrow">Our difference</span>
             <h2 id="compare-h">What’s a twin?</h2>
             <p>A version of you that your learners, audience and coachees can reach anytime.</p>
           </div>
 
-          <div className="gt-cards">
+          <div ref={cardsRef} className="gt-cards">
             {COLUMNS.map((col, n) => (
               <article key={col.key} className={col.featured ? "gt-card gt-card--twin" : "gt-card"}>
                 <header className="gt-card-head">
