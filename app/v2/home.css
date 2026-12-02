@@ -1859,3 +1859,39 @@
     gap: 18px;
   }
 }
+
+
+/* The hero's video hangs across the hero's bottom edge, half on the dark and
+   half on the light band below, on a deep shadow. The hero is as tall as the
+   page above the video's middle: the video's lower half is let out past the
+   hero's edge, and the hero's own padding, minimum
+   height and clipping are lifted so nothing holds it back. The hero sits above
+   the next section so the video is not painted over. */
+.tt-v2page .hero--centered {
+  min-height: 0;
+  z-index: 2;
+  clip-path: inset(calc(-1 * var(--hdr-h)) 0 -700px 0);
+}
+.tt-v2page .hero--centered .hero-v3-inner {
+  padding-bottom: 0;
+}
+/* The wrapper is exactly half the video's height at any width (32:9 against
+   the video's 16:9), and the video hangs out of its bottom, so the hero ends
+   on the video's middle line. */
+.tt-v2page .hero--centered .hero-v3-media {
+  position: relative;
+  aspect-ratio: 32 / 9;
+  margin-bottom: 0;
+}
+.tt-v2page .hero--centered .hero-v3-media .hero-video {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+}
+.tt-v2page .hero-video {
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.18),
+    0 24px 48px -8px rgb(0 0 0 / 0.38),
+    0 60px 110px -20px rgb(0 0 0 / 0.5),
+    0 0 60px -18px rgb(254 89 0 / 0.35);
+}

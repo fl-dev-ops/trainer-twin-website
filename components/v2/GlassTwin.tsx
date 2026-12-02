@@ -87,6 +87,7 @@ export function GlassTwin() {
     let melt = 0;
     let mix = 0;
     let top = 96;
+    let drop = 0;
     let edge = 24;
     let frame = 0;
 
@@ -120,6 +121,9 @@ export function GlassTwin() {
       const panel = head.offsetHeight + gap + cards.offsetHeight + (small ? 64 : 112);
       sec.style.setProperty("--gt-open-p", opened || "0");
       top = Math.max(small ? 72 : 90, Math.round((vh - panel) / 2));
+      /* A little below centre, so the hero's video, which hangs over the top of
+         this section, has room above the panel. */
+      drop = small ? 24 : 44;
     };
 
     const paint = () => {
@@ -140,7 +144,7 @@ export function GlassTwin() {
       mix = reduced ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * q);
       glass?.draw();
 
-      box.style.clipPath = `inset(${top * c}px ${edge * c}px ${top * c}px round ${28 * c}px)`;
+      box.style.clipPath = `inset(${(top + drop) * c}px ${edge * c}px ${(top - drop) * c}px round ${28 * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
