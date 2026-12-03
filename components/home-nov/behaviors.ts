@@ -239,13 +239,18 @@ export function initNovemberHome(root: HTMLElement): () => void {
     var uses = chosen('f-use'), clients = chosen('f-clients');
     if (!uses.length) { $('f-use').firstChild.focus(); showError('form-error', 'Pick at least one use case.'); return; }
     if (!clients.length) { $('f-clients').firstChild.focus(); showError('form-error', 'Pick how many clients you serve.'); return; }
+    var link = $('tt-link').value.trim();
+    if (!link) {
+      $('tt-link').focus();
+      showError('form-error', 'Add a link to your work so we can build your twin.');
+      return;
+    }
     if (!contact) {
       $('tt-contact').classList.add('need');
       $('tt-contact').focus();
       showError('form-error', 'Add an email or WhatsApp number so we know where to send your demo.');
       return;
     }
-    var link = $('tt-link').value.trim();
     var submit = $('form').querySelector('button[type="submit"]');
     submit.disabled = true;
     send({ contact: contact, link: link, audience: clients[0] + ' clients', goals: uses.join(', '), source: 'home-nov' }).then(function () {

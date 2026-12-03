@@ -143,7 +143,7 @@ export function Markup({ digestOpen, onOpenDigest }: { digestOpen: boolean; onOp
           </div>
           <div className="q">
             <span className="lab-row"><label htmlFor="tt-link">To build your twin, where can we find your work?</label></span>
-            <input id="tt-link" type="url" placeholder="Website, LinkedIn, YouTube, podcast or course" />
+            <input id="tt-link" type="url" aria-required="true" placeholder="Website, LinkedIn, YouTube, podcast or course" />
             <div className="hint">One link is enough to begin.</div>
           </div>
           <div className="q">
