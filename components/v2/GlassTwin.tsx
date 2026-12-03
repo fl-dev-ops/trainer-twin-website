@@ -240,7 +240,7 @@ export function GlassTwin() {
         <div className="gt-content">
           <div ref={headRef} className="head gt-head">
             <span className="eyebrow">Our difference</span>
-            <h2 id="compare-h">What’s a twin?</h2>
+            <h2 id="compare-h">A twin that thinks like you</h2>
             <p>
               A version of you that your learners, audience and coachees can
               reach anytime.
