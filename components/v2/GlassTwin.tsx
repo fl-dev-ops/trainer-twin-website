@@ -122,7 +122,9 @@ export function GlassTwin() {
         across: true,
         still: true,
         rib: 48,
-        blur: () => melt,
+        /* No ribs: the gradient is always the smooth wash, with a grid over it
+           in CSS. Scrolling only grows the panel. */
+        blur: () => 1,
       },
       reduced,
     );

@@ -3827,3 +3827,30 @@
     -webkit-transform: translateZ(0);
   }
 }
+
+
+/* ======================================================= grid, not ribs
+   Both glass backgrounds keep their orange-to-blue light, now without the
+   vertical ribs, and wear a 48px square grid instead (the lattice the hero had
+   before). In the hero the grid sits only in the top-left and bottom-right
+   corners, because the hero's own mask already leaves just those two. */
+.tt-v2page .hero--centered .hero-v3-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(198 198 198 / 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(198 198 198 / 0.3) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.tt-v2page .gt-gls::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(23 24 28 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 24 28 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
