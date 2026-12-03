@@ -52,11 +52,11 @@ export function HeroVideo() {
     const sl = slot.current;
     if (!root || !el || !sl) return;
     let frame = 0;
+    /* The page's zoom, read once (and again on resize), not on every frame. */
+    let z = parseFloat(getComputedStyle(document.body).zoom) || 1;
 
     const place = () => {
-      frame = 0;
       /* Layout px are zoomed px (the site zooms <body>); rects are screen px. */
-      const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
       const r = sl.getBoundingClientRect();
       const w0 = r.width / z;
       const h0 = r.height / z;
@@ -118,19 +118,34 @@ export function HeroVideo() {
         wd.dataset.on = into > 0.6 ? "true" : "false";
       }
     };
+    /* While the page is moving, the card is placed on every screen frame, not
+       only when a scroll event arrives. On a phone the scroll events come in
+       bursts during a flick, so placing it only on those made the card sit still
+       for a few frames and then jump, out of step with the page. */
+    let lastScroll = 0;
+    const tick = (now: number) => {
+      frame = 0;
+      place();
+      if (now - lastScroll < 250) frame = requestAnimationFrame(tick);
+    };
     const kick = () => {
-      if (!frame) frame = requestAnimationFrame(place);
+      lastScroll = performance.now();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onResize = () => {
+      z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      kick();
     };
 
     place();
     window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
+    window.addEventListener("resize", onResize);
     const observer = new ResizeObserver(kick);
     observer.observe(sl);
     void document.fonts?.ready.then(kick);
     return () => {
       window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", kick);
+      window.removeEventListener("resize", onResize);
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };

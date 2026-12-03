@@ -74,7 +74,10 @@ export function createGlass(
   const frame = (ms: number) => {
     raf = 0;
     if (dead) return;
-    const k = (o.blur && o.blur() > 0.98 ? 0.5 : 1) * Math.min(1.3, window.devicePixelRatio || 1);
+    /* A phone draws the glass at a lower resolution: it is a soft wash, so the
+       difference is not visible, and the page has more room while it scrolls. */
+    const cap = window.innerWidth < 860 ? 0.8 : 1.3;
+    const k = (o.blur && o.blur() > 0.98 ? 0.5 : 1) * Math.min(cap, window.devicePixelRatio || 1);
     const w = (cv.clientWidth * k) | 0;
     const h = (cv.clientHeight * k) | 0;
     if (cv.width !== w || cv.height !== h) {
