@@ -3105,6 +3105,9 @@
   box-shadow: 0 14px 36px -8px rgb(23 24 28 / 0.4);
   isolation: isolate;
 }
+.tt-v2page .hero-widget[data-dismissed="true"] {
+  display: none;
+}
 .tt-v2page .hero-widget-clip {
   position: absolute;
   inset: 0;

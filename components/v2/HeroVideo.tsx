@@ -38,6 +38,8 @@ export function HeroVideo() {
   const [open, setOpen] = useState(false);
   /* The widget in the corner can be closed; it stays closed until the page reloads. */
   const [dismissed, setDismissed] = useState(false);
+  /* Read from the scroll loop, which must not re-subscribe when it changes. */
+  const dismissedRef = useRef(false);
   const docked = useRef(false);
 
   /* The card and popup are rendered inside the page's own wrapper, so the page's
@@ -102,6 +104,13 @@ export function HeroVideo() {
                     follow the scroll, so it cannot be left to the browser).
            docked — in the corner: fixed and anchored by CSS bottom/right, so
                     iOS's collapsing address bar cannot nudge it. */
+      /* Back at the top of the page: the widget comes back for the next scroll
+         down, even if it was closed. */
+      if (q <= 0 && dismissedRef.current) {
+        dismissedRef.current = false;
+        setDismissed(false);
+      }
+
       const next: Mode = q <= 0 ? "page" : q >= 1 ? "docked" : "flying";
       if (next !== mode) {
         mode = next;
@@ -216,7 +225,8 @@ export function HeroVideo() {
     const sync = () => {
       if (!document.hidden && !open) {
         void video.play().catch(() => {});
-        void wv?.play().catch(() => {});
+        if (dismissed) wv?.pause();
+        else void wv?.play().catch(() => {});
       } else {
         video.pause();
         wv?.pause();
@@ -225,7 +235,7 @@ export function HeroVideo() {
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
-  }, [root, open]);
+  }, [root, open, dismissed]);
 
   /* The play button is liquid glass: its backdrop bends at the rim like a lens.
      The bend is a displacement map drawn once here: neutral grey in the middle,
@@ -347,52 +357,56 @@ export function HeroVideo() {
               </div>
               {/* The small widget the video becomes: a portrait loop with a play
                   pill in the middle and the logo under a shade at the bottom. */}
-              {dismissed ? null : (
-                <div
-                  ref={widget}
-                  className="hero-widget"
-                  data-on="false"
-                  style={{ opacity: 0 }}
+              {/* Closing only hides it (it stays mounted so it keeps its place and
+                  comes straight back on the next trip down the page). */}
+              <div
+                ref={widget}
+                className="hero-widget"
+                data-on="false"
+                data-dismissed={dismissed ? "true" : "false"}
+                style={{ opacity: 0 }}
+              >
+                <video
+                  ref={widgetClip}
+                  className="hero-widget-clip"
+                  src="/v2/widget-demo.mp4?v=18s"
+                  poster="/v2/widget-demo-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                />
+                <span className="hero-widget-shade" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="hero-widget-play"
+                  aria-haspopup="dialog"
+                  onClick={() => setOpen(true)}
                 >
-                  <video
-                    ref={widgetClip}
-                    className="hero-widget-clip"
-                    src="/v2/widget-demo.mp4?v=18s"
-                    poster="/v2/widget-demo-poster.jpg"
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
+                  <Play
+                    size={14}
+                    strokeWidth={0}
+                    fill="currentColor"
                     aria-hidden="true"
                   />
-                  <span className="hero-widget-shade" aria-hidden="true" />
-                  <button
-                    type="button"
-                    className="hero-widget-play"
-                    aria-haspopup="dialog"
-                    onClick={() => setOpen(true)}
-                  >
-                    <Play
-                      size={14}
-                      strokeWidth={0}
-                      fill="currentColor"
-                      aria-hidden="true"
-                    />
-                    Watch 2min demo
-                  </button>
-                  <button
-                    type="button"
-                    className="hero-widget-close"
-                    aria-label="Close the video widget"
-                    onClick={() => setDismissed(true)}
-                  >
-                    <X size={14} strokeWidth={2.4} aria-hidden="true" />
-                  </button>
-                  <span className="hero-widget-logo" aria-hidden="true">
-                    <LogoSymbol size={22} />
-                  </span>
-                </div>
-              )}
+                  Watch 2min demo
+                </button>
+                <button
+                  type="button"
+                  className="hero-widget-close"
+                  aria-label="Close the video widget"
+                  onClick={() => {
+                    dismissedRef.current = true;
+                    setDismissed(true);
+                  }}
+                >
+                  <X size={14} strokeWidth={2.4} aria-hidden="true" />
+                </button>
+                <span className="hero-widget-logo" aria-hidden="true">
+                  <LogoSymbol size={22} />
+                </span>
+              </div>
               {open ? <VideoPopup onClose={close} /> : null}
             </>,
             root,
