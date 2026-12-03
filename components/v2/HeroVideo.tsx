@@ -54,6 +54,10 @@ export function HeroVideo() {
     let frame = 0;
     /* The page's zoom, read once (and again on resize), not on every frame. */
     let z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    type Mode = "page" | "flying" | "docked";
+    let mode: Mode = "flying";
+    /* The page-space origin of the boxes while they are part of the page. */
+    let originAt: { x: number; y: number } | null = null;
 
     const place = () => {
       /* Layout px are zoomed px (the site zooms <body>); rects are screen px. */
@@ -86,12 +90,60 @@ export function HeroVideo() {
       const w = w0 + (w1 - w0) * e;
       const h = h0 + (h1 - h0) * e;
       const radius = 16 + ((narrow ? 18 : 24) - 16) * e;
-      const place3d = `translate3d(${x}px, ${y}px, 0)`;
-      for (const box of [el, widget.current]) {
+      const boxes = [el, widget.current];
+
+      /* Three ways of holding the box, so the browser, not this script, does
+         the moving whenever it can. On an iPhone the page scrolls on its own
+         thread and a script always lags it by a frame or more; a box placed by
+         script then wobbles against the page, which is the flicker.
+           page   — still on its slot: the box is part of the page (absolute),
+                    so it scrolls with it exactly, whatever the script is doing.
+           flying — mid-move: fixed and placed every frame (the move has to
+                    follow the scroll, so it cannot be left to the browser).
+           docked — in the corner: fixed and anchored by CSS bottom/right, so
+                    iOS's collapsing address bar cannot nudge it. */
+      const next: Mode = q <= 0 ? "page" : q >= 1 ? "docked" : "flying";
+      if (next !== mode) {
+        mode = next;
+        for (const box of boxes) {
+          if (!box) continue;
+          box.style.position = next === "page" ? "absolute" : "";
+          if (next === "docked") {
+            box.style.left = "auto";
+            box.style.top = "auto";
+            box.style.right = `${narrow ? 12 : 24}px`;
+            box.style.bottom = `${narrow ? 12 : 24}px`;
+          } else {
+            box.style.left = "";
+            box.style.top = "";
+            box.style.right = "";
+            box.style.bottom = "";
+          }
+        }
+        originAt = null;
+      }
+
+      let transform: string;
+      if (mode === "docked") {
+        transform = "none";
+      } else if (mode === "page") {
+        /* Where the box would sit with no transform, in page coordinates. */
+        if (!originAt) {
+          el.style.transform = "none";
+          const o = el.getBoundingClientRect();
+          originAt = { x: o.left + window.scrollX, y: o.top + window.scrollY };
+        }
+        const px = (r.left + window.scrollX - originAt.x) / z;
+        const py = (r.top + window.scrollY - originAt.y) / z;
+        transform = `translate3d(${px}px, ${py}px, 0)`;
+      } else {
+        transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+      for (const box of boxes) {
         if (!box) continue;
         box.style.width = `${w}px`;
         box.style.height = `${h}px`;
-        box.style.transform = place3d;
+        if (box.style.transform !== transform) box.style.transform = transform;
         box.style.borderRadius = `${radius}px`;
       }
       el.dataset.docked = e > 0.98 ? "true" : "false";
@@ -134,6 +186,7 @@ export function HeroVideo() {
     };
     const onResize = () => {
       z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      originAt = null;
       kick();
     };
 
