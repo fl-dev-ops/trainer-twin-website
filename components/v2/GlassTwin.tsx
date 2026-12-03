@@ -107,7 +107,6 @@ export function GlassTwin() {
 
     let melt = 0;
     let top = 96;
-    let drop = 0;
     let edge = 24;
     let round = 28;
     let gapTop = 24;
@@ -176,13 +175,22 @@ export function GlassTwin() {
           getComputedStyle(head.parentElement as HTMLElement).rowGap,
         ) || 32;
       const small = window.innerWidth / z <= 860;
+      /* Closed, the card is the content plus the same breathing room above and
+         below, centred on the screen. */
       const panel =
         head.offsetHeight + gap + cards.offsetHeight + (small ? 64 : 112);
       sec.style.setProperty("--gt-open-p", opened || "0");
-      top = Math.max(small ? 72 : 90, Math.round((vh - panel) / 2));
-      /* A little below centre, so the hero's video, which hangs over the top of
-         this section, has room above the panel. */
-      drop = small ? 24 : 44;
+      top = Math.max(24, Math.round((vh - panel) / 2));
+      /* The section reaches up behind the hero by the card's own top inset, less
+         the gap it should keep from the hero, so there is no empty band between
+         the two while the card is centred when it pins. */
+      sec.style.setProperty("--gt-lift", `${Math.max(0, top - gapTop)}px`);
+      /* The cards run wider than the column the card sits in; keep them off its
+         edges. */
+      if (!phone) {
+        const roomy = (window.innerWidth / z - cards.offsetWidth) / 2 - 40;
+        edge = Math.max(24, Math.min(edge, roomy));
+      }
     };
 
     const paint = () => {
@@ -206,7 +214,7 @@ export function GlassTwin() {
       /* Closed, the panel is a card: rounded on all four corners, set in from the
          sides and a little below the hero (which now ends under its whole video).
          Scrolling grows it out to the screen. On a phone it stays full width. */
-      box.style.clipPath = `inset(${gapTop * c}px ${edge * c}px ${(top - drop) * c}px round ${round * c}px)`;
+      box.style.clipPath = `inset(${top * c}px ${edge * c}px ${top * c}px round ${round * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };

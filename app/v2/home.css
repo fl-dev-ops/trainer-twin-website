@@ -2174,6 +2174,9 @@
 .tt-v2page .gt {
   position: relative;
   height: var(--gt-h, 210vh);
+  /* Reaches up behind the hero (which is painted above it) by the card's own
+     top inset, so the centred card still starts just under the hero. */
+  margin-top: calc(-1 * var(--gt-lift, 0px));
   background: #f7f7f7;
   --gt-open-p: 0;
 }
