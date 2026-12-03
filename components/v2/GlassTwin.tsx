@@ -110,6 +110,7 @@ export function GlassTwin() {
     let drop = 0;
     let edge = 24;
     let round = 28;
+    let gapTop = 24;
     let frame = 0;
 
     const glass = createGlass(
@@ -151,6 +152,7 @@ export function GlassTwin() {
       const phone = window.innerWidth / z <= 860;
       if (phone) edge = 0;
       round = phone ? 0 : 28;
+      gapTop = phone ? 0 : 24;
       /* Natural height of each list, so it can open from nothing to that. */
       lists.current.forEach((el) => {
         if (!el) return;
@@ -201,11 +203,10 @@ export function GlassTwin() {
         : SOFT + (1 - SOFT) * ease((q - 0.005) / 0.18);
       glass?.draw();
 
-      /* Closed, the panel reaches right up to the top of the section, so the
-         hero's video card hangs over its upper part and there is no empty band
-         between the hero and the panel. Its top corners are square, flush with the
-         hero's edge; its bottom still sits just under the cards. Scrolling grows the sides and bottom out to the screen. */
-      box.style.clipPath = `inset(0px ${edge * c}px ${(top - drop) * c}px round 0 0 ${round * c}px ${round * c}px)`;
+      /* Closed, the panel is a card: rounded on all four corners, set in from the
+         sides and a little below the hero (which now ends under its whole video).
+         Scrolling grows it out to the screen. On a phone it stays full width. */
+      box.style.clipPath = `inset(${gapTop * c}px ${edge * c}px ${(top - drop) * c}px round ${round * c}px)`;
       box.style.opacity = String(1 - out);
       sec.style.setProperty("--gt-open-p", String(open));
     };
