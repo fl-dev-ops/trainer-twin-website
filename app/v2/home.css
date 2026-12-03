@@ -2426,14 +2426,14 @@
 .tt-v2page .hero--centered .hero-v3-inner {
   padding-bottom: 0;
 }
-/* The wrapper is exactly half the video's height at any width (32:9 against
-   the video's 16:9), and the video hangs out of its bottom, so the hero ends
-   on the video's middle line. */
+/* The wrapper is exactly the video's height at any width (16:9, the video's
+   own), with the same 44px of dark below it as above, so the whole video sits
+   on the dark hero and the hero ends under it. */
 .tt-v2page .hero--centered .hero-v3-media {
   position: relative;
-  aspect-ratio: 32 / 9;
+  aspect-ratio: 16 / 9;
   margin-top: 44px;
-  margin-bottom: 0;
+  margin-bottom: 44px;
 }
 .tt-v2page .hero--centered .hero-v3-media .hero-video-slot {
   position: absolute;
