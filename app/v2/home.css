@@ -3895,7 +3895,7 @@
 /* ---- the steps */
 .tt-v2page .uc-list {
   min-height: 0;
-  gap: 6px;
+  gap: 16px;
   justify-content: center;
 }
 .tt-v2page .uc-step-head {
