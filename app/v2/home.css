@@ -3971,9 +3971,9 @@
 }
 .tt-v2page .uc-step-title {
   margin: 0;
-  padding: 14px 0 18px;
-  font-size: 26px;
-  line-height: 1.22;
+  padding: 12px 0 16px;
+  font-size: 18px;
+  line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #fff;
@@ -4157,7 +4157,6 @@
     top: auto;
     bottom: -22px;
   }
-  .tt-v2page .uc-step-title { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-v2page .uc-note { animation: none; }
