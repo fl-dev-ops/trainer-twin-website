@@ -2379,8 +2379,8 @@
   margin: 0;
   padding: 18px 0;
   border-top: 1px solid #ececec;
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
   color: var(--tt-text-primary);
 }
