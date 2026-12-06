@@ -3976,7 +3976,7 @@
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: rgb(255 255 255 / 0.72);
   text-wrap: balance;
 }
 /* The line down the open step: it fills across that step's stretch of the
