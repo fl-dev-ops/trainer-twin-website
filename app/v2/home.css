@@ -2365,10 +2365,10 @@
 .tt-v2page .gt-can small {
   display: block;
   margin-top: 2px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 19px;
   font-weight: 400;
-  color: var(--tt-text-secondary);
+  color: #85868b;
 }
 
 .tt-v2page .gt-foot {
