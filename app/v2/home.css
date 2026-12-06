@@ -828,11 +828,7 @@
    down to white, and the aurora fades in from nothing at the top (it used to
    start at full strength) so the colour seems to rise out of the grey. */
 .tt-v2page #modes {
-  background: linear-gradient(
-    to bottom,
-    var(--tt-surface-sunken) 0,
-    #fff 540px
-  );
+  background: var(--tt-night);
 }
 /* Taller (320px -> 480px) and at 80% of the strength it had (0.5 -> 0.4). */
 .tt-v2page #modes .sec-aurora {
@@ -3861,23 +3857,25 @@
   background-size: 48px 48px;
 }
 
-/* ================================================= use cases: the pinned walk
-   On a wide screen the list and the screen pin and the scroll walks through the
-   five (the track's height is set from the script: the screen, plus a stretch of
-   scrolling for each use case after the first). A rail down the list fills as
-   you go, the open row carries a line that fills across its own stretch, and a
-   small card floats beside the screen once its messages have landed.
-   The section clips instead of hiding its overflow: a hidden overflow would make
-   it a scroll container and take the pin away. */
+/* ================================================= use cases: the walkthrough
+   A night band. On the left the five, numbered; the open one carries a pill and
+   opens out into its sentence, with a line down its side that fills across its
+   stretch of the scroll. On the right a warm stage holds the product screen, a
+   card floats over its edge once the messages have landed, and pause and
+   replay sit in its corner.
+   On a wide screen the whole thing pins and the scroll walks through the five
+   (the track's height is set from the script). The section clips instead of
+   hiding its overflow: a hidden overflow would make it a scroll container and
+   take the pin away. */
 .tt-v2page #modes {
   overflow: clip;
+}
+.tt-v2page #modes .head p {
+  color: var(--tt-on-night-2);
 }
 .tt-v2page .uc-walk {
   position: relative;
   margin-top: var(--tt-space-10, 40px);
-}
-.tt-v2page .uc-pin .uc {
-  margin-top: 0;
 }
 .tt-v2page .uc-walk[data-pinned="true"] {
   height: var(--uc-track);
@@ -3886,97 +3884,215 @@
   position: sticky;
   top: var(--uc-top, 96px);
 }
+.tt-v2page .uc-pin .uc {
+  --stage-h: 540px;
+  margin-top: 0;
+  grid-template-columns: minmax(0, 380px) minmax(0, 660px);
+  column-gap: 64px;
+  align-items: center;
+}
 
+/* ---- the steps */
 .tt-v2page .uc-list {
-  position: relative;
+  min-height: 0;
+  gap: 6px;
+  justify-content: center;
 }
-.tt-v2page .uc-item {
-  position: relative;
+.tt-v2page .uc-step-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: background-color 220ms var(--ease-out), opacity 220ms var(--ease-out);
 }
-.tt-v2page .uc-rail {
-  display: none;
+@media (hover: hover) and (pointer: fine) {
+  .tt-v2page .uc-step[data-on="false"] .uc-step-head:hover { opacity: 1; }
+}
+.tt-v2page .uc-step-head:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.tt-v2page .uc-step[data-on="true"] .uc-step-head {
+  opacity: 1;
+  background: rgb(255 255 255 / 0.12);
+}
+.tt-v2page .uc-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  color: rgb(255 255 255 / 0.55);
+  transition: color 220ms var(--ease-out);
+}
+.tt-v2page .uc-num svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.tt-v2page .uc-step[data-on="true"] .uc-num {
+  color: #ff6a2b;
+}
+.tt-v2page .uc-name {
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* The open step's sentence: an accordion, the one place a height change is the
+   right tool. */
+.tt-v2page .uc-step-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-out);
+}
+.tt-v2page .uc-step[data-on="true"] .uc-step-body {
+  grid-template-rows: 1fr;
+}
+.tt-v2page .uc-step-inner {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding-left: 50px;
+}
+.tt-v2page .uc-step-inner > * {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.tt-v2page .uc-step[data-on="true"] .uc-step-inner > * {
+  opacity: 1;
+}
+.tt-v2page .uc-step-title {
+  margin: 0;
+  padding: 14px 0 18px;
+  font-size: 26px;
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+/* The line down the open step: it fills across that step's stretch of the
+   scroll (pinned), or holds full (not pinned). */
+.tt-v2page .uc-step-line {
   position: absolute;
-  left: -20px;
-  top: 14px;
-  bottom: 14px;
+  left: 25px;
+  top: 8px;
+  bottom: 8px;
   width: 2px;
   border-radius: 2px;
-  background: rgb(23 24 28 / 0.09);
+  background: rgb(255 255 255 / 0.14);
 }
-.tt-v2page .uc-walk[data-pinned="true"] .uc-rail {
-  display: block;
-}
-.tt-v2page .uc-rail-fill {
+.tt-v2page .uc-step-fill {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #f26a2e;
+  background: #fff;
   transform-origin: 50% 0;
-  transform: scaleY(var(--uc-p, 0));
-  will-change: transform;
+  transform: scaleY(1);
 }
-/* The open row's own stretch, filling left to right along its foot. */
-.tt-v2page .uc-walk[data-pinned="true"] .uc-item[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: #f26a2e;
-  opacity: 0.85;
-  transform-origin: 0 50%;
-  transform: scaleX(var(--uc-sp, 0));
+.tt-v2page .uc-walk[data-pinned="true"] .uc-step-fill {
+  transform: scaleY(max(0.04, var(--uc-sp, 0)));
 }
 
-/* A soft orange-and-blue glow behind the screen. A gradient, not a blur: stacked
-   blurred layers flicker on iPhone. */
-.tt-v2page .uc-stage {
+/* ---- the stage */
+.tt-v2page .uc-pin .uc-stage {
+  position: relative;
   isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  height: var(--stage-h);
+  border-radius: 28px;
+  overflow: visible;
+  /* The page's own light: the hero's orange from one corner and its blue from
+     the other, on the near-black ground, with the same square grid over it. */
+  background:
+    radial-gradient(70% 65% at 8% 100%, rgb(235 107 61 / 0.9), transparent 72%),
+    radial-gradient(60% 55% at 100% 4%, rgb(77 115 237 / 0.75), transparent 72%),
+    radial-gradient(45% 40% at 92% 100%, rgb(77 115 237 / 0.25), transparent 72%),
+    linear-gradient(180deg, #1d1e23 0%, #141518 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
 }
-.tt-v2page .uc-stage::before {
+.tt-v2page .uc-pin .uc-stage::before {
   content: "";
   position: absolute;
-  inset: -64px -56px;
+  inset: 0;
   z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(60% 70% at 18% 20%, rgb(246 196 163 / 0.75), transparent 70%),
-    radial-gradient(55% 70% at 88% 84%, rgb(188 205 247 / 0.8), transparent 70%);
-  /* Fades out well inside its own box, so no edge ever shows. */
-  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 100%);
+  background-image:
+    linear-gradient(to right, rgb(198 198 198 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(198 198 198 / 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse at center, transparent 30%, #000 100%);
 }
+.tt-v2page .uc-screen-box {
+  position: relative;
+  width: 440px;
+  height: 434px;
+}
+.tt-v2page .uc-ctrl {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  display: flex;
+  gap: 4px;
+}
+.tt-v2page .uc-ctrl button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.tt-v2page .uc-ctrl button:hover { opacity: 1; background: rgb(255 255 255 / 0.1); }
+.tt-v2page .uc-ctrl button[aria-pressed="true"] { opacity: 1; background: rgb(255 255 255 / 0.12); }
+.tt-v2page .uc-ctrl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* The card that floats beside the screen. */
+/* The card that floats over the screen's right edge once its messages land. */
 .tt-v2page .uc-note {
   position: absolute;
   z-index: 3;
-  right: 20px;
-  top: -28px;
+  right: -96px;
+  top: 40%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  max-width: 250px;
-  padding: 10px 16px 10px 10px;
-  border-radius: 16px;
-  background: rgb(255 255 255 / 0.95);
+  gap: 12px;
+  max-width: 260px;
+  padding: 14px 20px 14px 14px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.96);
   box-shadow:
-    0 0 0 1px rgb(23 24 28 / 0.07),
+    0 0 0 1px rgb(23 24 28 / 0.06),
     0 1px 2px rgb(23 24 28 / 0.06),
-    0 8px 18px -4px rgb(23 24 28 / 0.1),
-    0 22px 40px -14px rgb(23 24 28 / 0.18);
-  opacity: 0;
-  animation: uc-note-in 560ms var(--ease-out) 2600ms both;
+    0 12px 24px rgb(23 24 28 / 0.12),
+    0 28px 48px rgb(23 24 28 / 0.18);
+  animation: uc-note-in 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms both;
   pointer-events: none;
 }
 .tt-v2page .uc-note-orb {
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 28%, #f7b1de 0%, #bd84f4 52%, #7d5cf0 100%);
   color: #fff;
@@ -3987,33 +4103,65 @@
   min-width: 0;
 }
 .tt-v2page .uc-note-tx b {
-  font-size: 13.5px;
-  line-height: 18px;
+  font-size: 14.5px;
+  line-height: 19px;
   font-weight: 600;
   color: #1c1b1b;
 }
 .tt-v2page .uc-note-tx small {
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--tt-text-secondary);
+  font-size: 12.5px;
+  line-height: 17px;
+  color: #6b6a67;
 }
 @keyframes uc-note-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(6px); }
+  from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+  45% { opacity: 1; filter: none; }
   to { opacity: 1; transform: none; filter: none; }
 }
-@media (max-width: 1100px) {
-  .tt-v2page .uc-rail { left: -12px; }
+/* While paused, everything on the stage holds where it is. */
+.tt-v2page .uc-stage:has(.uc-ctrl button[aria-pressed="true"]) * {
+  animation-play-state: paused !important;
+}
+
+/* The invitation at the foot, on the night band. */
+.tt-v2page #modes .uc-idea {
+  width: min(100%, 1104px);
+  margin-top: 40px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+@media (max-width: 1180px) {
+  .tt-v2page .uc-pin .uc {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    column-gap: 40px;
+  }
+  .tt-v2page .uc-note { right: -40px; }
 }
 @media (max-width: 900px) {
-  .tt-v2page .uc-note {
-    right: 10px;
-    top: -20px;
+  .tt-v2page .uc-pin .uc {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
   }
-  .tt-v2page .uc-stage::before { inset: -30px -20px; }
+  .tt-v2page .uc-pin .uc-stage {
+    height: auto;
+    width: 100%;
+    padding: 64px 16px 36px;
+  }
+  .tt-v2page .uc-screen-box {
+    width: min(100%, 440px);
+    height: 380px;
+  }
+  .tt-v2page .uc-note {
+    right: 8px;
+    top: auto;
+    bottom: -22px;
+  }
+  .tt-v2page .uc-step-title { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tt-v2page .uc-note {
-    animation: none;
-    opacity: 1;
-  }
+  .tt-v2page .uc-note { animation: none; }
+  .tt-v2page .uc-step-body,
+  .tt-v2page .uc-step-inner > *,
+  .tt-v2page .uc-step-head { transition: none; }
 }

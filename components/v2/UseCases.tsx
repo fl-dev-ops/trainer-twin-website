@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Aurora } from "@/components/Aurora";
 import { LogoSymbol } from "@/components/Logo";
 import { SpecularButton } from "./SpecularButton";
 
@@ -338,6 +337,9 @@ export function UseCases() {
   const holdUntil = useRef(0);
   const [still, setStill] = useState(false);
   const [pinned, setPinned] = useState(false);
+  /* Pause holds the screen where it is; replay plays the open one again. */
+  const [paused, setPaused] = useState(false);
+  const [replay, setReplay] = useState(0);
   /* Where the pin starts and how far the scroll runs, in the page's own (zoomed) pixels. */
   const geo = useRef({ on: false, top: 96, travel: 1 });
 
@@ -393,7 +395,6 @@ export function UseCases() {
       const r = tr.getBoundingClientRect();
       const q = clamp((geo.current.top - r.top / z) / geo.current.travel);
       const idx = Math.min(CASES.length - 1, Math.floor(q * CASES.length));
-      sec.style.setProperty("--uc-p", q.toFixed(4));
       sec.style.setProperty("--uc-sp", (q * CASES.length - idx).toFixed(4));
       if (idx !== last) {
         last = idx;
@@ -422,34 +423,32 @@ export function UseCases() {
     };
   }, []);
 
-  /* The messages of the open use case arrive one after another. A new choice
-     cancels the old ones, so switching mid-way never mixes the two. */
+  /* A new use case, or a replay, starts the screen from the top. */
+  useEffect(() => {
+    setShown(still ? CASES[cur].lines.length : 0);
+  }, [cur, still, replay]);
+
+  /* Then its messages arrive one after another, holding while paused. */
   useEffect(() => {
     const total = CASES[cur].lines.length;
-    if (still) {
-      setShown(total);
-      return;
-    }
-    setShown(0);
-    const timers: number[] = [];
-    for (let k = 1; k <= total; k++) {
-      timers.push(window.setTimeout(() => setShown(k), FIRST_MS + (k - 1) * GAP_MS));
-    }
-    return () => timers.forEach(clearTimeout);
-  }, [cur, still]);
+    if (still || paused || shown >= total) return;
+    const t = window.setTimeout(() => setShown((k) => k + 1), shown === 0 ? FIRST_MS : GAP_MS);
+    return () => window.clearTimeout(t);
+  }, [cur, shown, still, paused, replay]);
 
   /* Then the next use case takes over, unless someone has just picked one.
      Pinned, the scroll decides instead. */
   useEffect(() => {
-    if (still || !visible || pinned) return;
+    if (still || !visible || pinned || paused) return;
     const id = window.setInterval(() => {
       if (Date.now() < holdUntil.current) return;
       setCur((c) => (c + 1) % CASES.length);
     }, ROTATE_MS);
     return () => window.clearInterval(id);
-  }, [still, visible, pinned]);
+  }, [still, visible, pinned, paused]);
 
   const pick = (i: number) => {
+    setPaused(false);
     if (geo.current.on && track.current) {
       /* Pinned: scroll to the middle of that use case's stretch. */
       const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
@@ -464,17 +463,10 @@ export function UseCases() {
   };
 
   const item = CASES[cur];
+  const done = shown >= item.lines.length;
 
   return (
-    <section ref={section} className="sec sec--aurora" id="modes" aria-labelledby="modes-h">
-      <Aurora
-        className="sec-aurora"
-        colorStops={["--tt-blue-300", "--tt-primary-subtle", "--tt-primary"]}
-        blend={0.78}
-        amplitude={0.65}
-        speed={0.32}
-        lightMode
-      />
+    <section ref={section} className="sec tt-night" id="modes" aria-labelledby="modes-h">
       <div className="wrap">
         <div className="head" data-reveal>
           <span className="eyebrow">Use cases</span>
@@ -486,43 +478,72 @@ export function UseCases() {
           <div ref={pinBox} className="uc-pin">
             <div className="uc" data-reveal data-reveal-delay="100">
               <div className="uc-list" role="tablist" aria-label="Ways coaches use their twins">
-                <span className="uc-rail" aria-hidden="true">
-                  <span className="uc-rail-fill" />
-                </span>
                 {CASES.map((c, i) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="tab"
-                    id={`uc-tab-${c.id}`}
-                    aria-selected={i === cur}
-                    aria-controls="uc-screen"
-                    className="uc-item"
-                    onClick={() => pick(i)}
-                  >
-                    <span className="uc-ic">{c.icon}</span>
-                    <span className="uc-tx">
-                      <b>{c.title}</b>
-                      <span className="uc-more">
-                        <span>{c.body}</span>
-                      </span>
-                    </span>
-                  </button>
+                  <div key={c.id} className="uc-step" data-on={i === cur ? "true" : "false"}>
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`uc-tab-${c.id}`}
+                      aria-selected={i === cur}
+                      aria-controls="uc-screen"
+                      className="uc-step-head"
+                      onClick={() => pick(i)}
+                    >
+                      <span className="uc-num" aria-hidden="true">{c.icon}</span>
+                      <span className="uc-name">{c.title}</span>
+                    </button>
+                    <div className="uc-step-body">
+                      <div className="uc-step-inner">
+                        <span className="uc-step-line" aria-hidden="true">
+                          <span className="uc-step-fill" />
+                        </span>
+                        <p className="uc-step-title">{c.body}</p>
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
 
               <div className="uc-stage" id="uc-screen" role="tabpanel" aria-labelledby={`uc-tab-${item.id}`}>
-                <div className="uc-swap">
-                  <Screen item={item} shown={shown} />
-                </div>
-                <div key={item.id} className="uc-note" aria-hidden="true">
-                  <span className="uc-note-orb">
-                    <LogoSymbol size={15} />
-                  </span>
-                  <span className="uc-note-tx">
-                    <b>{item.note.k}</b>
-                    <small>{item.note.s}</small>
-                  </span>
+                {still ? null : (
+                  <div className="uc-ctrl">
+                    <button
+                      type="button"
+                      aria-label={paused ? "Play" : "Pause"}
+                      aria-pressed={paused}
+                      onClick={() => setPaused((p) => !p)}
+                    >
+                      {paused
+                        ? glyph(<path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none" />, 16)
+                        : glyph(<path d="M9 6v12M15 6v12" strokeWidth={2.4} />, 16)}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Play this again"
+                      onClick={() => {
+                        setPaused(false);
+                        setReplay((k) => k + 1);
+                      }}
+                    >
+                      {glyph(<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" />, 16)}
+                    </button>
+                  </div>
+                )}
+                <div className="uc-screen-box">
+                  <div className="uc-swap">
+                    <Screen item={item} shown={shown} />
+                  </div>
+                  {done ? (
+                    <div key={`${item.id}-${replay}`} className="uc-note" aria-hidden="true">
+                      <span className="uc-note-orb">
+                        <LogoSymbol size={15} />
+                      </span>
+                      <span className="uc-note-tx">
+                        <b>{item.note.k}</b>
+                        <small>{item.note.s}</small>
+                      </span>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </div>
