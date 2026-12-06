@@ -65,6 +65,8 @@ type Case = {
   on?: "mic" | "clip";
   left?: string;
   lines: Line[];
+  /** The small card that floats beside the screen once its messages have landed. */
+  note: { k: string; s: string };
 };
 
 const CASES: Case[] = [
@@ -82,6 +84,7 @@ const CASES: Case[] = [
       { kind: "sys", text: "Thinking…" },
       { kind: "tw", text: "Because people listen better once they’ve said their problem out loud. That’s step one of the method in module 3." },
     ],
+    note: { k: "Answered in your words", s: "From your course, module 3" },
   },
   {
     id: "live",
@@ -97,6 +100,7 @@ const CASES: Case[] = [
       { kind: "tw", text: "Let the silence sit, then ask one open question." },
       { kind: "clip", text: "Masterclass recording · from 42:10" },
     ],
+    note: { k: "Doubts cleared that evening", s: "With your masterclass recording behind it" },
   },
   {
     id: "role",
@@ -110,6 +114,7 @@ const CASES: Case[] = [
       { kind: "me", text: "I understand. Can I ask what’s included in theirs?" },
       { kind: "db", text: "Debrief: good question. Next time, acknowledge the concern first, then ask." },
     ],
+    note: { k: "Debrief in your method", s: "After every practice conversation" },
   },
   {
     id: "deal",
@@ -125,6 +130,7 @@ const CASES: Case[] = [
       { kind: "me", text: "They went quiet after my proposal. What should I send?" },
       { kind: "tw", text: "Check in on their timeline, not the decision: “When are you hoping to have this in place?”" },
     ],
+    note: { k: "Next move, ready to send", s: "Read from the chat they shared" },
   },
   {
     id: "money",
@@ -138,8 +144,11 @@ const CASES: Case[] = [
       { kind: "me", text: "Hi! I’ve topped up 30 minutes. Can we practise my pricing conversation?" },
       { kind: "tw", text: "Great, let’s start. I’ll play your buyer." },
     ],
+    note: { k: "Paid straight to you", s: "Learners top up minutes as they go" },
   },
 ];
+
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
 const SCENARIOS = [
   { who: "Buyer", title: "Price objection", text: "The buyer says your quote is too high." },
@@ -147,7 +156,9 @@ const SCENARIOS = [
   { who: "Team member", title: "Difficult team member", text: "Give feedback without losing them." },
 ];
 
-/** How long each use case stays up before the next one takes over. */
+/** Scrolling distance, as a share of the screen's height, that each use case holds the pin for. */
+const STEP_VH = 0.5;
+/** How long each use case stays up before the next one takes over (when the section is not pinned). */
 const ROTATE_MS = 8000;
 /** After a visitor picks one, stay on it this long. */
 const HOLD_MS = 16000;
@@ -308,16 +319,27 @@ function Screen({ item, shown }: { item: Case; shown: number }) {
 
 /**
  * "What coaches are exploring with their twins": five ways in, and the product
- * screen for whichever one is chosen. They take turns on their own, a click
- * picks one, and each screen plays out in a few short messages.
+ * screen for whichever one is chosen.
+ *
+ * On a wide screen the list and the screen pin while you scroll, and the
+ * scroll itself walks through the five: each one holds for a stretch, a rail
+ * down the list fills as you go, and a small card floats beside the screen once
+ * its messages have landed. A click on a row scrolls to it. On a phone, a
+ * short screen, or with reduced motion nothing pins: the five take turns on
+ * their own and a tap picks one.
  */
 export function UseCases() {
   const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const pinBox = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
   const [shown, setShown] = useState(0);
   const [visible, setVisible] = useState(false);
   const holdUntil = useRef(0);
   const [still, setStill] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  /* Where the pin starts and how far the scroll runs, in the page's own (zoomed) pixels. */
+  const geo = useRef({ on: false, top: 96, travel: 1 });
 
   useEffect(() => {
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -330,6 +352,74 @@ export function UseCases() {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.3 });
     observer.observe(el);
     return () => observer.disconnect();
+  }, []);
+
+  /* The pin: the scroll position picks the use case. */
+  useEffect(() => {
+    const sec = section.current;
+    const tr = track.current;
+    const box = pinBox.current;
+    if (!sec || !tr || !box) return;
+    const wide = window.matchMedia("(min-width: 901px) and (min-height: 560px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const zoom = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
+    let frame = 0;
+    let last = -1;
+
+    const measure = () => {
+      const z = zoom();
+      const on = wide.matches && !reduced.matches;
+      geo.current.on = on;
+      setPinned(on);
+      if (!on) {
+        sec.style.removeProperty("--uc-track");
+        sec.style.removeProperty("--uc-top");
+        last = -1;
+        return;
+      }
+      const vh = window.innerHeight / z;
+      const h = box.offsetHeight;
+      const step = Math.max(240, Math.round(vh * STEP_VH));
+      geo.current.top = Math.max(88, Math.round((vh - h) / 2));
+      geo.current.travel = step * (CASES.length - 1);
+      sec.style.setProperty("--uc-top", `${geo.current.top}px`);
+      sec.style.setProperty("--uc-track", `${h + geo.current.travel}px`);
+    };
+
+    const paint = () => {
+      frame = 0;
+      if (!geo.current.on) return;
+      const z = zoom();
+      const r = tr.getBoundingClientRect();
+      const q = clamp((geo.current.top - r.top / z) / geo.current.travel);
+      const idx = Math.min(CASES.length - 1, Math.floor(q * CASES.length));
+      sec.style.setProperty("--uc-p", q.toFixed(4));
+      sec.style.setProperty("--uc-sp", (q * CASES.length - idx).toFixed(4));
+      if (idx !== last) {
+        last = idx;
+        setCur(idx);
+      }
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const onResize = () => {
+      measure();
+      kick();
+    };
+
+    measure();
+    paint();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", onResize);
+    wide.addEventListener("change", onResize);
+    void document.fonts?.ready.then(onResize);
+    return () => {
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", onResize);
+      wide.removeEventListener("change", onResize);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   /* The messages of the open use case arrive one after another. A new choice
@@ -348,17 +438,27 @@ export function UseCases() {
     return () => timers.forEach(clearTimeout);
   }, [cur, still]);
 
-  /* Then the next use case takes over, unless someone has just picked one. */
+  /* Then the next use case takes over, unless someone has just picked one.
+     Pinned, the scroll decides instead. */
   useEffect(() => {
-    if (still || !visible) return;
+    if (still || !visible || pinned) return;
     const id = window.setInterval(() => {
       if (Date.now() < holdUntil.current) return;
       setCur((c) => (c + 1) % CASES.length);
     }, ROTATE_MS);
     return () => window.clearInterval(id);
-  }, [still, visible]);
+  }, [still, visible, pinned]);
 
   const pick = (i: number) => {
+    if (geo.current.on && track.current) {
+      /* Pinned: scroll to the middle of that use case's stretch. */
+      const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      const r = track.current.getBoundingClientRect();
+      const now = (geo.current.top - r.top / z) / geo.current.travel;
+      const want = (i + 0.5) / CASES.length;
+      window.scrollBy({ top: (want - now) * geo.current.travel * z, behavior: still ? "auto" : "smooth" });
+      return;
+    }
     holdUntil.current = Date.now() + HOLD_MS;
     setCur(i);
   };
@@ -382,33 +482,49 @@ export function UseCases() {
           <p>These are the ways coaches, trainers and professors are exploring their twins with us.</p>
         </div>
 
-        <div className="uc" data-reveal data-reveal-delay="100">
-          <div className="uc-list" role="tablist" aria-label="Ways coaches use their twins">
-            {CASES.map((c, i) => (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                id={`uc-tab-${c.id}`}
-                aria-selected={i === cur}
-                aria-controls="uc-screen"
-                className="uc-item"
-                onClick={() => pick(i)}
-              >
-                <span className="uc-ic">{c.icon}</span>
-                <span className="uc-tx">
-                  <b>{c.title}</b>
-                  <span className="uc-more">
-                    <span>{c.body}</span>
-                  </span>
+        <div ref={track} className="uc-walk" data-pinned={pinned ? "true" : "false"}>
+          <div ref={pinBox} className="uc-pin">
+            <div className="uc" data-reveal data-reveal-delay="100">
+              <div className="uc-list" role="tablist" aria-label="Ways coaches use their twins">
+                <span className="uc-rail" aria-hidden="true">
+                  <span className="uc-rail-fill" />
                 </span>
-              </button>
-            ))}
-          </div>
+                {CASES.map((c, i) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="tab"
+                    id={`uc-tab-${c.id}`}
+                    aria-selected={i === cur}
+                    aria-controls="uc-screen"
+                    className="uc-item"
+                    onClick={() => pick(i)}
+                  >
+                    <span className="uc-ic">{c.icon}</span>
+                    <span className="uc-tx">
+                      <b>{c.title}</b>
+                      <span className="uc-more">
+                        <span>{c.body}</span>
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
 
-          <div className="uc-stage" id="uc-screen" role="tabpanel" aria-labelledby={`uc-tab-${item.id}`}>
-            <div className="uc-swap">
-              <Screen item={item} shown={shown} />
+              <div className="uc-stage" id="uc-screen" role="tabpanel" aria-labelledby={`uc-tab-${item.id}`}>
+                <div className="uc-swap">
+                  <Screen item={item} shown={shown} />
+                </div>
+                <div key={item.id} className="uc-note" aria-hidden="true">
+                  <span className="uc-note-orb">
+                    <LogoSymbol size={15} />
+                  </span>
+                  <span className="uc-note-tx">
+                    <b>{item.note.k}</b>
+                    <small>{item.note.s}</small>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -3860,3 +3860,160 @@
     linear-gradient(to bottom, rgb(23 24 28 / 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* ================================================= use cases: the pinned walk
+   On a wide screen the list and the screen pin and the scroll walks through the
+   five (the track's height is set from the script: the screen, plus a stretch of
+   scrolling for each use case after the first). A rail down the list fills as
+   you go, the open row carries a line that fills across its own stretch, and a
+   small card floats beside the screen once its messages have landed.
+   The section clips instead of hiding its overflow: a hidden overflow would make
+   it a scroll container and take the pin away. */
+.tt-v2page #modes {
+  overflow: clip;
+}
+.tt-v2page .uc-walk {
+  position: relative;
+  margin-top: var(--tt-space-10, 40px);
+}
+.tt-v2page .uc-pin .uc {
+  margin-top: 0;
+}
+.tt-v2page .uc-walk[data-pinned="true"] {
+  height: var(--uc-track);
+}
+.tt-v2page .uc-walk[data-pinned="true"] .uc-pin {
+  position: sticky;
+  top: var(--uc-top, 96px);
+}
+
+.tt-v2page .uc-list {
+  position: relative;
+}
+.tt-v2page .uc-item {
+  position: relative;
+}
+.tt-v2page .uc-rail {
+  display: none;
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(23 24 28 / 0.09);
+}
+.tt-v2page .uc-walk[data-pinned="true"] .uc-rail {
+  display: block;
+}
+.tt-v2page .uc-rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f26a2e;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--uc-p, 0));
+  will-change: transform;
+}
+/* The open row's own stretch, filling left to right along its foot. */
+.tt-v2page .uc-walk[data-pinned="true"] .uc-item[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #f26a2e;
+  opacity: 0.85;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--uc-sp, 0));
+}
+
+/* A soft orange-and-blue glow behind the screen. A gradient, not a blur: stacked
+   blurred layers flicker on iPhone. */
+.tt-v2page .uc-stage {
+  isolation: isolate;
+}
+.tt-v2page .uc-stage::before {
+  content: "";
+  position: absolute;
+  inset: -64px -56px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 18% 20%, rgb(246 196 163 / 0.75), transparent 70%),
+    radial-gradient(55% 70% at 88% 84%, rgb(188 205 247 / 0.8), transparent 70%);
+  /* Fades out well inside its own box, so no edge ever shows. */
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 100%);
+}
+
+/* The card that floats beside the screen. */
+.tt-v2page .uc-note {
+  position: absolute;
+  z-index: 3;
+  right: 20px;
+  top: -28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 250px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow:
+    0 0 0 1px rgb(23 24 28 / 0.07),
+    0 1px 2px rgb(23 24 28 / 0.06),
+    0 8px 18px -4px rgb(23 24 28 / 0.1),
+    0 22px 40px -14px rgb(23 24 28 / 0.18);
+  opacity: 0;
+  animation: uc-note-in 560ms var(--ease-out) 2600ms both;
+  pointer-events: none;
+}
+.tt-v2page .uc-note-orb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #f7b1de 0%, #bd84f4 52%, #7d5cf0 100%);
+  color: #fff;
+}
+.tt-v2page .uc-note-tx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tt-v2page .uc-note-tx b {
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #1c1b1b;
+}
+.tt-v2page .uc-note-tx small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tt-text-secondary);
+}
+@keyframes uc-note-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (max-width: 1100px) {
+  .tt-v2page .uc-rail { left: -12px; }
+}
+@media (max-width: 900px) {
+  .tt-v2page .uc-note {
+    right: 10px;
+    top: -20px;
+  }
+  .tt-v2page .uc-stage::before { inset: -30px -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-v2page .uc-note {
+    animation: none;
+    opacity: 1;
+  }
+}
