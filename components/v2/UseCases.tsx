@@ -147,20 +147,14 @@ const CASES: Case[] = [
   },
 ];
 
-const clamp = (x: number) => Math.max(0, Math.min(1, x));
-
 const SCENARIOS = [
   { who: "Buyer", title: "Price objection", text: "The buyer says your quote is too high." },
   { who: "Buyer", title: "Hesitant client", text: "They like it but keep delaying the decision." },
   { who: "Team member", title: "Difficult team member", text: "Give feedback without losing them." },
 ];
 
-/** Scrolling distance, as a share of the screen's height, that each use case holds the pin for. */
-const STEP_VH = 0.5;
-/** How long each use case stays up before the next one takes over (when the section is not pinned). */
-const ROTATE_MS = 8000;
-/** After a visitor picks one, stay on it this long. */
-const HOLD_MS = 16000;
+/** Once a use case's messages have all landed, how long it stays before the next one takes over. */
+const READ_MS = 3500;
 /** Gap before the first message, and between messages. */
 const FIRST_MS = 500;
 const GAP_MS = 1200;
@@ -329,19 +323,13 @@ function Screen({ item, shown }: { item: Case; shown: number }) {
  */
 export function UseCases() {
   const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const pinBox = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
   const [shown, setShown] = useState(0);
   const [visible, setVisible] = useState(false);
-  const holdUntil = useRef(0);
   const [still, setStill] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  /* Pause holds the screen where it is; replay plays the open one again. */
+  /* Pause holds the screen and the turn to the next one; replay plays the open one again. */
   const [paused, setPaused] = useState(false);
   const [replay, setReplay] = useState(0);
-  /* Where the pin starts and how far the scroll runs, in the page's own (zoomed) pixels. */
-  const geo = useRef({ on: false, top: 96, travel: 1 });
 
   useEffect(() => {
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -356,114 +344,36 @@ export function UseCases() {
     return () => observer.disconnect();
   }, []);
 
-  /* The pin: the scroll position picks the use case. */
-  useEffect(() => {
-    const sec = section.current;
-    const tr = track.current;
-    const box = pinBox.current;
-    if (!sec || !tr || !box) return;
-    const wide = window.matchMedia("(min-width: 901px) and (min-height: 560px)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const zoom = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
-    let frame = 0;
-    let last = -1;
-
-    const measure = () => {
-      const z = zoom();
-      const on = wide.matches && !reduced.matches;
-      geo.current.on = on;
-      setPinned(on);
-      if (!on) {
-        sec.style.removeProperty("--uc-track");
-        sec.style.removeProperty("--uc-top");
-        last = -1;
-        return;
-      }
-      const vh = window.innerHeight / z;
-      const h = box.offsetHeight;
-      const step = Math.max(240, Math.round(vh * STEP_VH));
-      geo.current.top = Math.max(88, Math.round((vh - h) / 2));
-      geo.current.travel = step * (CASES.length - 1);
-      sec.style.setProperty("--uc-top", `${geo.current.top}px`);
-      sec.style.setProperty("--uc-track", `${h + geo.current.travel}px`);
-    };
-
-    const paint = () => {
-      frame = 0;
-      if (!geo.current.on) return;
-      const z = zoom();
-      const r = tr.getBoundingClientRect();
-      const q = clamp((geo.current.top - r.top / z) / geo.current.travel);
-      const idx = Math.min(CASES.length - 1, Math.floor(q * CASES.length));
-      sec.style.setProperty("--uc-sp", (q * CASES.length - idx).toFixed(4));
-      if (idx !== last) {
-        last = idx;
-        setCur(idx);
-      }
-    };
-    const kick = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const onResize = () => {
-      measure();
-      kick();
-    };
-
-    measure();
-    paint();
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", onResize);
-    wide.addEventListener("change", onResize);
-    void document.fonts?.ready.then(onResize);
-    return () => {
-      window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", onResize);
-      wide.removeEventListener("change", onResize);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
+  const running = visible && !paused && !still;
 
   /* A new use case, or a replay, starts the screen from the top. */
   useEffect(() => {
     setShown(still ? CASES[cur].lines.length : 0);
   }, [cur, still, replay]);
 
-  /* Then its messages arrive one after another, holding while paused. */
+  /* Its messages arrive one after another; once they have all landed and there
+     has been time to read them, the next use case takes over. Both hold while
+     paused or off screen. */
   useEffect(() => {
+    if (!running) return;
     const total = CASES[cur].lines.length;
-    if (still || paused || shown >= total) return;
-    const t = window.setTimeout(() => setShown((k) => k + 1), shown === 0 ? FIRST_MS : GAP_MS);
+    const t =
+      shown < total
+        ? window.setTimeout(() => setShown((k) => k + 1), shown === 0 ? FIRST_MS : GAP_MS)
+        : window.setTimeout(() => setCur((c) => (c + 1) % CASES.length), READ_MS);
     return () => window.clearTimeout(t);
-  }, [cur, shown, still, paused, replay]);
-
-  /* Then the next use case takes over, unless someone has just picked one.
-     Pinned, the scroll decides instead. */
-  useEffect(() => {
-    if (still || !visible || pinned || paused) return;
-    const id = window.setInterval(() => {
-      if (Date.now() < holdUntil.current) return;
-      setCur((c) => (c + 1) % CASES.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(id);
-  }, [still, visible, pinned, paused]);
+  }, [cur, shown, running, replay]);
 
   const pick = (i: number) => {
     setPaused(false);
-    if (geo.current.on && track.current) {
-      /* Pinned: scroll to the middle of that use case's stretch. */
-      const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-      const r = track.current.getBoundingClientRect();
-      const now = (geo.current.top - r.top / z) / geo.current.travel;
-      const want = (i + 0.5) / CASES.length;
-      window.scrollBy({ top: (want - now) * geo.current.travel * z, behavior: still ? "auto" : "smooth" });
-      return;
-    }
-    holdUntil.current = Date.now() + HOLD_MS;
-    setCur(i);
+    if (i === cur) setReplay((k) => k + 1);
+    else setCur(i);
   };
 
   const item = CASES[cur];
   const done = shown >= item.lines.length;
+  /* How long the open use case stays: its messages, then the time to read them. */
+  const stay = FIRST_MS + (item.lines.length - 1) * GAP_MS + READ_MS;
 
   return (
     <section ref={section} className="sec tt-night" id="modes" aria-labelledby="modes-h">
@@ -474,9 +384,9 @@ export function UseCases() {
           <p>These are the ways coaches, trainers and professors are exploring their twins with us.</p>
         </div>
 
-        <div ref={track} className="uc-walk" data-pinned={pinned ? "true" : "false"}>
-          <div ref={pinBox} className="uc-pin">
-            <div className="uc" data-reveal data-reveal-delay="100">
+        <div className="uc-walk">
+          <div className="uc-pin">
+            <div className="uc" data-reveal data-reveal-delay="100" data-run={running ? "true" : "false"}>
               <div className="uc-list" role="tablist" aria-label="Ways coaches use their twins">
                 {CASES.map((c, i) => (
                   <div key={c.id} className="uc-step" data-on={i === cur ? "true" : "false"}>
@@ -495,7 +405,13 @@ export function UseCases() {
                     <div className="uc-step-body">
                       <div className="uc-step-inner">
                         <span className="uc-step-line" aria-hidden="true">
-                          <span className="uc-step-fill" />
+                          {i === cur ? (
+                            <span
+                              key={`${cur}-${replay}`}
+                              className="uc-step-fill"
+                              style={{ animationDuration: `${stay}ms` }}
+                            />
+                          ) : null}
                         </span>
                         <p className="uc-step-title">{c.body}</p>
                       </div>
@@ -534,7 +450,7 @@ export function UseCases() {
                     <Screen item={item} shown={shown} />
                   </div>
                   {done ? (
-                    <div key={`${item.id}-${replay}`} className="uc-note" aria-hidden="true">
+                    <div key={`${item.id}-${replay}`} className="uc-note" data-case={item.id} aria-hidden="true">
                       <span className="uc-note-orb">
                         <LogoSymbol size={15} />
                       </span>

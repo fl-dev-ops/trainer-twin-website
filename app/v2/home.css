@@ -3877,13 +3877,6 @@
   position: relative;
   margin-top: var(--tt-space-10, 40px);
 }
-.tt-v2page .uc-walk[data-pinned="true"] {
-  height: var(--uc-track);
-}
-.tt-v2page .uc-walk[data-pinned="true"] .uc-pin {
-  position: sticky;
-  top: var(--uc-top, 96px);
-}
 .tt-v2page .uc-pin .uc {
   --stage-h: 540px;
   margin-top: 0;
@@ -3971,10 +3964,10 @@
 }
 .tt-v2page .uc-step-title {
   margin: 0;
-  padding: 12px 0 16px;
-  font-size: 18px;
-  line-height: 1.4;
-  font-weight: 600;
+  padding: 10px 0 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
   letter-spacing: -0.02em;
   color: rgb(255 255 255 / 0.72);
   text-wrap: balance;
@@ -3996,10 +3989,15 @@
   border-radius: inherit;
   background: #fff;
   transform-origin: 50% 0;
-  transform: scaleY(1);
+  animation: uc-fill linear both;
 }
-.tt-v2page .uc-walk[data-pinned="true"] .uc-step-fill {
-  transform: scaleY(max(0.04, var(--uc-sp, 0)));
+/* Paused, or scrolled away: the line holds with everything else. */
+.tt-v2page .uc[data-run="false"] .uc-step-fill {
+  animation-play-state: paused;
+}
+@keyframes uc-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 /* ---- the stage */
@@ -4070,15 +4068,13 @@
 .tt-v2page .uc-note {
   position: absolute;
   z-index: 3;
-  right: -96px;
-  top: 40%;
   display: flex;
   align-items: center;
   gap: 12px;
   max-width: 260px;
   padding: 14px 20px 14px 14px;
   border-radius: 18px;
-  background: rgb(255 255 255 / 0.96);
+  background: #fff;
   box-shadow:
     0 0 0 1px rgb(23 24 28 / 0.06),
     0 1px 2px rgb(23 24 28 / 0.06),
@@ -4113,6 +4109,18 @@
   line-height: 17px;
   color: #6b6a67;
 }
+/* Each use case puts its card somewhere else, and always where the screen is
+   still: over the window's bar at the top, or beside the twin's picture, never
+   over the conversation as it plays. */
+.tt-v2page .uc-note[data-case="qa"] { top: -50px; left: -96px; }
+.tt-v2page .uc-note[data-case="live"] { top: -50px; right: -96px; }
+.tt-v2page .uc-note[data-case="role"] { top: -50px; left: -96px; }
+.tt-v2page .uc-note[data-case="deal"] { top: -50px; right: -96px; }
+.tt-v2page .uc-note[data-case="money"] { top: -50px; left: -96px; }
+@media (min-width: 901px) {
+  /* One line each, so the card stays as short as the window's bar it sits on. */
+  .tt-v2page .uc-note { max-width: none; white-space: nowrap; }
+}
 @keyframes uc-note-in {
   from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
   45% { opacity: 1; filter: none; }
@@ -4136,7 +4144,6 @@
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
     column-gap: 40px;
   }
-  .tt-v2page .uc-note { right: -40px; }
 }
 @media (max-width: 900px) {
   .tt-v2page .uc-pin .uc {
@@ -4152,14 +4159,18 @@
     width: min(100%, 440px);
     height: 380px;
   }
-  .tt-v2page .uc-note {
-    right: 8px;
-    top: auto;
-    bottom: -22px;
+  .tt-v2page .uc-note,
+  .tt-v2page .uc-note[data-case] {
+    top: -54px;
+    left: 8px;
+    right: auto;
+    bottom: auto;
+    max-width: calc(100% - 96px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tt-v2page .uc-note { animation: none; }
+  .tt-v2page .uc-note,
+  .tt-v2page .uc-step-fill { animation: none; }
   .tt-v2page .uc-step-body,
   .tt-v2page .uc-step-inner > *,
   .tt-v2page .uc-step-head { transition: none; }
