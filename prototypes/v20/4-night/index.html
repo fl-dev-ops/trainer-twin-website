@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v20 · 4 Night</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=6">
+<link rel="stylesheet" href="page.css?v=3">
+</head>
+<body class="n-body">
+<header class="hd n-hd"><div>
+  <a class="logo" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#call">Try a call</a><a href="#seven">7 days</a><a href="#stories">Coaches</a></nav>
+  <a class="bt sm light" href="#book">Book a call</a>
+</div></header>
+
+<main id="top">
+
+<!-- Hero: one big line over a dark room, a call you can start -->
+<section class="n-hero">
+  <div class="box n-hero-t">
+    <p class="n-pill"><span class="dot live"></span>Your clients are practising right now</p>
+    <h1 class="t-hero t2">The coach they can call <span class="g">when you’re asleep.</span></h1>
+    <p class="lede">TrainerTwin builds an AI twin of you, and role-plays from your coaching. Your clients practise every day. You see where they get stuck.</p>
+    <div class="n-cta"><a class="bt light" href="#book">Book a call</a><a class="bt n-ghost" href="#call">Hear how it works</a></div>
+  </div>
+  <div class="n-cards" id="cards"></div>
+</section>
+
+<!-- Interactive-feeling call panel -->
+<section class="sec box n-call" id="call">
+  <h2 class="t-big t2">Pick who your client talks to. <span class="g">Then press call.</span></h2>
+  <div class="n-call-g">
+    <ul class="n-pick" id="pick" role="tablist"></ul>
+    <div class="n-screen">
+      <img id="scrImg" src="" alt="">
+      <div class="n-scr-top"><span class="chip" id="scrTag"></span><span class="n-tm" id="scrTm">00:00</span></div>
+      <div class="n-scr-cap"><p id="scrLine"></p><span class="bars" data-n="40" id="scrBars"></span></div>
+      <div class="n-scr-btns"><span class="n-mute" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg></span><a class="n-hang" href="#book">End and book a call</a></div>
+      <span class="n-ai">AI-generated person</span>
+    </div>
+  </div>
+  <p class="n-note">Demo characters. On the real product, your clients talk to your twin and your role-plays by voice or text.</p>
+</section>
+
+<!-- Big numbers -->
+<section class="sec box n-nums" id="seven">
+  <div><span data-dots="7"></span><b>days</b><p>From the link you send to the link your clients use.</p></div>
+  <div><span data-dots="30"></span><b>seconds</b><p>Of you speaking. That becomes your twin’s voice.</p></div>
+  <div><span data-dots="0"></span><b>things to build</b><p>We read your work, build it, and fix what feels off.</p></div>
+</section>
+
+<!-- Coach view -->
+<section class="sec box n-coach">
+  <figure class="n-coach-ph"><img src="../kit/people/coach-kofi.webp" alt="Kofi, a sales coach (AI-generated)" loading="lazy"></figure>
+  <div class="n-coach-t">
+    <h2 class="t-big t2">Your Monday morning. <span class="g">Before Thursday’s session.</span></h2>
+    <ul class="n-feed">
+      <li><img src="../kit/people/learner-car.webp" alt=""><span><b>Wei</b> practised the renewal call 4 times. Stopped discounting on the third.</span></li>
+      <li><img src="../kit/people/learner-night.webp" alt=""><span><b>Lucía</b> asked your twin about follow-ups at 11:40 pm.</span></li>
+      <li><img src="../kit/people/learner-desk.webp" alt=""><span><b>Arjun</b> rehearsed the feedback talk. Missed: asking what’s in the way.</span></li>
+      <li class="hi"><span class="mk tw"></span><span><b>Teach next:</b> asking before offering a discount. 11 of 14 missed it.</span></li>
+    </ul>
+    <p class="n-note">Kofi and his clients are fictional and AI-generated.</p>
+  </div>
+</section>
+
+<!-- Stories -->
+<section class="sec n-st" id="stories">
+  <div class="box n-st-h"><h2 class="t-big t2">Real coaches. <span class="g">Already building theirs.</span></h2><div class="arr"><button id="sp" aria-label="Previous">←</button><button id="sn" aria-label="Next">→</button></div></div>
+  <div class="st-rail" id="rail"></div>
+  <div class="box n-wall" id="wall"></div>
+</section>
+
+<section class="sec box n-faq">
+  <h2 class="t-big t2">Questions. <span class="g">Answered plainly.</span></h2>
+  <div class="qs" data-qs></div>
+</section>
+
+<section class="sec box" id="book">
+  <h2 class="t-big t2 n-bh">Book 30 minutes. <span class="g">We’ll show you yours.</span></h2>
+  <div data-book></div>
+  <p class="n-team" id="team">Built by Shanmuga Anandaraman, Harini Shekar, Dharshini Jenefer, Catherine Nivedha, Lalith Kumar, Surya Umapathy, Bhuvan T and Sandhya Shanmuga Sundaram, from Freshworks, PayPal and the British Council.</p>
+</section>
+
+</main>
+<footer data-foot="The class ends at six. The practice goes on all night."></footer>
+<script src="../kit/data.js"></script>
+<script src="../kit/kit.js?v=5"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>

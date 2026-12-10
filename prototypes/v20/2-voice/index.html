@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v20 · 2 Voice</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=6">
+<link rel="stylesheet" href="page.css?v=3">
+</head>
+<body>
+<header class="hd"><div>
+  <a class="logo" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#daniel">Role-plays</a><a href="#kofi">For coaches</a><a href="#stories">Real coaches</a></nav>
+  <a class="bt sm" href="#book">Book a call</a>
+</div></header>
+
+<main id="top">
+
+<!-- 1. The twin introduces itself -->
+<section class="v-intro">
+  <div class="v-intro-top box">
+    <p class="eyebrow">TrainerTwin</p>
+    <h1 class="t-hero t2">Let your clients meet your twin. <span class="g">Here’s Maya’s.</span></h1>
+  </div>
+  <div class="v-stage" id="stage">
+    <div class="v-sticky">
+      <img src="../kit/people/coach-maya.webp" alt="Maya, a leadership coach (AI-generated)">
+      <div class="v-lines box">
+        <p>Hi, I’m Maya’s twin.</p>
+        <p>Maya coaches new managers. I’m here when she isn’t: at 11 pm, before a hard meeting, on a Sunday.</p>
+        <p>I answer in her voice, from her course and her videos.</p>
+        <p>If it isn’t something she teaches, I say so, and pass your question to her.</p>
+        <p>Maya checked every answer I give before I met anyone.</p>
+        <p>Want one of you? <a href="#book">Let’s talk.</a></p>
+      </div>
+      <span class="v-badge chip"><span class="dot live"></span>AI-generated person · demo twin</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Daniel introduces himself -->
+<section class="sec box v-who" id="daniel">
+  <figure class="v-who-ph"><img src="../kit/people/persona-daniel.webp" alt="Daniel, a role-play buyer (AI-generated)" loading="lazy"></figure>
+  <div class="v-who-t">
+    <p class="eyebrow rp-c"><span class="mk rp"></span>Role-play</p>
+    <h2 class="t-big t2">“I’m Daniel. <span class="g">I want fifteen percent off.”</span></h2>
+    <p class="lede">Daniel is a buyer your clients can practise on before they meet a real one. He has a reason he won’t say out loud. Your client has to find it.</p>
+    <div class="v-hid"><small>What Daniel won’t say</small><span id="hid">He already has approval for your price.</span></div>
+    <div class="v-others"><span>Also in the cast</span><ul id="others"></ul></div>
+  </div>
+</section>
+
+<!-- 3. Debrief -->
+<section class="sec box v-deb">
+  <h2 class="t-big t2 v-c">After every practice, a debrief. <span class="g">In your method, not ours.</span></h2>
+  <div class="v-deb-g">
+    <div class="v-deb-card"><em class="ok">Did</em><b>Stayed calm on price</b><p>Didn’t rush to fill the silence after Daniel’s number.</p></div>
+    <div class="v-deb-card"><em class="pt">Partly</em><b>Asked about the other quote</b><p>Asked who it was from, not what was in it.</p></div>
+    <div class="v-deb-card"><em class="no">Missed</em><b>Offered ten percent too soon</b><p>Next time, ask what he’s comparing before you move on price.</p></div>
+  </div>
+</section>
+
+<!-- 4. Kofi, the coach -->
+<section class="sec v-kofi" id="kofi">
+  <div class="box v-kofi-g">
+    <div class="v-kofi-t">
+      <h2 class="t-big t2">“I’m Kofi. <span class="g">I coach salespeople. This is my Monday.”</span></h2>
+      <p class="lede">Before my Thursday group, I know who practised, what they asked my twin, and the one move most of them missed. So that’s what I teach.</p>
+      <div class="v-dash">
+        <div><small>Practice this week</small><b class="v-big">63</b></div>
+        <div><small>Asked about follow-ups</small><b class="v-big">18</b></div>
+        <div class="w"><small>Most missed move</small><b>Asking a question before offering a discount</b></div>
+      </div>
+      <p class="v-note">Kofi is fictional and AI-generated. The numbers are an example.</p>
+    </div>
+    <figure class="v-kofi-ph"><img src="../kit/people/studio-kofi.webp" alt="Kofi, a sales coach (AI-generated)" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 5. Seven days -->
+<section class="sec box">
+  <h2 class="t-big t2 v-c">You send one link. <span class="g">In 7 days, your clients meet your twin.</span></h2>
+  <ol class="v-days">
+    <li><span data-dots="1"></span><b>Send us your work</b><p>A course, a YouTube channel, a book.</p></li>
+    <li><span data-dots="4"></span><b>Talk to your twin</b><p>Mark what feels off. We fix it.</p></li>
+    <li><span data-dots="7"></span><b>Share one link</b><p>Your clients start that day.</p></li>
+  </ol>
+</section>
+
+<!-- 6. Stories -->
+<section class="sec dark v-dark" id="stories">
+  <div class="box v-dark-h"><h2 class="t-big t2">Not Maya. Not Kofi. <span class="g">Real coaches, and what they said.</span></h2><div class="arr"><button id="sp" aria-label="Previous">←</button><button id="sn" aria-label="Next">→</button></div></div>
+  <div class="st-rail" id="rail"></div>
+</section>
+
+<section class="sec box">
+  <h2 class="t-big t2 v-qh">Questions. <span class="g">The honest answers.</span></h2>
+  <div class="qs" data-qs></div>
+</section>
+
+<section class="sec box" id="book">
+  <h2 class="t-big t2 v-qh">Meet the team. <span class="g">Then meet your twin.</span></h2>
+  <div data-book></div>
+  <p class="v-team" id="team">You’ll talk to one of us: Shanmuga Anandaraman, Harini Shekar, Dharshini Jenefer, Catherine Nivedha, Lalith Kumar, Surya Umapathy, Bhuvan T or Sandhya Shanmuga Sundaram, from Freshworks, PayPal and the British Council.</p>
+</section>
+
+</main>
+<footer data-foot="Your clients will meet your twin. Let’s make sure it sounds like you."></footer>
+<script src="../kit/data.js"></script>
+<script src="../kit/kit.js?v=5"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>

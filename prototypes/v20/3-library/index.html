@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v20 · 3 Library</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=6">
+<link rel="stylesheet" href="page.css?v=3">
+</head>
+<body>
+<header class="hd"><div>
+  <a class="logo" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#compare">Twin and role-play</a><a href="#what">What it does</a><a href="#coaches">Coaches</a></nav>
+  <a class="bt sm" href="#book">Book a call</a>
+</div></header>
+
+<main id="top">
+
+<!-- Hero: words left, a grid of people right -->
+<section class="box l-hero">
+  <div class="l-hero-t">
+    <p class="eyebrow">For coaches, trainers and teachers</p>
+    <h1 class="t-hero t2">Two AI people <span class="g">your clients can talk to.</span></h1>
+    <p class="lede">One is you: your twin, answering in your voice. The others are the people your clients find hard to face: a buyer, an interviewer, a colleague. We build both from your coaching, in 7 days.</p>
+    <div class="l-cta"><a class="bt" href="#book">Book a call</a><a class="bt ghost" href="#compare">What’s the difference?</a></div>
+  </div>
+  <div class="l-lib">
+    <ul class="l-grid" id="grid"></ul>
+    <div class="pane l-say" aria-live="off"><img id="sayImg" src="" alt=""><div><small id="sayWho"></small><p id="sayLine"></p></div></div>
+  </div>
+</section>
+
+<!-- Side by side -->
+<section class="sec box" id="compare">
+  <h2 class="t-big t2 l-h">Your twin and your role-plays. <span class="g">Side by side.</span></h2>
+  <div class="l-cmp" role="table" aria-label="Twin and role-play compared">
+    <div class="l-cmp-r l-cmp-hd" role="row"><span role="columnheader"></span>
+      <span role="columnheader" class="l-who"><img src="../kit/people/studio-maya.webp" alt=""><b><span class="mk tw"></span>Your twin</b></span>
+      <span role="columnheader" class="l-who"><img src="../kit/people/persona-daniel.webp" alt=""><b><span class="mk rp"></span>A role-play</b></span></div>
+    <div class="l-cmp-r" role="row"><span role="rowheader">Who it is</span><span role="cell">You. Your voice, your phrases, the way you push back.</span><span role="cell">Someone else: a buyer, an interviewer, a difficult colleague.</span></div>
+    <div class="l-cmp-r" role="row"><span role="rowheader">When clients use it</span><span role="cell">When they need your answer, at the hour they need it.</span><span role="cell">Before the real conversation, as often as they like.</span></div>
+    <div class="l-cmp-r" role="row"><span role="rowheader">What it knows</span><span role="cell">Only what’s in your course, videos and book. The rest goes back to you.</span><span role="cell">The situation, and a reason they won’t say out loud.</span></div>
+    <div class="l-cmp-r" role="row"><span role="rowheader">What happens after</span><span role="cell">You see every question, grouped by how often it’s asked.</span><span role="cell">Your client gets a debrief in your method. You see where they struggle.</span></div>
+    <div class="l-cmp-r" role="row"><span role="rowheader">Example</span><span role="cell"><q>“What do I say after they hear the price?”</q></span><span role="cell"><q>“We like it. But the other agency came in fifteen percent lower.”</q></span></div>
+  </div>
+</section>
+
+<!-- What it does: bento -->
+<section class="sec box" id="what">
+  <h2 class="t-big t2 l-h">Built to sound like you. <span class="g">Built to stay yours.</span></h2>
+  <div class="l-bento">
+    <article><h3>Your voice</h3><p>Thirty seconds of you speaking is enough.</p><div class="l-art"><div class="bars tw-c" data-n="36"></div></div></article>
+    <article><h3>Your limits</h3><p>Outside your material, it says so and asks you.</p><div class="l-art"><span class="l-chip in">Pricing objections</span><span class="l-chip in">Follow-ups</span><span class="l-chip out">Contract law → sent to you</span></div></article>
+    <article><h3>Your sign-off</h3><p>Nothing goes live until it sounds like you.</p><div class="l-art"><span class="l-yn on">Feels like me</span><span class="l-yn">Feels off</span></div></article>
+    <article><h3>Hidden motives</h3><p>Each character wants something they won’t say.</p><div class="l-art"><span class="l-blur">She’s caring for a parent and hasn’t told anyone.</span></div></article>
+    <article><h3>Debrief in your method</h3><p>What they did, what they missed, what to try next.</p><div class="l-art l-deb"><span><em class="ok">Did</em>Named a number first</span><span><em class="no">Missed</em>Kept talking after it</span></div></article>
+    <article><h3>Your Monday view</h3><p>Who practised, what they asked, what to teach next.</p><div class="l-art"><span class="l-cols"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:45%"></i><i style="--h:80%"></i><i style="--h:65%"></i><i style="--h:95%"></i><i style="--h:50%"></i></span></div></article>
+  </div>
+</section>
+
+<!-- Setup -->
+<section class="sec box">
+  <div class="l-setup">
+    <div><h2 class="t-big t2">Ready in 7 days. <span class="g">Here’s all you do.</span></h2><span class="l-dm" data-dots="7"></span></div>
+    <ol>
+      <li><b>Send one link</b><p>Your course, YouTube channel or book. We do the reading.</p></li>
+      <li><b>Record thirty seconds</b><p>On your phone. That becomes your twin’s voice.</p></li>
+      <li><b>Spend an hour checking</b><p>Talk to it, mark what feels off. We fix it, then you share one link.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Real coaches -->
+<section class="sec box" id="coaches">
+  <div class="l-real">
+    <figure class="l-olga"><blockquote class="t-big">“I finished 2 sessions. Feels good enough to be honest.”</blockquote><figcaption><img src="../kit/img/olga-sinenko.jpg" alt=""><span><b>Olga Sinenko</b>Real-estate sales coach, Dubai, after checking her twin</span></figcaption></figure>
+    <div class="l-real-r"><p class="eyebrow">Real coaches building theirs · 11 countries</p><ul id="coachList"></ul></div>
+  </div>
+</section>
+
+<section class="sec box">
+  <h2 class="t-big t2 l-h">Questions. <span class="g">Straight answers.</span></h2>
+  <div class="qs" data-qs></div>
+</section>
+
+<section class="sec box" id="book">
+  <h2 class="t-big t2 l-h">Meet yours. <span class="g">Book 30 minutes.</span></h2>
+  <div data-book></div>
+  <p class="l-team" id="team">Built by Shanmuga Anandaraman, Harini Shekar, Dharshini Jenefer, Catherine Nivedha, Lalith Kumar, Surya Umapathy, Bhuvan T and Sandhya Shanmuga Sundaram, from Freshworks, PayPal and the British Council.</p>
+</section>
+
+</main>
+<footer data-foot="Two AI people. Both built from you."></footer>
+<script src="../kit/data.js"></script>
+<script src="../kit/kit.js?v=5"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
