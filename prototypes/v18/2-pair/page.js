@@ -27,7 +27,7 @@ const seg = Q(".p-seg"), intro = Q("#howIntro"), list = Q("#howList"), stages = 
 let tab = "tw", idx = 0;
 const draw = () => {
   seg.classList.toggle("rp", tab === "rp"); QA("button", seg).forEach(b => b.classList.toggle("on", b.dataset.t === tab));
-  intro.className = "p-intro " + tab; intro.innerHTML = `<span class="p-mk"><i class="ic ${tab} w"></i></span><div><b>${T[tab].t}</b><span>${T[tab].s}</span></div>`;
+  intro.className = "p-intro " + tab; intro.innerHTML = `<span class="p-mk"><i class="ic ${tab} wh"></i></span><div><b>${T[tab].t}</b><span>${T[tab].s}</span></div>`;
   list.innerHTML = ""; T[tab].items.forEach(([b, p], j) => { const li = E("li", j === idx ? "on" : "", `<button><b>${b}</b><p>${p}</p></button>`); Q("button", li).onclick = () => { idx = j; draw(); }; list.append(li); });
   stages.forEach(s => s.classList.toggle("on", s.dataset.k === tab + idx));
 };

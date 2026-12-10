@@ -31,7 +31,7 @@ QA(".v-wave").forEach(w => { for (let i = 0; i < 34; i++) { const b = E("i"); co
 const who = Q(".v-who"); if (who) { const card = who.closest(".m-card"); loop(card, 3200, () => card.classList.toggle("peek")); }
 
 /* loop panel */
-const pills = QA(".m-pill"), wins = QA(".w"), winT = Q("#winT"), askT = Q("#askT");
+const pills = QA(".m-pill"), wins = QA(".mw"), winT = Q("#winT"), askT = Q("#askT");
 const TITLES = ["Ask your coach", "Practise", "Your debrief", "Coach view"];
 QA(".w-bars").forEach(w => { for (let i = 0; i < 40; i++) { const b = E("i"); b.style.setProperty("--h", (8 + Math.abs(Math.sin(i * .7)) * 28) + "px"); b.style.setProperty("--d", (-(i * .07)).toFixed(2) + "s"); w.append(b); } });
 let li = 0, lt;
@@ -53,10 +53,11 @@ loop(Q("#week"), 5000, () => wk((wi + 1) % 3));
 /* proof: Olga left, voices stacked right */
 Q("#pfQ").innerHTML = `<blockquote>“I finished 2 sessions. Feels good enough to be honest.”</blockquote><figcaption><b>Olga Sinenko</b>Real-estate sales coach, Dubai · after checking her twin</figcaption>`;
 const S = [
-  `<div class="grain g-peach shot"><img src="../kit/img/olga-whatsapp.jpg" alt="Olga on WhatsApp: I finished 2 sessions. Feels good enough to be honest."></div><span class="tag">Olga’s message to our team, on WhatsApp</span>`,
+  `<div class="grain g-peach shot">${K.wa(K.WA.olga)}</div>`,
   `<div class="grain g-peach"><p class="big">“I just send a screenshot of the chat with the buyer, and the twin replies with what should be next.”</p><p style="color:#5a2c18;margin-top:14px">E. · a learner using Olga’s twin</p></div>`,
   `<div class="grain g-blue"><p class="big">“The analysis is very good.”</p><p style="color:#1c2c6a;margin-top:14px">Prathosh A P · Assoc. Prof., IISc, on our coaching method</p></div>`,
-  `<div class="grain g-dusk"><p class="big">“You have created an interesting product…”</p><p style="color:#3a2f4a;margin-top:14px">Gopal RajGuru · sales, leadership and negotiation coach</p></div>`
+  `<div class="grain g-dusk"><p class="big">“You have created an interesting product…”</p><p style="color:#3a2f4a;margin-top:14px">Gopal RajGuru · sales, leadership and negotiation coach</p></div>`,
+  `<div class="grain g-blue shot">${K.wa(K.WA.minutes)}</div>`
 ];
 const stack = Q("#pfS"); const cards = S.map(h => { const c = E("div", "m-sc", h); stack.append(c); return c; });
 let pi = 0;

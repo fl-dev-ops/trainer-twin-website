@@ -146,3 +146,20 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 /* waveform bars into any .bars-like box */
 K.bars = (el, n = 34, amp = 60, base = 14) => { for (let i = 0; i < n; i++) { const b = document.createElement("i"); const x = Math.sin(i * .55) * .5 + .5; b.style.setProperty("--h", (base + x * amp + (i % 3) * 6) + "px"); b.style.setProperty("--d", (-(i * .09)).toFixed(2) + "s"); el.append(b); } };
+/* WhatsApp-style chat. msgs: [["in"|"out", text, "6:58 PM"], ...] */
+K.wa = ({ who, ini, sub = "WhatsApp", day = "", msgs, cap = "" }) => {
+  const tick = '<svg viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.5l3 3L10 1.5M6.5 8.5l.5.5 7-7.5"/></svg>';
+  const chat = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return `<figure class="wa" role="group" aria-label="WhatsApp messages with ${esc(who)}"><div class="wa-h"><span class="wa-av" aria-hidden="true">${ini}</span><span><b>${esc(who)}</b><small>${sub}</small></span>${chat}</div><div class="wa-b">${day ? `<span class="wa-day">${day}</span>` : ""}${msgs.map(([d, t, tm]) => `<p class="wa-m ${d}">${esc(t)}${tm ? `<time>${tm}${d === "out" ? tick : ""}</time>` : ""}</p>`).join("")}</div>${cap ? `<figcaption class="wa-cap">${cap}</figcaption>` : ""}</figure>`;
+};
+K.partners = () => `<ul class="partners" aria-label="Programmes we are part of"><li><i style="--c:conic-gradient(#f35325 0 25%,#81bc06 0 50%,#ffba08 0 75%,#05a6f0 0)"></i><b>Microsoft</b>for Startups</li><li><i style="--c:#ff9900"></i><b>AWS</b>Activate</li><li><i style="--c:#76b900"></i><b>NVIDIA</b>Inception</li><li><i style="--c:linear-gradient(135deg,#f47b20,#138808)"></i><b>Startup India</b></li></ul>`;
+/* the real conversations (times only where we have them) */
+K.WA = {
+  olga: { who: "Olga Sinenko", ini: "OS", sub: "Real-estate sales coach, Dubai", msgs: [["in", "I finished 2 sessions", "6:58 PM"], ["in", "Feels good enough to be honest", "6:58 PM"]], cap: "Olga’s message to our team, after checking her twin" },
+  minutes: { who: "Olga Sinenko", ini: "OS", sub: "Real-estate sales coach, Dubai", msgs: [["out", "A learner has used all her minutes but is still using the twin. Add more?"], ["in", "Let’s give her more"], ["out", "Added 60 more mins ✅"], ["in", "I’ll even ask her to record a voice note"]], cap: "Olga and our team, on WhatsApp" }
+};
+document.addEventListener("DOMContentLoaded", () => {
+  K.QA("[data-wa]").forEach(el => { el.outerHTML = K.wa(K.WA[el.dataset.wa]); });
+  K.QA("[data-partners]").forEach(el => { el.outerHTML = K.partners(); });
+});

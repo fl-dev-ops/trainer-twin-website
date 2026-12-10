@@ -4,10 +4,10 @@
 @keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 .v-chip{position:absolute!important;left:14px;bottom:14px;display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:8px 13px;font-size:.88rem}
 .v-src{display:grid;gap:8px;width:min(270px,82%)}
-.v-src li{background:#fff;border-radius:12px;padding:11px 14px;font-size:.94rem;box-shadow:0 1px 2px rgba(20,20,20,.05);animation:srcIn 6s var(--eo) infinite}
-.v-src li:nth-child(2){animation-delay:.25s}.v-src li:nth-child(3){animation-delay:.5s}
-.v-src li.out{background:transparent;box-shadow:inset 0 0 0 1px #cfccc5;color:var(--soft);font-size:.86rem;animation-delay:.9s}
-@keyframes srcIn{0%,4%{opacity:0;transform:translateY(6px)}12%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.v-src li{background:#fff;border-radius:12px;padding:11px 14px;font-size:.94rem;box-shadow:0 1px 2px rgba(20,20,20,.05);animation:srcIn .7s var(--eo) both}
+.v-src li:nth-child(2){animation-delay:.12s}.v-src li:nth-child(3){animation-delay:.24s}
+.v-src li.out{background:transparent;box-shadow:inset 0 0 0 1px #cfccc5;color:var(--soft);font-size:.86rem;animation-delay:.36s}
+@keyframes srcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .v-asks{width:min(320px,88%);background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(20,20,20,.05)}
 .v-asks b{display:block;font-weight:500;font-size:.86rem;color:var(--soft);margin-bottom:10px}
 .v-asks ol{display:grid;gap:10px}
@@ -38,3 +38,27 @@
 @keyframes lc3{0%,63%,97%,100%{color:var(--ink)}65%,95%{color:#fff}}
 .v-lvl-n{position:absolute;bottom:20px;font-size:.86rem;color:var(--soft)}
 .v-wave i.rp{background:var(--rp)}
+
+/* WhatsApp-style chat, built in HTML (no screenshots) */
+.wa{color:#16171a;display:flex;flex-direction:column;width:100%;max-width:440px;border-radius:20px;overflow:hidden;background:#efe7de;box-shadow:0 24px 50px -28px rgba(60,30,10,.45);text-align:left;font-size:.95rem;line-height:1.35}
+.wa-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid #ece6dd}
+.wa-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#d9efe2;color:#1d6b45;font-weight:600;font-size:.82rem;flex:none}
+.wa-h b{display:block;font-weight:500;font-size:.96rem;line-height:1.2}
+.wa-h small{color:#6b6f74;font-size:.78rem}
+.wa-h svg{margin-left:auto;width:18px;height:18px;color:#25a35a;flex:none}
+.wa-b{display:flex;flex-direction:column;gap:6px;padding:16px 14px 18px;background-color:#efe7de;background-image:radial-gradient(rgba(120,95,70,.10) 1px,transparent 1.4px);background-size:14px 14px}
+.wa-day{align-self:center;font-size:.72rem;color:#6b6f74;background:#fff;border-radius:6px;padding:3px 8px;margin-bottom:4px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.wa-m{position:relative;max-width:82%;padding:7px 10px 6px;border-radius:10px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.06);display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 10px;color:#16171a}
+.wa-m.in{align-self:flex-start;border-top-left-radius:3px}
+.wa-m.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.wa-m time{margin-left:auto;font-size:.68rem;color:#7b8086;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;transform:translateY(2px)}
+.wa-m.out time svg{width:15px;height:10px;color:#3aa0dd}
+.wa-m+.wa-m.in,.wa-m+.wa-m.out{margin-top:0}
+.wa-m.in+.wa-m.out,.wa-m.out+.wa-m.in{margin-top:6px}
+.wa-cap{padding:10px 16px;background:#fff;color:#6b6f74;font-size:.8rem;border-top:1px solid #ece6dd}
+
+/* programme badges, built in HTML (no logo files) */
+.partners{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.partners li{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;color:#4a4d52;white-space:nowrap}
+.partners li b{font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.partners li i{width:18px;height:18px;border-radius:5px;flex:none;background:var(--c)}
