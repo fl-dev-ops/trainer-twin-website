@@ -1,0 +1,40 @@
+/* v18 kit: small product pieces shared by the variants */
+.v-wave{display:flex;gap:4px;align-items:center;height:80px}
+.v-wave i{width:5px;border-radius:3px;background:rgba(255,255,255,.95);height:var(--h,10px);animation:wv 1.3s var(--io) infinite alternate;animation-delay:var(--d,0s)}
+@keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.v-chip{position:absolute!important;left:14px;bottom:14px;display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:8px 13px;font-size:.88rem}
+.v-src{display:grid;gap:8px;width:min(270px,82%)}
+.v-src li{background:#fff;border-radius:12px;padding:11px 14px;font-size:.94rem;box-shadow:0 1px 2px rgba(20,20,20,.05);animation:srcIn 6s var(--eo) infinite}
+.v-src li:nth-child(2){animation-delay:.25s}.v-src li:nth-child(3){animation-delay:.5s}
+.v-src li.out{background:transparent;box-shadow:inset 0 0 0 1px #cfccc5;color:var(--soft);font-size:.86rem;animation-delay:.9s}
+@keyframes srcIn{0%,4%{opacity:0;transform:translateY(6px)}12%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.v-asks{width:min(320px,88%);background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(20,20,20,.05)}
+.v-asks b{display:block;font-weight:500;font-size:.86rem;color:var(--soft);margin-bottom:10px}
+.v-asks ol{display:grid;gap:10px}
+.v-asks li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.88rem;align-items:center}
+.v-asks li i{grid-column:1;height:5px;border-radius:3px;background:var(--twl);position:relative;overflow:hidden}
+.v-asks li i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--tw);border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--eo) .3s}
+.seen .v-asks li i::after{transform:scaleX(1)}
+.v-asks em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2}
+.v-who{width:min(280px,84%);background:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.v-av{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:var(--rpl);color:var(--rp);display:grid;place-items:center;font-weight:600}
+.v-av.big{width:64px;height:64px;font-size:1.4rem}
+.v-who b{font-weight:500}.v-who small{color:var(--soft);font-size:.86rem}
+.v-hid{grid-column:1/-1;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--rpl);font-size:.88rem;display:grid}
+.v-hid em{font-style:normal;color:var(--rp);font-size:.78rem}
+.v-hid span{filter:blur(5px);transition:filter .8s var(--eo)}
+.m-card:hover .v-hid span,.m-card.peek .v-hid span{filter:none}
+.v-deb{display:grid;gap:10px;width:min(300px,86%)}
+.v-deb li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;font-size:.92rem}
+.v-deb em{font-style:normal;font-size:.78rem;font-weight:500;padding:3px 9px;border-radius:999px;flex:none;width:58px;text-align:center}
+.v-deb .ok{background:#ddf3e6;color:#1d7a47}.v-deb .pt{background:#fdf0d2;color:#8a5a00}.v-deb .no{background:#fde0dc;color:#b3261e}
+.v-lvl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:999px;padding:5px;width:min(300px,86%);font-size:.9rem;text-align:center}
+.v-lvl span{position:relative;z-index:1;padding:10px 0;transition:color .4s}
+.v-lvl i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--rp);animation:lvl 7.5s var(--io) infinite}
+.v-lvl span:nth-child(1){animation:lc1 7.5s infinite}.v-lvl span:nth-child(2){animation:lc2 7.5s infinite}.v-lvl span:nth-child(3){animation:lc3 7.5s infinite}
+@keyframes lvl{0%,27%{transform:translateX(0)}33%,60%{transform:translateX(100%)}66%,94%{transform:translateX(200%)}100%{transform:translateX(0)}}
+@keyframes lc1{0%,29%,97%,100%{color:#fff}31%,95%{color:var(--ink)}}
+@keyframes lc2{0%,30%,63%,100%{color:var(--ink)}32%,62%{color:#fff}}
+@keyframes lc3{0%,63%,97%,100%{color:var(--ink)}65%,95%{color:#fff}}
+.v-lvl-n{position:absolute;bottom:20px;font-size:.86rem;color:var(--soft)}
+.v-wave i.rp{background:var(--rp)}

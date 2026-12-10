@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v18 · 1 Moment</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=1">
+<link rel="stylesheet" href="../kit/ui.css?v=1">
+<link rel="stylesheet" href="page.css?v=2">
+</head>
+<body>
+
+<header class="nav"><div>
+  <a class="brand" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav class="nav-l" aria-label="Main">
+    <a href="#make"><i class="ic tw"></i>AI twin</a>
+    <a href="#make"><i class="ic rp"></i>Role-play</a>
+    <a href="#week">7 days</a>
+    <a href="#coaches">Coaches</a>
+  </nav>
+  <div class="nav-r"><a class="btn line sm" href="https://youtu.be/QMwjNj_gf3M">Watch video</a><a class="btn sm" href="#book">Book a call</a></div>
+</div></header>
+
+<main id="top">
+
+<!-- 1. Hero: the words left, one live moment right -->
+<section class="m-hero">
+  <div class="m-hero-t">
+    <p class="lead-in"><span class="m-live"></span>20+ coaches in 50 days</p>
+    <h1 class="h1">Your AI twin and role&#8209;plays, ready in 7&nbsp;days.</h1>
+    <p class="body">So the people you coach can ask you, and practise with you, between sessions. In your words, and your method.</p>
+    <div class="m-cta"><a class="btn" href="#book">Book a call</a><a class="btn line" href="#make">See what it does</a></div>
+  </div>
+
+  <div class="m-stage grain" id="stage" aria-label="Example moments, changing every few seconds">
+    <div class="m-bg g-peach"></div><div class="m-bg g-blue"></div>
+    <div class="m-modes" role="tablist">
+      <button class="on" data-i="0" aria-label="AI twin"><i class="ic tw lg"></i></button>
+      <button data-i="1" aria-label="Role-play"><i class="ic rp lg"></i></button>
+      <button data-i="2" aria-label="Debrief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5l4 4L19 7"/></svg></button>
+    </div>
+    <div class="m-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="m-say" aria-live="off"><small id="sayWho">A salesperson asks your twin</small><span id="say"></span></p>
+    <div class="m-cap">
+      <b id="capT">AI twin</b>
+      <span id="capS">Your answers, in your voice, at 11pm before the meeting.</span>
+    </div>
+    <a class="m-call" href="#book"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.8l2 3.4-1.5 1.6a10 10 0 0 0 5.1 5.1l1.6-1.5 3.4 2-.6 2.6c-7.5.3-13.2-5.4-12.9-12.9z" fill="currentColor"/></svg>Book a demo</a>
+  </div>
+</section>
+
+<div class="m-logos">
+  <p>Part of</p>
+  <div><img src="../kit/img/microsoft.png" alt="Microsoft for Startups"><img src="../kit/img/aws.png" alt="AWS Activate"><img src="../kit/img/nvidia.png" alt="NVIDIA Inception"><img src="../kit/img/startup-india.png" alt="Startup India"></div>
+</div>
+
+<!-- 2. What we make: 3 + 3 capability cards -->
+<section class="m-make wrap" id="make">
+  <div class="m-head">
+    <div><p class="lead-in">Two things, made from your work</p><h2 class="h2">One that answers like you.<br>One they practise on.</h2></div>
+    <p class="body">Your <b class="tw-t">AI twin</b> is you, answering your learners’ questions in your words. A <b class="rp-t">role&#8209;play</b> is someone else: a buyer, an interviewer, a difficult colleague, who they practise with before the real thing.</p>
+  </div>
+
+  <p class="m-row-l" id="twin"><i class="ic tw"></i>AI twin</p>
+  <div class="m-grid">
+    <article class="m-card" data-reveal>
+      <div class="m-vis grain g-peach"><div class="v-wave" aria-hidden="true"></div><span class="v-chip"><i class="ic tw"></i>Your voice · from 30 seconds</span></div>
+      <h3>It sounds like you</h3><p>Your voice, your phrases, the way you’d push back. Learners can type or call.</p>
+    </article>
+    <article class="m-card" data-reveal>
+      <div class="m-vis g-stone"><ul class="v-src" aria-hidden="true"><li>Your course</li><li>Your YouTube</li><li>Your book</li><li class="out">Not in your work? Sent back to you</li></ul></div>
+      <h3>It only answers from your work</h3><p>Anything you don’t teach, it says so and passes the question back to you.</p>
+    </article>
+    <article class="m-card" data-reveal>
+      <div class="m-vis g-stone"><div class="v-asks" aria-hidden="true"><b>Asked most this week</b><ol><li><span>What do I say after the price?</span><i style="--w:92%"></i><em>41</em></li><li><span>How long before I follow up?</span><i style="--w:64%"></i><em>28</em></li><li><span>They want it cheaper. Now what?</span><i style="--w:45%"></i><em>19</em></li></ol></div></div>
+      <h3>You see what they ask</h3><p>Every question, grouped. So you know what to teach in the next session.</p>
+    </article>
+  </div>
+
+  <p class="m-row-l" id="roleplay"><i class="ic rp"></i>Role-play</p>
+  <div class="m-grid">
+    <article class="m-card" data-reveal>
+      <div class="m-vis grain g-blue"><div class="v-who" aria-hidden="true"><span class="v-av">D</span><b>Daniel, a buyer</b><small>Wants fifteen percent off</small><p class="v-hid"><em>Hidden reason</em><span>He already has approval for your price.</span></p></div></div>
+      <h3>People with a reason of their own</h3><p>Each one wants something they won’t say out loud. Your learner has to find it.</p>
+    </article>
+    <article class="m-card" data-reveal>
+      <div class="m-vis g-stone"><ul class="v-deb" aria-hidden="true"><li><em class="ok">Met</em>Stayed calm on price</li><li><em class="pt">Partly</em>Asked about the other quote</li><li><em class="no">Missed</em>Gave a discount too soon</li></ul></div>
+      <h3>A debrief in your method</h3><p>Not a generic score. What they did, what they missed, and one thing to try next.</p>
+    </article>
+    <article class="m-card" data-reveal>
+      <div class="m-vis g-stone"><div class="v-lvl" aria-hidden="true"><span>Gentle</span><span>Realistic</span><span>Tough</span><i></i></div><p class="v-lvl-n" aria-hidden="true">Same buyer, less patient each round</p></div>
+      <h3>Harder each time</h3><p>Start gentle. When they’re ready, the same person pushes back harder.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3. The loop panel -->
+<section class="m-loop-s">
+  <div class="m-loop grain g-dusk" id="loop">
+    <p class="lead-in">How it fits together</p>
+    <h2 class="h2">The class ends.<br>The practice doesn’t.</h2>
+    <div class="m-ring">
+      <button class="m-pill p0 on" data-i="0">Ask the twin</button>
+      <button class="m-pill p1" data-i="1">Practise</button>
+      <button class="m-pill p2" data-i="2">Debrief</button>
+      <button class="m-pill p3" data-i="3">You see it all</button>
+      <div class="m-win" aria-live="off">
+        <div class="m-win-bar"><i></i><i></i><i></i><span id="winT">Ask your coach</span></div>
+        <div class="m-win-b">
+          <div class="w w0 on"><p class="w-lbl"><i class="ic tw"></i>Your coach’s twin</p><div class="w-ask"><span id="askT"></span><i class="w-car"></i></div><p class="w-sug"><span>Suggested</span><b>How long before I follow up?</b><b>They want it cheaper. Now what?</b></p></div>
+          <div class="w w1"><p class="w-lbl"><i class="ic rp"></i>Role-play · The discount request</p><div class="w-call"><span class="v-av big">D</span><b>Daniel, a buyer</b><small class="w-tm">02:14</small><div class="w-bars" aria-hidden="true"></div><span class="w-end">End and get debrief</span></div></div>
+          <div class="w w2"><p class="w-lbl">Debrief · in your method</p><p class="w-score"><b>2 of 3</b> moves you teach</p><ul class="v-deb"><li><em class="ok">Met</em>Stayed calm on price</li><li><em class="pt">Partly</em>Asked about the other quote</li><li><em class="no">Missed</em>Gave a discount too soon</li></ul></div>
+          <div class="w w3"><p class="w-lbl">Your dashboard</p><div class="w-dash"><div><small>Practice this week</small><b>46 sessions</b><span class="w-col" aria-hidden="true"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:92%"></i><i style="--h:56%"></i></span></div><div><small>Most missed move</small><b>Asking before discounting</b><span class="w-tag">Teach it next session</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="m-loop-p">Your learner asks the twin, practises with a role&#8209;play, and gets a debrief in your method. You see every session, and plan the next class around what they missed.</p>
+  </div>
+</section>
+
+<!-- 4. Seven days: list right, one big visual left -->
+<section class="m-week wrap" id="week">
+  <div class="m-head">
+    <div><p class="lead-in">You don’t build anything. We do.</p><h2 class="h2">Meet your twin in 7&nbsp;days.</h2></div>
+    <p class="body">Send us one link to your work: a course, a YouTube channel, a book. A week later you’re talking to your twin.</p>
+  </div>
+  <div class="m-wk">
+    <div class="m-wk-v grain g-peach" aria-hidden="true">
+      <div class="wk wk0 on"><div class="wk-card"><small>We’re reading</small><ul class="v-src"><li>Your course · 14 lessons</li><li>Your YouTube · 62 videos</li><li>Your book · 9 chapters</li></ul><p class="wk-n">Your beliefs, your topics, what you tell people to do.</p></div></div>
+      <div class="wk wk1"><div class="wk-card"><small>You talk to it, and mark each answer</small><p class="wk-big">89%<span>of answers felt like you</span></p><span class="wk-yn"><i class="on">Feels like me</i><i>Feels off</i></span></div></div>
+      <div class="wk wk2"><div class="wk-card"><small>Share it with your clients</small><p class="wk-url">yourwebsite.com/twin</p><span class="btn sm">Copy link</span><p class="wk-n">Or put it on your own website.</p></div></div>
+    </div>
+    <ol class="m-wk-l" id="wkList">
+      <li class="on"><button data-i="0"><span>Days 1 to 3</span><b>We learn how you coach</b><p>Your beliefs, the topics you teach, the situations your clients face, and what you tell them to do.</p><i class="bar"></i></button></li>
+      <li><button data-i="1"><span>Days 4 to 6</span><b>You check it sounds like you</b><p>You talk to it and mark each answer. We fix anything that feels off. Nothing goes live until you approve it.</p><i class="bar"></i></button></li>
+      <li><button data-i="2"><span>Day 7</span><b>You share it</b><p>One link, or on your own website. You see every conversation, and what they ask most.</p><i class="bar"></i></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Olga: quote, numbers, and a stack you can page through -->
+<section class="m-proof wrap">
+  <h2 class="h2">What happened when Olga’s twin went live.</h2>
+  <div class="m-pf">
+    <div class="m-pf-t">
+      <svg class="m-q" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17Q0 4 13 0l2 4Q8 7 8 14h7v16zm22 0V17q0-13 13-17l2 4q-7 3-7 10h7v16z" fill="#d9d6cf"/></svg>
+      <div class="m-pf-q" id="pfQ"></div>
+      <dl class="m-stats"><div><dt>1 hour</dt><dd>checking her twin before she said “good enough”</dd></div><div><dt>30+</dt><dd>screenshots her learners sent it in 48 hours</dd></div><div><dt>+60 min</dt><dd>one learner ran out of minutes and asked for more</dd></div></dl>
+    </div>
+    <div class="m-pf-r">
+      <div class="m-nav"><button id="pfP" aria-label="Previous">←</button><button id="pfN" class="dk" aria-label="Next">→</button></div>
+      <div class="m-stack" id="pfS"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Fields: list left, one panel right -->
+<section class="m-fields wrap" id="fields">
+  <div class="m-fl">
+    <div class="m-fl-t">
+      <p class="lead-in">Where coaches use it</p>
+      <h2 class="h2">For anyone who teaches people how to talk to people.</h2>
+      <ul class="m-fl-l" id="flList"></ul>
+    </div>
+    <div class="m-fl-v grain" id="flV"><div class="fl-card" id="flCard"></div></div>
+  </div>
+</section>
+
+<!-- 7. Coaches: the only faces on the page -->
+<section class="m-coaches" id="coaches">
+  <h2 class="m-big"><span>Coaches in 11 countries</span><span class="m-faces" id="faces" aria-hidden="true"></span><span>already have theirs</span></h2>
+  <p class="body m-c-p">Two are live with their clients. The rest have their demo twin built and are trying it now.</p>
+  <div class="m-c-l" id="cList"></div>
+</section>
+
+<!-- 8. Questions -->
+<section class="m-faq wrap">
+  <h2 class="h2" style="text-align:center">Before you book.</h2>
+  <div class="faq" data-faq></div>
+</section>
+
+<!-- 9. Book -->
+<section class="m-book wrap" id="book">
+  <div class="m-head c"><p class="lead-in">A 30-minute call</p><h2 class="h2">Pick a time. We’ll show you yours.</h2></div>
+  <div data-cal></div>
+</section>
+
+<!-- 10. Team -->
+<section class="m-team wrap" id="team">
+  <div class="m-head"><div><p class="lead-in">From Freshworks, PayPal and the British Council</p><h2 class="h2">The people building it.</h2></div></div>
+  <ul class="team" data-team></ul>
+</section>
+
+<!-- 11. Closing -->
+<section class="m-end">
+  <h2 class="h1">Meet your twin<br>this time next week.</h2>
+  <div class="m-orbs" aria-hidden="true"><i class="o1 g-peach"></i><i class="o2"></i><i class="o3 g-blue"></i></div>
+  <div class="m-cta c"><a class="btn line" href="https://youtu.be/QMwjNj_gf3M">Watch the video</a><a class="btn" href="#book">Book a call</a></div>
+</section>
+
+</main>
+
+<footer data-foot></footer>
+
+<script src="../kit/data.js?v=1"></script>
+<script src="../kit/common.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
