@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v19 · 2 Call</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=3">
+<link rel="stylesheet" href="page.css?v=3">
+</head>
+<body>
+<header class="hd"><div>
+  <a class="logo" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#twin">Ask</a><a href="#roleplay">Practise</a><a href="#days">Built in 7 days</a><a href="#coaches">Coaches</a></nav>
+  <a class="bt sm" href="#book">Book a call</a>
+</div></header>
+
+<main id="top">
+
+<!-- Hero: a client, mid-call, any hour -->
+<section class="c-hero box">
+  <div class="c-hero-t">
+    <p class="eyebrow">TrainerTwin, for coaches</p>
+    <h1 class="t-hero">Your clients can call you at 11 pm.</h1>
+    <p class="lede">They’ll talk to your AI twin: your voice, your answers, your method. Or they’ll practise the hard conversation with someone who pushes back. Built from your coaching in 7 days.</p>
+    <div class="c-cta"><a class="bt" href="#book">Book a call</a><a class="bt ghost" href="#twin">See how it works</a></div>
+  </div>
+  <figure class="c-stage" id="stage">
+    <div class="c-thumbs" role="tablist" aria-label="Clients"></div>
+    <div class="c-photos"></div>
+    <div class="pane c-call">
+      <div class="c-call-h"><span class="c-av" id="callAv"></span><div><b id="callT"></b><small id="callS"></small></div><span class="c-tm" id="callTm">00:00</span></div>
+      <div class="bars" data-n="40" id="callBars" aria-hidden="true"></div>
+    </div>
+    <figcaption class="c-cap"><b id="capN"></b><span id="capW"></span></figcaption>
+  </figure>
+</section>
+
+<!-- Two numbers on the same phone -->
+<section class="sec box">
+  <div class="c-head"><p class="eyebrow">Two things you give them</p><h2 class="t-big">One to ask. One to practise on.</h2></div>
+  <div class="c-two">
+    <article class="c-card" id="twin" data-in>
+      <div class="ph c-card-ph"><img src="../kit/people/coach-maya.webp" alt="Maya, a leadership coach (AI-generated)" loading="lazy"></div>
+      <div class="pane c-mini"><span class="mk tw"></span><div><b>Call Maya’s twin</b><small>Answers in her voice, from her material</small></div><span class="c-go tw">Call</span></div>
+      <div class="c-card-t">
+        <p class="eyebrow tw-c">Your AI twin</p>
+        <h3 class="t-mid">You, when they need an answer.</h3>
+        <p>Built from your course, videos and book, and thirty seconds of your voice. If it’s not something you teach, it says so and sends the question to you.</p>
+      </div>
+    </article>
+    <article class="c-card" id="roleplay" data-in>
+      <div class="ph c-card-ph"><img src="../kit/people/persona-daniel.webp" alt="Daniel, a role-play buyer (AI-generated)" loading="lazy"></div>
+      <div class="pane c-mini"><span class="mk rp"></span><div><b>Practise with Daniel</b><small>A buyer who wants fifteen percent off</small></div><span class="c-go rp">Start</span></div>
+      <div class="c-card-t">
+        <p class="eyebrow rp-c">Role-plays</p>
+        <h3 class="t-mid">Someone to get it wrong with first.</h3>
+        <p>Characters built from your clients’ real situations: a buyer, an interviewer, a colleague. Each one has a reason they won’t say out loud.</p>
+      </div>
+    </article>
+  </div>
+  <ul class="c-faces" id="faces" aria-label="Role-play characters"></ul>
+</section>
+
+<!-- The debrief -->
+<section class="sec box c-deb-s">
+  <div class="c-deb-v">
+    <div class="ph"><img src="../kit/people/learner-walk.webp" alt="Amara walking home after a practice (AI-generated)" loading="lazy"></div>
+  </div>
+  <div class="c-deb-t">
+    <p class="eyebrow">After every practice</p>
+    <h2 class="t-big">A debrief that sounds like their coach.</h2>
+    <p class="lede">Not a score out of ten. What they did, what they missed, and the one thing you’d tell them to try next time.</p>
+    <div class="pane c-deb">
+      <p class="c-deb-h"><img src="../kit/people/persona-meera.webp" alt=""><span><b>Salary talk with Meera</b><small>Amara · 6 minutes</small></span></p>
+      <ul>
+        <li><em class="ok">Did</em>Named a number before Meera did</li>
+        <li><em class="pt">Partly</em>Explained the number, but too long</li>
+        <li><em class="no">Missed</em>Didn’t stop talking after the number</li>
+      </ul>
+      <p class="c-deb-n"><span class="mk tw"></span>“Say the number. Then stop. Let the silence do the work.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- Built in 7 days: dark photo -->
+<section class="c-build" id="days">
+  <div class="c-build-ph"><img src="../kit/people/coach-record.webp" alt="Maya recording her voice (AI-generated)" loading="lazy"></div>
+  <div class="c-build-in box">
+    <p class="eyebrow">You don’t build anything</p>
+    <h2 class="t-big">Seven days, from your work to their phone.</h2>
+    <ol>
+      <li><span>Days 1–3</span><b>We learn how you coach</b><p>From the course, videos or book you already have. Your beliefs, your methods, the situations your clients face.</p></li>
+      <li><span>Days 4–6</span><b>You check every answer</b><p>Talk to it, mark what feels off. Nothing goes live until it sounds like you.</p></li>
+      <li><span>Day 7</span><b>You share one link</b><p>Your clients start that day. You see every conversation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Real coaches, real words -->
+<section class="sec box" id="coaches">
+  <div class="c-head row"><div><p class="eyebrow">Real coaches</p><h2 class="t-big">Already building theirs.</h2></div><div class="c-arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+  <div class="c-rail" id="rail"></div>
+</section>
+
+<section class="sec box">
+  <div class="c-head"><p class="eyebrow">Questions</p><h2 class="t-big">What coaches ask us first.</h2></div>
+  <div class="qs" data-qs></div>
+</section>
+
+<section class="sec box" id="book">
+  <div class="c-head"><p class="eyebrow">30 minutes · nothing to prepare</p><h2 class="t-big">Hear what yours could sound like.</h2></div>
+  <div data-book></div>
+  <p class="c-team" id="team">TrainerTwin is built by Shanmuga Anandaraman, Harini Shekar, Dharshini Jenefer, Catherine Nivedha, Lalith Kumar, Surya Umapathy, Bhuvan T and Sandhya Shanmuga Sundaram, from Freshworks, PayPal and the British Council.</p>
+</section>
+
+</main>
+<footer data-foot="The class ends. The practice doesn’t."></footer>
+<script src="../kit/data.js"></script>
+<script src="../kit/kit.js?v=3"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>

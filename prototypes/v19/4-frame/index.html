@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerTwin v19 · 4 Frame</title>
+<link rel="icon" href="../kit/img/tt-mark.png">
+<link rel="preload" href="../kit/schib-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/base.css?v=3">
+<link rel="stylesheet" href="page.css?v=3">
+</head>
+<body>
+<header class="hd f-hd"><div>
+  <a class="logo" href="#top"><img src="../kit/img/tt-mark.png" alt="">TrainerTwin</a>
+  <nav aria-label="Main"><a href="#twin">Your twin</a><a href="#cast">The cast</a><a href="#coaches">Coaches</a></nav>
+  <a class="bt sm light" href="#book">Book a call</a>
+</div></header>
+
+<main id="top">
+
+<!-- Hero: full-bleed photograph of a coach -->
+<section class="f-hero">
+  <img class="f-hero-img" src="../kit/people/coach-kofi.webp" alt="Kofi, a sales coach, at his desk (AI-generated)" fetchpriority="high">
+  <div class="f-hero-in box">
+    <p class="eyebrow">For coaches and trainers</p>
+    <h1 class="t-hero">There’s only one of you.<br>Your clients need more.</h1>
+    <p class="lede">An AI twin that answers like you, and role-plays that let them practise first. Built from your coaching, ready in 7 days.</p>
+    <div class="f-cta"><a class="bt light" href="#book">Book a call</a><a class="bt f-ghost" href="https://youtu.be/QMwjNj_gf3M"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch the video</a></div>
+  </div>
+  <div class="pane f-badge"><img src="../kit/people/coach-kofi.webp" alt=""><div><b>Kofi’s twin</b><small><i class="dot live"></i><span id="badgeN">3 clients talking now</span></small></div></div>
+</section>
+
+<!-- Statement -->
+<section class="sec box f-state">
+  <p class="t-big">Your clients remember what you taught. <span class="dim">They just never get to practise it, and the hard moments come when you’re not there.</span></p>
+</section>
+
+<!-- Your twin: sticky photo, scrolling points -->
+<section class="sec box f-twin" id="twin">
+  <div class="f-twin-v"><div class="ph"><img src="../kit/people/coach-maya.webp" alt="Maya, a leadership coach (AI-generated)" loading="lazy"></div><span class="chip f-twin-c"><span class="mk tw"></span>Maya’s twin · in her voice</span></div>
+  <div class="f-twin-t">
+    <p class="eyebrow tw-c"><span class="mk tw"></span>Your AI twin</p>
+    <h2 class="t-big">Sounds like you. Thinks like you. Knows its limits.</h2>
+    <ol class="f-steps">
+      <li><span>01</span><b>It learns from what you’ve made</b><p>Your course, your YouTube channel, your book. We read it all so it answers the way you would.</p></li>
+      <li><span>02</span><b>It speaks in your voice</b><p>Thirty seconds of you talking is enough. Clients can type to it, or call it.</p></li>
+      <li><span>03</span><b>It knows what you don’t teach</b><p>Ask it about something outside your work and it says so, then sends the question to you.</p></li>
+      <li><span>04</span><b>It goes live only when you say</b><p>You talk to it first and mark each answer. We fix anything that doesn’t sound like you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- The cast: big slider, steno-like -->
+<section class="f-cast" id="cast">
+  <div class="box f-cast-h">
+    <div><p class="eyebrow">Role-plays</p><h2 class="t-big">Meet the cast.</h2><p class="lede">Characters we build from your clients’ real situations. Each has a reason they won’t say, and your clients have to find it. Then they get a debrief in your method.</p></div>
+    <div class="f-arr"><button id="cp" aria-label="Previous">←</button><button id="cn" aria-label="Next">→</button></div>
+  </div>
+  <div class="f-track" id="track"></div>
+</section>
+
+<!-- What you get back -->
+<section class="sec box f-back">
+  <div class="f-back-t"><p class="eyebrow">What you get back</p><h2 class="t-big">Every Monday, know exactly what to teach.</h2><p class="lede">See every conversation and practice. The questions they ask most, and the moves they keep missing.</p></div>
+  <div class="f-back-g">
+    <div class="f-stat"><b>63</b><span>practice sessions this week</span></div>
+    <div class="f-stat"><b>18</b><span>clients asked how long to wait before following up</span></div>
+    <div class="f-stat wide"><small>Most missed move</small><b class="f-sm">Asking a question before offering a discount</b><span class="f-tag">Teach it on Thursday</span></div>
+  </div>
+  <p class="f-note">Example numbers from a fictional coach.</p>
+</section>
+
+<!-- Real coaches -->
+<section class="sec box" id="coaches">
+  <div class="f-real">
+    <figure class="f-olga"><p class="eyebrow">A real coach</p><blockquote class="t-mid">“I finished 2 sessions. Feels good enough to be honest.”</blockquote><figcaption><img src="../kit/img/olga-sinenko.jpg" alt=""><span><b>Olga Sinenko</b>Real-estate sales coach, Dubai</span></figcaption><dl><div><dt>1 hour</dt><dd>to check her twin</dd></div><div><dt>30+</dt><dd>screenshots in 48 hours</dd></div><div><dt>+60 min</dt><dd>asked for by one learner</dd></div></dl></figure>
+    <div class="f-grid"><p class="eyebrow">Real coaches building theirs · 11 countries</p><ul id="grid"></ul></div>
+  </div>
+</section>
+
+<section class="sec box">
+  <div class="f-head"><p class="eyebrow">Questions</p><h2 class="t-big">You might be wondering.</h2></div>
+  <div class="qs" data-qs></div>
+</section>
+
+<section class="sec box" id="book">
+  <div class="f-head"><p class="eyebrow">30 minutes · nothing to prepare</p><h2 class="t-big">Meet yours in a week.</h2></div>
+  <div data-book></div>
+  <p class="f-team" id="team">Built by Shanmuga Anandaraman, Harini Shekar, Dharshini Jenefer, Catherine Nivedha, Lalith Kumar, Surya Umapathy, Bhuvan T and Sandhya Shanmuga Sundaram, from Freshworks, PayPal and the British Council.</p>
+</section>
+
+</main>
+<footer data-foot="There’s only one of you. Now there can be more."></footer>
+<script src="../kit/data.js"></script>
+<script src="../kit/kit.js?v=3"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
