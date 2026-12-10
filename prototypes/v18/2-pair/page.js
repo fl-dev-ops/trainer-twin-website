@@ -54,4 +54,5 @@ const tbl = Q("#tbl");
 Object.entries(by).sort((a, b) => b[1].length - a[1].length).forEach(([ctry, cs]) => {
   tbl.append(E("div", "p-row", `<h3>${ctry}<small>${cs.length}</small></h3><ul>${cs.map(c => `<li><img src="${c.img}" alt="" loading="lazy"><span><b>${c.name}</b><span class="${c.live ? "live" : ""}">${c.live ? "Live with clients" : c.role}</span></span></li>`).join("")}</ul>`));
 });
+tbl.append(E("div", "p-row you", `<b>Your country next?</b><a href="#book">Book a call →</a>`));
 })();

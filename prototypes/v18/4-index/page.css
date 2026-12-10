@@ -5,7 +5,7 @@
 .x-sh{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start;margin-bottom:56px}
 .x-k{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:.95rem;padding-top:.7em}
 .x-k.rp{color:var(--rp)}.x-sh .x-k:has(.ic.tw){color:var(--tw)}
-.x-sh .h2{max-width:22ch}
+.x-sh .h2{max-width:26ch}
 @media(max-width:860px){.x-sh{grid-template-columns:1fr;gap:8px}}
 
 /* 1. hero */
@@ -104,7 +104,7 @@
 .x-tr.on li.a{background:var(--twl);color:#8c3412}
 .x-tr.on li.r{background:var(--rpl);color:#1f3a99}
 .x-tr:not(.x-th) span:first-child{transition:transform .4s var(--eo)}
-.x-tr.on span:first-child{transform:translateX(10px)}
+.x-tr.on{background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
 @media(max-width:860px){.x-tr{grid-template-columns:1fr;gap:10px}.x-th{display:none}}
 
 /* 6. coaches */
@@ -131,3 +131,4 @@
 .x-wave{overflow:hidden;min-width:0}
 .x-call{min-width:0}
 @media(max-width:560px){.x-seg button{font-size:.86rem;gap:6px}.x-seg .ic{width:16px;height:11px}.x-call{padding:18px}.x-call-h b{font-size:1rem}}
+@media(max-width:860px){.x-card figure{min-height:0;gap:24px}}

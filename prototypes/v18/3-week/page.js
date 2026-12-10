@@ -35,7 +35,7 @@ const SPOTS = [[7, 16, 92], [22, 8, 70], [78, 10, 84], [92, 24, 66], [6, 48, 74]
 const fl = Q("#float");
 K.coaches().slice(0, SPOTS.length).forEach((c, i) => {
   const [x, y, s] = SPOTS[i];
-  const f = E("figure", "", `<img src="${c.img}" alt="" loading="lazy"><figcaption>${c.name} · ${c.country}</figcaption>`);
+  const f = E("figure", y > 22 && y < 80 ? "mid" : "", `<img src="${c.img}" alt="" loading="lazy"><figcaption>${c.name} · ${c.country}</figcaption>`);
   f.style.cssText = `left:calc(${x}% - ${s / 2}px);top:calc(${y}% - ${s / 2}px);--s:${s}px;animation-delay:${-(i * .7).toFixed(1)}s`;
   fl.append(f);
 });
