@@ -235,12 +235,14 @@ export function initNovemberHome(root: HTMLElement): () => void {
     var contact = $('tt-contact').value.trim();
     hideError('form-error');
     $('tt-contact').classList.remove('need');
+    $('tt-link').classList.remove('need');
     var chosen = function (id) { return Array.prototype.map.call(root.querySelectorAll('#' + id + ' .job[aria-pressed="true"]'), function (b) { return b.textContent; }); };
     var uses = chosen('f-use'), clients = chosen('f-clients');
     if (!uses.length) { $('f-use').firstChild.focus(); showError('form-error', 'Pick at least one use case.'); return; }
     if (!clients.length) { $('f-clients').firstChild.focus(); showError('form-error', 'Pick how many clients you serve.'); return; }
     var link = $('tt-link').value.trim();
     if (!link) {
+      $('tt-link').classList.add('need');
       $('tt-link').focus();
       showError('form-error', 'Add a link to your work so we can build your twin.');
       return;

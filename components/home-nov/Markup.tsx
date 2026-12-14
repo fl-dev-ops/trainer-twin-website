@@ -142,13 +142,13 @@ export function Markup({ digestOpen, onOpenDigest }: { digestOpen: boolean; onOp
             <div className="jobs" id="f-clients" role="group" aria-labelledby="f-clients-label"></div>
           </div>
           <div className="q">
-            <span className="lab-row"><label htmlFor="tt-link">To build your twin, where can we find your work?</label></span>
+            <span className="lab-row"><label htmlFor="tt-link">To build your twin, where can we find your work? <span className="req" aria-hidden="true">*</span><span className="sr">(required)</span></label></span>
             <input id="tt-link" type="url" aria-required="true" placeholder="Website, LinkedIn, YouTube, podcast or course" />
             <div className="hint">One link is enough to begin.</div>
           </div>
           <div className="q">
-            <span className="lab-row"><label htmlFor="tt-contact">Where should we send your demo?</label></span>
-            <input id="tt-contact" type="text" autoComplete="email" placeholder="Email or WhatsApp" aria-label="Email or WhatsApp" />
+            <span className="lab-row"><label htmlFor="tt-contact">Where should we send your demo? <span className="req" aria-hidden="true">*</span><span className="sr">(required)</span></label></span>
+            <input id="tt-contact" type="text" aria-required="true" autoComplete="email" placeholder="Email or WhatsApp" aria-label="Email or WhatsApp" />
           </div>
           <div className="send">
             <button className="cta" type="submit">Build my Demo</button>
