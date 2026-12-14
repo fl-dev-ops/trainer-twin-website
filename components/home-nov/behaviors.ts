@@ -205,6 +205,13 @@ export function initNovemberHome(root: HTMLElement): () => void {
     }).then(function (res) { if (!res.ok) throw new Error('send failed'); });
   }
   function showError(id, msg) { var n = $(id); n.textContent = msg; n.hidden = false; }
+  /* Light format checks so junk like "sdds" isn't sent. Same rules as app/api/invite/route.ts. */
+  function looksLikeLink(v) { return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}([\/?#][^\s]*)?$/i.test(v); }
+  function looksLikeContact(v) {
+    if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return true;
+    var digits = v.replace(/\D/g, '');
+    return /^\+?[\d\s().-]+$/.test(v) && digits.length >= 7 && digits.length <= 15;
+  }
   function hideError(id) { var n = $(id); n.hidden = true; n.textContent = ''; }
 
   /* Back button: return to the form */
@@ -247,10 +254,22 @@ export function initNovemberHome(root: HTMLElement): () => void {
       showError('form-error', 'Add a link to your work so we can build your twin.');
       return;
     }
+    if (!looksLikeLink(link)) {
+      $('tt-link').classList.add('need');
+      $('tt-link').focus();
+      showError('form-error', 'Add a link to your work, like your website or LinkedIn profile (for example linkedin.com/in/yourname).');
+      return;
+    }
     if (!contact) {
       $('tt-contact').classList.add('need');
       $('tt-contact').focus();
       showError('form-error', 'Add an email or WhatsApp number so we know where to send your demo.');
+      return;
+    }
+    if (!looksLikeContact(contact)) {
+      $('tt-contact').classList.add('need');
+      $('tt-contact').focus();
+      showError('form-error', 'Add a valid email or WhatsApp number (with country code).');
       return;
     }
     var submit = $('form').querySelector('button[type="submit"]');
@@ -299,7 +318,7 @@ export function initNovemberHome(root: HTMLElement): () => void {
   $('doubts').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('tt-doubt');
-    if (!v.value.trim()) { v.focus(); v.classList.add('need'); return; }
+    if (!looksLikeContact(v.value.trim())) { v.focus(); v.classList.add('need'); return; }
     v.classList.remove('need');
     var go = $('doubts').querySelector('button[type="submit"]');
     go.disabled = true;
