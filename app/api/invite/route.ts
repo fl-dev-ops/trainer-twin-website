@@ -15,6 +15,14 @@ function wasSaved(ok: boolean, body: string): boolean {
   }
 }
 
+// Light format checks for the November homepage form (same rules as components/home-nov/behaviors.ts).
+const looksLikeLink = (v: string) => /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}([\/?#][^\s]*)?$/i.test(v);
+const looksLikeContact = (v: string) => {
+  if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return true;
+  const digits = v.replace(/\D/g, "");
+  return /^\+?[\d\s().-]+$/.test(v) && digits.length >= 7 && digits.length <= 15;
+};
+
 export async function POST(request: Request) {
   try {
     let name = "";
@@ -71,6 +79,14 @@ export async function POST(request: Request) {
     if (!effectiveContact && !name.trim()) {
       return Response.json(
         { success: false, error: "Missing required contact details" },
+        { status: 400 }
+      );
+    }
+
+    // Only the new form's fields are checked; the older early-access form (email, mobile, links) is left as it was.
+    if ((contact.trim() && !looksLikeContact(contact.trim())) || (link.trim() && !looksLikeLink(link.trim()))) {
+      return Response.json(
+        { success: false, error: "Please add a valid link and an email or WhatsApp number" },
         { status: 400 }
       );
     }
